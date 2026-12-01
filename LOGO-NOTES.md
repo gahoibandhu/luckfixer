@@ -1,3 +1,5 @@
+> UPDATE v19.2 (Nov 30, 2026): ye notes purane "A + grah-chakra" logo ke hain. Ab public/brand me nayi chat-bubble + kundli branding hai (files__15); file ke naam wahi hain. Source SVG: docs/brand-source-svg/.
+
 # AstroBharat logo wired in (overlay on astrobharat-rebrand)
 
 public/brand/  logo-mark-64/128/256/512.png (transparent rounded mark), icon-192/512.png, icon-maskable-512.png, apple-touch-icon.png,

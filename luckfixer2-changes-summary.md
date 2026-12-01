@@ -1,5 +1,38 @@
 # LuckFixer2 — Changelog
 
+## Session: Kundli Milan me chat (Nov 30, 2026) — v19.3
+
+### Maang
+Milan me do kundli par chat/charcha nahi hoti thi; button sirf ek kundli ke /chat par le jaata tha.
+
+### Kya kiya
+Milan result ke andar `MilanChat` (components/MilanChat.jsx) + `/api/milan/chat` + `lib/milan-chat.js`. Dono kundlis aur milan ka nateeja
+server par ownership check ke baad AI ko jaata hai; wahi AI chain aur wahi daily free-chat limit. Baatcheet save nahi hoti.
+vercel.json me route ke liye maxDuration 60. Jaanch: route 22 checks, asli browser me UI, build pass; asli AI quality abhi nahi jaanchi.
+Details: V19.3-NOTES.md.
+
+## Session: Kundli/Manglik fix + nayi branding (Nov 30, 2026) — v19.1 / v19.2
+
+### Bug 1 — kundli ka lagna ulta (v19.1)
+`lib/astro-facts.js` ke local fallback (astronomy-engine) me lagna ka formula 180° ulta tha. Swiss service slow/band hone par
+(public pages par sirf 3 sec ka intezaar) lagna ulta sign aata tha -> bhaav, mangal ka ghar, manglik sab galat.
+Fix: `calcAscendantTropical` + Lahiri ayanamsa base 23.857. Swiss se 300 kundli par: lagna galat 300 -> 0, manglik ulta 107 -> 0.
+
+### Bug 2 — manglik parihar kahin sahi nahi tha (v19.2)
+6 jagah alag niyam; swarashi/uchch parihar kabhi chalta nahi tha. Ab `lib/manglik.js` (naya) — status none/full/reduced/cancelled,
+parihar: swarashi/uchch, guru/chandra ki yuti, guru ki drishti, budh/shani/shukra yuti (do chahiye), bhaav-rashi apvaad. Rahu yuti parihar nahi (Angarak).
+Lagaya: yogas.js, kundli-milan.js ('mild' status), astro-facts.js (marriage score + `marriage.manglik`), specialist-rules.js, /api/public/sky, ManglikChecker.
+
+### Bug 3 — yogas.js dignity label mismatch (v19.2)
+`'own sign'`/`'friendly'` vs fact sheet `'own'`/`'friend'`: swarashi par bane yog (Panch Mahapurusha aadi) miss hote the. 400 kundli: Mahapurusha 68 -> 166.
+
+### Branding (v19.2)
+files__15 ka naya logo (chat-bubble + kundli) public/brand, favicon, offline.html; manifest.json me sirf rang.
+
+### Guard
+`scripts/check-astro.mjs` (Swiss reference, 60 kundli), `scripts/test-manglik.mjs`. `supabase/check_wrong_lagna_kundlis.sql` — purani kundlis ginne ke liye.
+Details: V19.1-FIX-NOTES.md, V19.2-NOTES.md.
+
 ## Session: Empty/unsaved chat session fix (Aug 28, 2026)
 
 ### Bug

@@ -23,6 +23,9 @@
     },
     "app/api/kundli/rectify/route.js": {
       "maxDuration": 120
+    },
+    "app/api/milan/chat/route.js": {
+      "maxDuration": 60
     }
   },
   "crons": [
