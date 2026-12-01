@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase-browser';
 import { useRouter } from 'next/navigation';
 import { t, getSavedUiLang } from '@/lib/i18n';
 import { BRAND } from '@/lib/brand';
+import MilanChat from '@/components/MilanChat';
 
 export const dynamic = 'force-dynamic';
 
@@ -164,7 +165,7 @@ export default function MilanPage() {
                 border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', padding:'12px 14px',
               }}>
                 <p style={{ fontSize:'12px', fontWeight:'600', margin:'0 0 4px', textTransform:'uppercase', letterSpacing:'1px', color: m.manglik.compatibility.status === 'one_sided' ? 'var(--color-text-warning)' : 'var(--color-text-info)' }}>
-                  {uiLang === 'en' ? 'Mangal Dosha' : 'मंगल दोष'} — {uiLang === 'en' ? ({ clear: 'No Mangal Dosha', both: 'Both Manglik — self-balanced', one_sided: 'Only one partner is Manglik — needs attention' }[m.manglik.compatibility.status] || m.manglik.compatibility.statusHi) : m.manglik.compatibility.statusHi}
+                  {uiLang === 'en' ? 'Mangal Dosha' : 'मंगल दोष'} — {uiLang === 'en' ? ({ clear: 'No Mangal Dosha', both: 'Both Manglik — self-balanced', one_sided: 'Only one partner is Manglik — needs attention', mild: 'Only one partner has a mild Manglik effect' }[m.manglik.compatibility.status] || m.manglik.compatibility.statusHi) : m.manglik.compatibility.statusHi}
                 </p>
                 <p style={{ margin:0, fontSize:'12px', color:'var(--color-text-secondary)', lineHeight:'1.6' }}>{m.manglik.compatibility.note}</p>
               </div>
@@ -208,13 +209,9 @@ export default function MilanPage() {
               {t('shareWhatsapp', uiLang)}
             </button>
 
-            {/* Chat button */}
-            <button
-              onClick={() => router.push('/chat')}
-              style={{ padding:'10px', background:'var(--color-text-primary)', color:'var(--color-background-primary)', border:'none', borderRadius:'var(--border-radius-md)', cursor:'pointer', fontSize:'13px', fontWeight:'500' }}
-            >
-              {t('chatForMilanDetail', uiLang)}
-            </button>
+            {/* Chat about this match (v19.3) — replaces the old button that only opened the single-kundli chat */}
+            <MilanChat key={`${result.boy.id}-${result.girl.id}`} kundliId1={result.boy.id} kundliId2={result.girl.id}
+              nameA={result.boy.label} nameB={result.girl.label} uiLang={uiLang} />
           </div>
         );
       })()}
