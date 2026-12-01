@@ -1,12 +1,13 @@
 {
-  "name": "AstroBharat",
+  "name": "AstroBharat — वैदिक ज्योतिष AI",
   "short_name": "AstroBharat",
-  "description": "Kundli, Panchang, Rashifal aur AI Jyotishi chat",
-  "start_url": "/",
+  "description": "Parashari, Lal Kitab और Jaimini पर आधारित AI ज्योतिष सहायक — सभी के लिए",
+  "start_url": "/chat",
   "scope": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#0A1668",
+  "orientation": "portrait-primary",
   "lang": "hi",
   "icons": [
     {
