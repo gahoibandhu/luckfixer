@@ -26,12 +26,16 @@ export default async function AartiPage({ params }) {
         sub={<Bi hi={`${a.deity.hi} · ${a.days.hi} · रचना: ${a.by.hi}`} en={`${a.deity.en} · ${a.days.en} · By: ${a.by.en}`} />} />
       <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--color-text-secondary)', lineHeight: 1.7 }}><Bi hi={a.note.hi} en={a.note.en} /></p>
       <ReadingText text={a.text} />
-      {a.about && (
+      {a.about && (a.about.meaning || a.about.benefits) && (
         <section style={{ ...card, marginTop: '14px', fontSize: '14px', lineHeight: 1.8, color: 'var(--color-text-secondary)' }}>
-          <b style={{ color: 'var(--color-text-primary)' }}><Bi hi="मुख्य भाव" en="Main theme" /></b>
-          <p style={{ margin: '4px 0 12px' }}><Bi hi={a.about.meaning.hi} en={a.about.meaning.en} /></p>
-          <b style={{ color: 'var(--color-text-primary)' }}><Bi hi="पाठ के लाभ (श्रद्धा और मान्यता के अनुसार)" en="Benefits of reciting (as believed by devotees)" /></b>
-          <p style={{ margin: '4px 0 0' }}><Bi hi={a.about.benefits.hi} en={a.about.benefits.en} /></p>
+          {a.about.meaning && (<>
+            <b style={{ color: 'var(--color-text-primary)' }}><Bi hi="मुख्य भाव" en="Main theme" /></b>
+            <p style={{ margin: '4px 0 12px' }}><Bi hi={a.about.meaning.hi} en={a.about.meaning.en} /></p>
+          </>)}
+          {a.about.benefits && (<>
+            <b style={{ color: 'var(--color-text-primary)' }}><Bi hi="पाठ के लाभ (श्रद्धा और मान्यता के अनुसार)" en="Benefits of reciting (as believed by devotees)" /></b>
+            <p style={{ margin: '4px 0 0' }}><Bi hi={a.about.benefits.hi} en={a.about.benefits.en} /></p>
+          </>)}
         </section>
       )}
       {/* the aarti how-to (lamp, plate, bell) is for aartis only — v19.4 */}
