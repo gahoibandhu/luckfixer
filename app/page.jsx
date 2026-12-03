@@ -67,12 +67,14 @@ export default async function Home() {
   const ctx = await getDailyContext();
   const gita = gitaOfDay(iso);
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q.en, acceptedAnswer: { '@type': 'Answer', text: f.a.en } })) };
-  const appLd = { '@context': 'https://schema.org', '@type': 'WebApplication', name: BRAND.name, applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', inLanguage: ['hi', 'en'], description: 'AI chat on your own Vedic kundli, plus free daily panchang, horoscope and astrology tools.' };
+  const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: BRAND.name, url: BRAND.site, logo: `${BRAND.site}/brand/icon-512.png` };
+const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND.name, url: BRAND.site, inLanguage: ['hi', 'en'] };
+const appLd = { '@context': 'https://schema.org', '@type': 'WebApplication', name: BRAND.name, applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', inLanguage: ['hi', 'en'], description: 'AI chat on your own Vedic kundli, plus free daily panchang, horoscope and astrology tools.' };
 
   return (
     <PublicShell flush>
       <AuthRedirect />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([faqLd, appLd]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([faqLd, appLd, orgLd, siteLd]) }} />
 
       {/* HERO — the AI chat is the product; everything else supports it */}
       <section className="pub-hero">

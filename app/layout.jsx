@@ -17,7 +17,8 @@ export const metadata = {
   description: DESCRIPTION,
   keywords: ['AI ज्योतिष चैट', 'ज्योतिष चैटबॉट', 'कुंडली', 'जन्म कुंडली', 'वैदिक ज्योतिष', 'लाल किताब', 'जैमिनी ज्योतिष', 'कुंडली मिलान', 'अष्टकूट', 'दशा भविष्य', 'AI Astrology Chat', 'Astrology Chatbot', 'Vedic Astrology India', 'Kundli Online', 'Kundli Milan', 'Ask Astrologer Online'],
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: SITE_URL },
+  // v19.9: no site-wide canonical here — it was inherited by every page that has no canonical of its own, i.e. it told search engines
+  // those pages are copies of the home page. Pages set their own (alternates.canonical); the home page sets '/'.
   manifest: '/manifest.json',
   other: { google: 'notranslate' },   // the site has its own Hindi/English switch; browser auto-translate rewrites the DOM and crashes React
   appleWebApp: {
@@ -28,7 +29,6 @@ export const metadata = {
   openGraph: {
     title: 'AstroBharat — AI ज्योतिषी से चैट करें',
     description: DESCRIPTION,
-    url: SITE_URL,
     siteName: 'AstroBharat',
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'AstroBharat — AI ज्योतिष Chat' }],
     type: 'website',
