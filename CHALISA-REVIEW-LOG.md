@@ -24,3 +24,66 @@ The page note says "this text follows one widely printed edition; other editions
  - For items B1-B3: restore the common wording (I recommend B1 and B2: single missing words that break the metre; B3 only if you want the fuller edition), or keep the PDF exactly.
  - OK to continue with the other 13 texts the same way? (Durga, Ganesh, Laxmi, Santoshi Maa, Krishna, Gayatri, Saraswati, Shani Dev, Navgraha chalisa, Bajrang Baan, Gajendra Moksha, Shiv Tandav Stotram.)
    Each takes about 4 page-views to proofread; I will deliver them in batches of 3-4 with the same log.
+
+---
+
+# Batch 2 (Dec 2026) — Shani, Khatu Shyam, Durga, Ganesh, Saraswati
+Source: the owner's own text collection `Chalisa.txt` (typed text, not a PDF/OCR). Method: the text is imported AS IT IS — a round-trip test
+confirms every character of the five texts in the file appears in the page text, in the same order (nothing added, dropped or reworded).
+Only the layout was normalised: "12." style numbering (Khatu Shyam) removed, couplets grouped in stanzas of 4 lines like Hanuman/Shiv, blank-line formats cleaned.
+Cross-check against printed editions (bhaktibharat.com and others, by search):
+- **Durga** — all 40 numbered chaupais of the printed edition are present (the first two sit under a "दोहा" heading in the file). Differences from that print: spelling (लय/लै, बिनशावें/विनशावें, दे/दै),
+  the last chaupai reads "दुर्गा चालीसा जो गावे…" (print: "श्री दुर्गा चालीसा जो कोई गावै…"), the extra "देवीदास शरण निज जानी…" couplet is not in the file, and the 4th line of the closing doha differs ("मातु मिटाओ संकट" vs "मातु लिजिये अंक").
+- **Ganesh** — opening doha + 38 chaupais + closing doha, same count as the printed edition (numbered to 38). The second closing doha ("सम्बन्ध अपने सहस्त्र दश…") is not in the file.
+- **Saraswati** — this is the OTHER widely printed edition (opening "जनक जननि पद कमल रज… बुद्धि बल देहु उदारि", "तबहि मातु ले निज अवतारा"), also seen on drikpanchang / aajtak; the bhaktibharat edition differs in many words and a few lines.
+  Both editions have 39 chaupais, two opening and two closing dohas. Kept as in the file.
+- **Shani, Khatu Shyam** — 40 chaupais each (Khatu Shyam is numbered 1–40 in the file); opening lines match printed editions. A word-by-word comparison with a print was NOT done for these two — please check them against the edition you trust.
+New page fields (from the file): "मुख्य भाव" and "पाठ के लाभ" (shown under the text; the benefits heading says "श्रद्धा और मान्यता के अनुसार"). English versions of those two fields are my translation.
+Added by me (not in the file — please confirm): "रचना: पारंपरिक"; the deity-day line (Shani: Saturday; Khatu Shyam: Ekadashi; Durga: Navratri and Friday; Ganesh: Wednesday and Chaturthi; Saraswati: Basant Panchami).
+Not imported yet: the other 18 sections of Chalisa.txt (incl. Vishnu section = 5 chalisas, Kuber = 3 mantras only, Navgrah has a stray banner line) — see the plan in the chat.
+
+---
+
+# Batch 3 (Dec 2026) — all remaining sections of Chalisa.txt
+Method (same as batch 2): text imported as it is from the owner's Chalisa.txt (round-trip test: every character of each live text is on the page, in order);
+layout normalised only (one-line "a।b॥" couplets split, blank-line formats cleaned, stanzas of 4 lines, "a,b" -> "a, b"). Two non-verse lines were dropped: the stray banner
+"अन्य प्रमुख चालीसा संग्रह" (end of Navgrah) and the description line "प्रचलित पारंपरिक पाठ — एक दोहा, 40 चौपाइयाँ और समापन दोहा।" (Vishnu).
+The Vishnu section of the file really holds FIVE chalisas (Vishnu, Ganga, Tulsi, Vishwakarma, Narmada); they were split.
+
+IMPORTANT FINDING — the file is not a faithful copy of printed editions everywhere. Each chalisa was compared with printed editions (bhaktibharat.com, bharatdiscovery.org, drikpanchang, aajtak, and others)
+by checking 12–50 printed lines, the printed numbering and the ending. Some texts in the file are shortened or have composed endings. Only chalisas that matched are live.
+
+## LIVE (9) — matched printed editions
+- **Vishnu** — 12/12 printed lines exact, 40 chaupais.
+- **Ganga** — 33/33 (27 exact, 6 spelling variants such as साठि/साथी, पद/पड), 40 chaupais, printed numbering ॥4॥ ॥8॥ ॥24॥ and the final doha match.
+- **Tulsi** — 25/25 exact; printed numbering "२०" falls on exactly the 20th chaupai in the file; 40 chaupais; ending matches.
+- **Vishwakarma** — 27/27 (25 exact, 2 spelling variants), 40 chaupais, closing chhand matches.
+- **Narmada** — 43/43 (28 exact, 15 spelling variants of the ै/े kind), 40 chaupais, ending matches.
+- **Sheetala** — a different printed edition from bhaktibharat's (drikpanchang-style readings: पीरा/पीड़ा, गुणखानी/गुणधानी); 30 of 37 lines identical, the rest spelling variants, the printed closing "यह चालीसा शीतला…" doha is not in the file. 39 chaupais.
+  The file's "पाठ के लाभ" for Sheetala says protection from infectious diseases — held back from the page (a health claim); only "मुख्य भाव" is shown. Decide the wording and add it back in lib/aarti-extra.js.
+- **Ram** — 48/48 printed lines present (6 spelling variants); the printed numbers ॥10॥ and ॥30॥ fall on exactly the 10th and 30th chaupai of the file; closing dohas match. 46 chaupai-couplets because both variant couplets ("और आस मन में…" and "तीनहुँ काल…") are present.
+- **Bhairav** — 48/50 present; the printed final doha "जो यह चालीसा पढ़े प्रेम सहित सत बार…" is not in the file (it ends with "जय जय जय भैरव बटुक स्वामी…", the other common ending). 36 chaupais.
+- **Kali** — all 31 sampled lines of the "जय काली जगदम्ब जय…" edition are in the file and the ending doha matches. The file has 54 couplets; the extra ones beyond the sampled lines were NOT compared — please check once against your trusted print.
+
+## HELD BACK (7) — kept in lib/chalisa-pending.js (not on the site; each entry has a `review` note)
+- **Gayatri** — printed 40 chaupais, file 35, some lines reworded ("सब समर्थ गायत्री माता" missing).
+- **Krishna** — printed 40, file 35; last chaupai and the closing doha ("अष्ट सिद्धि नव निधि मिले, कृपा करें बनवारी") are not in the printed edition.
+- **Lakshmi** — printed 29 (bharatdiscovery) or 39 (bhaktibharat); the file has 23: the first 22 match, then its own ending and a closing doha found in no print.
+- **Santoshi Mata** — printed edition opens "बन्दौं सन्तोषी चरण रिद्धि-सिद्धि दातार", 40 chaupais and a different closing doha; the file opens differently, has 30 chaupais and a closing doha found in no print.
+- **Surya** — (compared later, Dec 2026) it IS the traditional Surya Chalisa but incomplete: the months passage ("अरुण माघ महं सूर्य फाल्गुन" … "कातिक होत दिवाकर नेता") and the couplet "दूर हटत सो भव के भ्रमसों" are missing (28 chaupais in the file).
+- **Radha, Navgrah** — (compared later, Dec 2026) the file's texts are NOT the traditional chalisas: the printed Radha Chalisa opens "जय वृषभान कुंवारी श्री श्यामा…"; the printed Navgrah Chalisa opens "श्री गणपति गुरुपद कमल, प्रेम सहित सिरनाय…" with a stuti for each graha. The file's versions look newly written and must not be shown as the traditional chalisa.
+- **Kuber** — the file has only three mantras (Kuber mantra, beej mantra, gayatri) — no chalisa text, so nothing was imported. Needs either the real chalisa text or a decision to publish the three mantras as a "Kuber mantra" page.
+Reminder for modern chalisas (Santoshi Mata, Navgrah, Khatu Shyam, Radha etc.): confirm you may publish the exact edition you use.
+
+Added by me (not in the file — please confirm): "रचना: पारंपरिक"; the deity-day lines; English translations of "मुख्य भाव"/"पाठ के लाभ".
+
+## Drikpanchang validation (Dec 2026)
+Requested by the owner. Drikpanchang pages are marked "All images and data — copyright drikpanchang.com", so they were used ONLY to compare; none of their text was copied into the site.
+- **Surya** — full page read (40 couplets). The file has couplets 1–28 only (17 identical, 10 with spelling-level differences, couplet 9 second line different); couplets 29–40 are missing. Still pending until those 12 couplets are supplied.
+- **Krishna** — only the first 25 couplets could be read (then bot-blocked): all present in the file, 2 lines differ. 35 vs 40 couplets, closing doha altered. Still pending.
+- **Gayatri** — Drikpanchang page readable only in part (via search); with four other editions: the file omits the closing benefits passage, about 12 couplets ("घर वर सुख प्रद लहैं कुमारी…" … "सुमिरन करे सुरूयि बडभागी…"). 35 vs 40 couplets. Still pending.
+- **Lakshmi** — Drikpanchang opens with the "मातु लक्ष्मी करि कृपा…" and "रामदास धरि ध्यान नित…" dohas; the file lacks the second doha and, after about 22 couplets, has its own ending instead of the printed tail and closing doha. Still pending.
+- **Santoshi Mata** — no page on Drikpanchang; eight other sites agree with each other and not with the file. Still pending.
+- **Radha** — Drikpanchang (40 couplets, opens "जय वृषभानु कुँवरि श्री श्यामा…"): 24 of 27 printed lines are not in the file; the file's text is newly written. Not publishable as the traditional chalisa.
+- **Navgrah** — Drikpanchang confirms the traditional text (opens "श्री गणपति गुरुपद कमल…", "विरचित सुन्दरदास"); the file's text is different and newly written. Not publishable as the traditional chalisa.
+Drikpanchang blocks automated page fetches (bot detection) after the first request, so its pages could only be read partly, through search results.

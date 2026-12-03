@@ -122,11 +122,11 @@ After adding variables, trigger a redeploy: Deployments -> latest -> ⋯ -> Rede
 
 ## Step 8 - Update Supabase redirect URL
 
-Once you have your real Vercel URL (or custom domain, e.g. https://luckfixer.jaigahoi.in):
+Once you have your real Vercel URL (or custom domain, e.g. https://www.astrobharat.in):
 
 1. Supabase -> Authentication -> URL Configuration
-2. Site URL = https://luckfixer.jaigahoi.in
-3. Redirect URLs = https://luckfixer.jaigahoi.in/auth/callback
+2. Site URL = https://www.astrobharat.in
+3. Redirect URLs = https://www.astrobharat.in/auth/callback
 
 If using a custom domain, add it in Vercel: Project -> Settings -> Domains.
 
@@ -148,7 +148,7 @@ If this service is down or cold-starting, the app gracefully falls back to the a
 ## Step 10 - Admin: change free tier limits
 
 ```bash
-curl -X PATCH https://luckfixer.jaigahoi.in/api/admin/plan \
+curl -X PATCH https://www.astrobharat.in/api/admin/plan \
   -H "x-admin-secret: your-admin-secret" \
   -H "Content-Type: application/json" \
   -d "{\"plan_type\": \"chat\", \"free_chats_day\": 8, \"free_mins_day\": 15}"

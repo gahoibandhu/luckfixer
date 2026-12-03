@@ -1,5 +1,30 @@
 # LuckFixer2 — Changelog
 
+## Session: Purana domain hataane ke baad SEO clean-up (Dec 2, 2026) — v19.10
+
+Share text me BRAND.host purana domain deta tha (ab www.astrobharat.in); har page ka og:url home tha (hataya); sitemap me 3 duplicate URL aur sab par ek hi lastmod tha
+(ab 266 unique, lastmod sirf 17 daily pages par); home par Organization + WebSite JSON-LD; email CTA regex purane URL se bandha tha (theek); email sender ab env NOTIFICATIONS_FROM se badal sakta hai (default wahi);
+AI referer header aur README site ke address se. Deploy se pehle Supabase Auth URL, Google OAuth origin, email sender ki list V19.9-NOTES.md me.
+
+## Session: Canonical / domain consistency (Dec 2, 2026) — v19.9
+
+Live site (www.astrobharat.in) ka canonical aur og:image purane domain luckfixer.jaigahoi.in ka nikla: NEXT_PUBLIC_SITE_URL set nahi tha aur code ka default wahi purana domain tha.
+Default ab https://www.astrobharat.in (astrobharat.in Vercel par www par 308 redirect hota hai). Root layout ka site-wide canonical hataya (har bina-canonical page home ka canonical le leta tha),
+/login ko apna canonical, e-mail links BRAND se. Vercel me NEXT_PUBLIC_SITE_URL=https://www.astrobharat.in set karna baaki. Detail: V19.9-NOTES.md.
+
+## Session: Chalisa batch 3 — baaki chalisa (Dec 1, 2026) — v19.5
+
+Chalisa.txt ke baaki sections: Vishnu-wale section me 5 chalisa nikle (Vishnu, Ganga, Tulsi, Vishwakarma, Narmada); 9 chalisa live (Vishnu, Ganga, Tulsi, Vishwakarma, Narmada, Sheetala, Ram, Bhairav, Kali) — har ek chhape sanskaran se milaya.
+Ab /aarti/… par kul 23 pages. 7 chalisa (Gayatri, Krishna, Lakshmi, Santoshi, Surya, Radha, Navgrah) rok kar (Surya adhoora; Radha aur Navgrah ka file-paath paramparik chalisa nahi, naya likha hua) `lib/chalisa-pending.js` me (site par nahi): file ka text chhape sanskaran se chhota/badla hua nikla. Kuber me sirf 3 mantra the.
+Page: "मुख्य भाव"/"पाठ के लाभ" ab alag-alag optional. Sheetala ka "लाभ" (health dawa) roka gaya. Detail: CHALISA-REVIEW-LOG.md.
+
+## Session: Chalisa batch 2 (Dec 1, 2026) — v19.4
+
+Chalisa.txt (owner's collection) se 5 chalisa jude: Shani, Khatu Shyam, Durga, Ganesh, Saraswati (ab 14 pages /aarti/…; search aur sitemap me apne-aap).
+Text file se akshar-ba-akshar import (round-trip test), chhape sanskaran se milaan CHALISA-REVIEW-LOG.md me.
+Page: "मुख्य भाव" aur "पाठ के लाभ (श्रद्धा और मान्यता के अनुसार)" ka naya hissa (`about` field); chalisa pages se "आरती कैसे करें" hata diya (sirf aarti pages par).
+Hanuman aur Shiv chalisa ka text nahi badla.
+
 ## Session: Kundli Milan me chat (Nov 30, 2026) — v19.3
 
 ### Maang
