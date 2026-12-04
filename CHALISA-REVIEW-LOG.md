@@ -87,3 +87,31 @@ Requested by the owner. Drikpanchang pages are marked "All images and data — c
 - **Radha** — Drikpanchang (40 couplets, opens "जय वृषभानु कुँवरि श्री श्यामा…"): 24 of 27 printed lines are not in the file; the file's text is newly written. Not publishable as the traditional chalisa.
 - **Navgrah** — Drikpanchang confirms the traditional text (opens "श्री गणपति गुरुपद कमल…", "विरचित सुन्दरदास"); the file's text is different and newly written. Not publishable as the traditional chalisa.
 Drikpanchang blocks automated page fetches (bot detection) after the first request, so its pages could only be read partly, through search results.
+
+---
+
+# Batch 4 (Dec 2026) — the owner re-sent the missing texts
+Sent: Surya (full), Krishna, Lakshmi, Radha, Navgrah, Kuber, Santoshi Mata, Gayatri. (The first Gayatri and Santoshi copies came from a PDF whose font broke the matras and could not be read; clean copies were sent afterwards.)
+Imported as given (round-trip test: every character of each text is on the page, in order, apart from the fixes below). Layout normalised as before.
+
+## LIVE now (7 more -> 30 pages in /aarti)
+- **Surya** — 40/40 couplets identical to Drikpanchang.
+- **Krishna** — 40 couplets; printed verse numbers ॥10 and ॥30 fall exactly on the 10th and 30th couplet; first 25 couplets compared with Drikpanchang/bhaktibharat (22 identical, 2 spelling-level, 1 different); closing doha matches the printed one.
+- **Lakshmi** — 40 couplets; all 40 sampled printed lines present (36 identical, 4 spelling-level such as बुद्घि/बुद्धि). The intro paragraph before the title (it says Lakshmi Chalisa removes "दरिद्रमा" and cures Venus doshas) was NOT imported.
+- **Radha** — 40 couplets; the 11 sampled couplets identical to Drikpanchang. The owner's text was cut at the very end ("…श्रीवृन्दा").
+- **Navgrah** — 40 couplets: nine graha stutis (Surya to Ketu) + the "नवग्रह शांति फल" section; opens and closes like Drikpanchang's ("विरचित सुन्दरदास").
+- **Santoshi Mata** — 40 couplets; the printed verse numbers ॥4॥ ॥8॥ … ॥40॥ fall exactly on the 4th, 8th … 40th couplet; opening and closing dohas as in the printed edition.
+- **Kuber** — 44 couplets; printed numbers ॥4॥, ॥20॥ and ॥44॥ (bhaktibharat) fall on the 4th, 20th and 44th couplet; Drikpanchang's text agrees where it could be read. (The earlier file only had three mantras.)
+
+## Fixes made to the owner's texts (revert any in lib/aarti-extra.js if you disagree)
+- Surya: "!" after the names removed (typographic). Krishna: "ननन्दलाला" -> "नन्दलाला"; "दै भिन्हीं तृण चीर सहारा" -> "दै भीमहिं तृण चीर सहारा" (printed edition, Bhima).
+- Lakshmi: "दर्शन दजै" -> "दर्शन दीजै"; missing closing "॥" added after "विश्व विदित त्रिभुवन की स्वामी".
+- Radha: last line completed from the known doha: "करहुँ निरंतर बास मैं, श्रीवृन्दावन धाम" — **please confirm** against your source.
+- Navgrah: a web-copy leftover "ertisement: 0:17" removed. Kuber: a stray "\" line removed. Santoshi: zero-width joiners (श्‍व / निश्‍चय) removed; printed verse numbers removed from all texts.
+- Santoshi couplet 21 ends with "।" instead of "॥" in the owner's text — left as is.
+
+## STILL PENDING (lib/chalisa-pending.js)
+- **Gayatri** — the clean text is the SHORT edition (19 chaupais); the printed edition (Drikpanchang etc.) has 40. Needs a clean copy of all 40 (copy it from the web page, not from the PDF).
+
+Modern compositions (Santoshi Mata, Kuber, Navgrah's printed edition credits Sundardas) — confirm you may publish the exact edition you used. Benefit lines ("पाठ के लाभ") and deity-day lines are from your earlier file / my additions as noted before; the Kuber page has no "मुख्य भाव/पाठ के लाभ" yet.
+

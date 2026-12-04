@@ -1,5 +1,14 @@
 # LuckFixer2 — Changelog
 
+## Session: Chalisa batch 4 — baaki chalisa (Dec 3, 2026) — v19.12
+
+Owner ke bheje text se 7 chalisa live: Surya, Krishna, Lakshmi, Radha, Navgrah, Santoshi Mata, Kuber (ab /aarti/… par 30 pages). Har ek chhape sanskaran/Drikpanchang se milaya
+(Surya 40/40 barabar; Santoshi, Kuber, Krishna ke chhape verse-number theek usi jodi par). Gayatri abhi pending (bheja hua text chhota 19-chaupai sanskaran hai, chhape me 40). Detail: CHALISA-REVIEW-LOG.md.
+
+## Session: Final pre-deploy touches (Dec 3, 2026) — v19.11
+
+Email sender default ab notifications@astrobharat.in (Resend me domain update ho chuka); BRAND.contactEmail ab env NEXT_PUBLIC_CONTACT_EMAIL se (pehle khaali tha). Build output me "jaigahoi" 0. Detail: V19.9-NOTES.md.
+
 ## Session: Purana domain hataane ke baad SEO clean-up (Dec 2, 2026) — v19.10
 
 Share text me BRAND.host purana domain deta tha (ab www.astrobharat.in); har page ka og:url home tha (hataya); sitemap me 3 duplicate URL aur sab par ek hi lastmod tha
