@@ -20,7 +20,7 @@ export default function AartiIndex() {
           <Link key={a.slug} href={`/aarti/${a.slug}`} className="pub-tool">
             <span className="pub-glyph" aria-hidden="true">{a.kind === 'chalisa' ? '🕉' : '🪔'}</span>
             <span><b><Bi hi={a.hi} en={a.en} /></b>
-              <span className="d"><Bi hi={`${a.deity.hi} · ${a.days.hi}`} en={`${a.deity.en} · ${a.days.en}`} /></span></span>
+              <span className="d"><Bi hi={[a.deity.hi, a.days.hi].filter(Boolean).join(' · ')} en={[a.deity.en, a.days.en].filter(Boolean).join(' · ')} /></span></span>
           </Link>
         ))}
       </div>
@@ -28,6 +28,7 @@ export default function AartiIndex() {
         <Bi hi="ये सदियों पुराने पारंपरिक पाठ हैं। लोक-आरतियों के शब्दों में अलग-अलग क्षेत्रों में थोड़ा अंतर मिलता है; यहाँ सबसे प्रचलित रूप दिया गया है। अपने परिवार या गुरु की परंपरा का पाठ भिन्न हो तो उसे ही अपनाएँ।"
             en="These are centuries-old traditional texts. The wording of folk aartis varies slightly from region to region; this is the commonly printed form. If your family or guru follows a different version, use that one." />
       </p>
+      <p style={{ marginTop: '14px', fontSize: '14px' }}><Link href="/mantra-stotra" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ मंत्र एवं स्तोत्र" en="→ Mantras & Stotras" /></Link></p>
       <p style={{ marginTop: '14px', fontSize: '14px' }}><Link href="/vrat" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ व्रत की पूजा विधि और कथा" en="→ Vrat puja vidhi and katha" /></Link></p>
     </PublicShell>
   );

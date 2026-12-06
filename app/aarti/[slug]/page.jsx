@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params; const a = aartiBySlug(slug); if (!a) return {};
   return {
     title: `${a.hi} — पूरा पाठ | ${a.en} Lyrics`,
-    description: `${a.hi} का पूरा पाठ बड़े अक्षरों में। ${a.deity.hi} — ${a.days.hi}. Full text of the ${a.en} in Hindi.`,
+    description: `${a.hi} का पूरा पाठ बड़े अक्षरों में। ${[a.deity.hi, a.days.hi].filter(Boolean).join(' — ')}. Full text of the ${a.en} in Hindi.`,
     alternates: { canonical: `/aarti/${a.slug}` },
   };
 }
@@ -23,7 +23,7 @@ export default async function AartiPage({ params }) {
   return (
     <PublicShell>
       <PageHero glyph={a.kind === 'chalisa' ? '🕉' : '🪔'} title={<Bi hi={a.hi} en={a.en} />}
-        sub={<Bi hi={`${a.deity.hi} · ${a.days.hi} · रचना: ${a.by.hi}`} en={`${a.deity.en} · ${a.days.en} · By: ${a.by.en}`} />} />
+        sub={<Bi hi={[a.deity.hi, a.days.hi, `रचना: ${a.by.hi}`].filter(Boolean).join(' · ')} en={[a.deity.en, a.days.en, `By: ${a.by.en}`].filter(Boolean).join(' · ')} />} />
       <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--color-text-secondary)', lineHeight: 1.7 }}><Bi hi={a.note.hi} en={a.note.en} /></p>
       <ReadingText text={a.text} />
       {a.about && (a.about.meaning || a.about.benefits) && (
