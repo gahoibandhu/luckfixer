@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { msAllPaths } from '@/lib/devotional';
 import { RASHIS } from '@/lib/public-content';
 import { BRAND } from '@/lib/brand';
 import { AARTIS } from '@/lib/aarti';
@@ -34,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...RASHIS.map(r => ({ url: `${base}/rashifal/${r.slug}`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.8 })),
     ...Array.from({ length: 9 }, (_, i) => ({ url: `${base}/moolank/${i + 1}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
   ];
+  // v19.13: hub, group and item pages of the mantra / stotra library (owner-supplied texts only)
+  entries.push(...msAllPaths().map(p => ({ url: base + p, changeFrequency: 'monthly' as const, priority: p === '/mantra-stotra' ? 0.6 : 0.5 })));
   // v19.9: /tyohar, /vrat and /aarti were listed twice (in `guides` and in `stable`); a sitemap should hold each URL once.
   const seen = new Set<string>();
   return entries.filter(e => (seen.has(e.url) ? false : (seen.add(e.url), true)));
