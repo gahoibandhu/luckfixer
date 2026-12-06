@@ -1,0 +1,823 @@
+/* app/globals.css — Luckfixer 2.0 design system */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Brand tokens ─────────────────────────────────────────── */
+:root {
+  /* Backgrounds — warm, paper-like neutrals (not stark white/gray) */
+  --color-background-primary:   #ffffff;
+  --color-background-secondary: #f5f4ef;
+  --color-background-tertiary:  #ece9e0;
+  --color-background-info:      #e6f1fb;
+  --color-background-warning:   #faeeda;
+
+  /* Text — warm near-black instead of pure black */
+  --color-text-primary:   #2d2a26;
+  --color-text-secondary: #6b6560;
+  --color-text-tertiary:  #96908a;
+  --color-text-info:      #185fa5;
+  --color-text-success:   #3b6d11;
+  --color-text-warning:   #854f0b;
+  --color-text-danger:    #a32d2d;
+
+  /* Borders */
+  --color-border-tertiary:  rgba(45,42,38,0.08);
+  --color-border-secondary: rgba(45,42,38,0.16);
+
+  /* Radii */
+  --border-radius-sm: 8px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+
+  /* Brand accent — warm clay/terracotta */
+  --color-brand:        #da7756;
+  --color-brand-light:  #f3e3db;
+  --color-brand-glow:   rgba(218,119,86,0.16);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-med:  0.25s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-primary:   #262624;
+    --color-background-secondary: #30302e;
+    --color-background-tertiary:  #1e1d1b;
+    --color-background-info:      #042c53;
+    --color-background-warning:   #412402;
+    --color-text-primary:   #f5f4ef;
+    --color-text-secondary: #b8b3ab;
+    --color-text-tertiary:  #8a8580;
+    --color-text-info:      #85b7eb;
+    --color-text-success:   #97c459;
+    --color-text-warning:   #fac775;
+    --color-text-danger:    #f09595;
+    --color-border-tertiary:  rgba(255,255,255,0.08);
+    --color-border-secondary: rgba(255,255,255,0.16);
+    --color-brand:       #e8a47c;
+    --color-brand-light: #40332c;
+    --color-brand-glow:  rgba(232,164,124,0.14);
+  }
+}
+
+/* ── Base reset ───────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--color-background-tertiary);
+  color: var(--color-text-primary);
+  font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, select, button, textarea {
+  font-family: inherit;
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 8px 10px;
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-glow);
+}
+
+button:active { transform: scale(0.98); }
+
+/* ── Keyframe animations ──────────────────────────────────── */
+
+/* Page fade-in on mount */
+@keyframes lf-fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Message bubble slide-in */
+@keyframes lf-slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Thinking dots */
+@keyframes lf-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+
+/* Score meter fill */
+@keyframes lf-meterFill {
+  from { width: 0%; }
+}
+
+/* Shimmer for skeleton loading */
+@keyframes lf-shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+/* Star twinkle for lucky number display */
+@keyframes lf-twinkle {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.92); }
+}
+
+/* ── Logo classes ─────────────────────────────────────────── */
+.lf-logo-lg {
+  width: 128px;
+  height: 128px;
+  border-radius: 28%;
+  object-fit: cover;
+  box-shadow: 0 6px 32px var(--color-brand-glow), 0 2px 8px rgba(0,0,0,0.12);
+  display: block;
+}
+
+.lf-logo-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: 24%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px var(--color-brand-glow);
+}
+
+/* Sidebar logo — medium size */
+.lf-logo-md {
+  width: 40px;
+  height: 40px;
+  border-radius: 22%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* ── Page entry animation ─────────────────────────────────── */
+.lf-page {
+  animation: lf-fadeIn 0.3s ease both;
+}
+
+/* ── Card component ───────────────────────────────────────── */
+.lf-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+  margin-bottom: 10px;
+  animation: lf-fadeIn 0.3s ease both;
+}
+
+.lf-card:hover {
+  border-color: var(--color-border-secondary);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: all var(--transition-med);
+}
+
+/* ── Chat message bubbles ─────────────────────────────────── */
+.lf-msg-bubble {
+  max-width: 75%;
+  animation: lf-slideUp 0.2s ease both;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+/* ── Thinking indicator ───────────────────────────────────── */
+.lf-thinking {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  border-bottom-left-radius: 4px;
+  width: fit-content;
+}
+
+.lf-thinking-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-brand);
+  border-radius: 50%;
+  animation: lf-dot 1.4s ease-in-out infinite;
+}
+.lf-thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.lf-thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Inline loading dots (buttons/labels mid-action) ─────────
+   Uses currentColor so it matches whatever text color the button
+   already has, unlike .lf-thinking-dot which is hardcoded to the
+   brand color for chat bubbles. */
+.lf-loading-dots {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.lf-loading-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: lf-dot 1.4s ease-in-out infinite;
+}
+.lf-loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.lf-loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Spinner (analyzing / processing states) ─────────────────── */
+.lf-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: lf-spin 0.7s linear infinite;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+@keyframes lf-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Analyzing button — distinct brand-highlighted "active" state,
+   NOT the same flat gray used for a plain disabled button, so it's
+   visually obvious something is actively happening ────────────── */
+.lf-btn-analyzing {
+  background: var(--color-brand) !important;
+  color: #fff !important;
+  cursor: wait !important;
+  box-shadow: 0 0 0 4px var(--color-brand-glow);
+  animation: lf-analyzing-pulse 1.8s ease-in-out infinite;
+}
+@keyframes lf-analyzing-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px var(--color-brand-glow); }
+  50%      { box-shadow: 0 0 0 8px var(--color-brand-glow); }
+}
+
+/* ── Skeleton loading ─────────────────────────────────────── */
+.lf-skeleton {
+  background: linear-gradient(90deg,
+    var(--color-background-secondary) 25%,
+    var(--color-background-tertiary) 50%,
+    var(--color-background-secondary) 75%
+  );
+  background-size: 800px 100%;
+  animation: lf-shimmer 1.5s infinite;
+  border-radius: var(--border-radius-md);
+}
+
+/* ── Score / meter bar ─────────────────────────────────────── */
+.lf-meter-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-background-secondary);
+  overflow: hidden;
+}
+.lf-meter-fill {
+  height: 100%;
+  border-radius: 3px;
+  animation: lf-meterFill 0.8s ease both;
+}
+
+/* ── Watermark — subtle brand stamp ──────────────────────── */
+/* Used on chat backgrounds and exportable cards */
+.lf-watermark {
+  position: relative;
+}
+.lf-watermark::after {
+  content: 'AstroBharat · astrobharat.in';
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: var(--color-text-tertiary);
+  opacity: 0.5;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Brand pill — "Powered by Luckfixer" stamp ───────────── */
+.lf-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  border: 0.5px solid var(--color-brand);
+  border-radius: 999px;
+  padding: 3px 8px;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+/* ── Primary button ───────────────────────────────────────── */
+.lf-btn-primary {
+  background: var(--color-text-primary);
+  color: var(--color-background-primary);
+  border: none;
+  border-radius: var(--border-radius-md);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  width: 100%;
+}
+.lf-btn-primary:hover  { opacity: 0.88; }
+.lf-btn-primary:active { transform: scale(0.98); }
+.lf-btn-primary:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+/* ── Secondary button ─────────────────────────────────────── */
+.lf-btn-secondary {
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.lf-btn-secondary:hover { background: var(--color-background-tertiary); }
+
+/* ── Quick-action pill buttons (chat) ────────────────────── */
+.lf-quick-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: var(--color-background-secondary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+}
+.lf-quick-btn:hover:not(:disabled) {
+  background: var(--color-brand-light);
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+.lf-quick-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ── Form grid ────────────────────────────────────────────── */
+.lf-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lf-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .lf-form-grid { grid-template-columns: 1fr; }
+  .lf-form-grid > div { grid-column: 1 !important; }
+}
+
+/* ── Section heading ─────────────────────────────────────── */
+.lf-section-heading {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin: 0 0 10px;
+}
+
+/* ── Mobile sidebar ───────────────────────────────────────── */
+.lf-sidebar-overlay { display: none; }
+.lf-chat-shell { height: 100dvh; }
+
+/* ── Kundli Detail Panel — desktop: right-docked side panel;
+   mobile: bottom sheet. Same component, different layout via CSS. ── */
+.lf-detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 40;
+}
+
+.lf-detail-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 400px;
+  max-width: 92vw;
+  background: var(--color-background-primary);
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+  animation: lf-panel-slide-in-right 0.22s ease;
+}
+
+@keyframes lf-panel-slide-in-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@media (max-width: 768px) {
+  .lf-detail-panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 82vh;
+    border-radius: 16px 16px 0 0;
+    animation: lf-panel-slide-in-up 0.22s ease;
+  }
+
+  @keyframes lf-panel-slide-in-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+}
+
+/* ── Admin: Chat Audit — desktop shows classic 2-column list+panel;
+   mobile hides the separate panel and expands messages inline in an
+   accordion right under the clicked session instead, so there's no long
+   scroll past the whole session list first. ─────────────────────── */
+.lf-chat-audit-inline { display: none; }
+
+@media (max-width: 768px) {
+  .lf-chat-audit-inline { display: block; }
+  .lf-chat-audit-panel  { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .lf-mobile-only { display: flex !important; }
+
+  .lf-sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    height: calc(100dvh - 64px) !important; /* leave room for the bottom nav below it (overrides the inline 100dvh) */
+    z-index: 30;
+    transform: translateX(-100%);
+    transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 2px 0 20px rgba(0,0,0,0.18);
+  }
+  .lf-sidebar-open { transform: translateX(0); }
+  .lf-sidebar-overlay { display: block; bottom: 64px; }
+  .lf-msg-bubble { max-width: 88% !important; font-size: 14px; }
+
+  /* Chat's own shell now shares the screen with the always-visible
+     bottom nav (64px incl. safe area) instead of claiming the full
+     100dvh — otherwise the composer would sit underneath the nav. */
+  .lf-chat-shell { height: calc(100dvh - 64px) !important; }
+}
+
+/* ── Bottom tab bar (mobile only) ─────────────────────────── */
+.lf-bottom-nav { display: none; }
+.lf-bottom-nav-spacer { display: none; }
+
+@media (max-width: 768px) {
+  .lf-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 45;
+    background: var(--color-background-primary);
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+
+  .lf-bottom-nav-item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 2px;
+    font-size: 10px;
+    font-family: inherit;
+  }
+  .lf-bottom-nav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Room for the bar so page content (buttons, forms) never sits
+     underneath it. Applied by BottomNav itself as an in-flow spacer
+     div right after page content — not a blanket body rule, since
+     /chat and /admin lock their own inner container to 100vh and a
+     body-level rule would push them into an unwanted extra scroll. */
+  .lf-bottom-nav-spacer { display: block; height: 64px; }
+}
+
+/* ── Utility ──────────────────────────────────────────────── */
+.lf-divider {
+  height: 0.5px;
+  background: var(--color-border-tertiary);
+  margin: 12px 0;
+}
+
+/* ── Voice input — pulsing ring while listening ──────────────── */
+@keyframes lf-mic-pulse {
+  0%   { box-shadow: 0 0 0 0 var(--color-brand-glow); }
+  70%  { box-shadow: 0 0 0 10px rgba(218,119,86,0); }
+  100% { box-shadow: 0 0 0 0 rgba(218,119,86,0); }
+}
+.lf-mic-listening {
+  animation: lf-mic-pulse 1.4s ease-out infinite;
+  background: var(--color-brand) !important;
+  color: #fff !important;
+  border-color: var(--color-brand) !important;
+}
+
+/* ── Voice output — speaker button subtle active state ───────── */
+.lf-speaker-active {
+  color: var(--color-brand) !important;
+}
+
+/* ── Composer — Claude-style rounded capsule input ───────────── */
+.lf-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  background: var(--color-background-primary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-xl);
+  padding: 8px 8px 8px 16px;
+  box-shadow: 0 1px 3px rgba(45,42,38,0.06);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.lf-composer:focus-within {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-glow);
+}
+.lf-composer textarea {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 0 !important;
+  resize: none;
+  max-height: 160px;
+  background: transparent !important;
+}
+.lf-composer textarea:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+.lf-composer-icon-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-tertiary);
+  background: transparent;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.lf-composer-icon-btn:hover:not(:disabled) {
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+}
+.lf-composer-send {
+  background: var(--color-brand) !important;
+  color: #fff !important;
+}
+.lf-composer-send:hover:not(:disabled) {
+  opacity: 0.9;
+  background: var(--color-brand) !important;
+}
+.lf-composer-send:disabled {
+  background: var(--color-border-secondary) !important;
+  color: var(--color-text-tertiary) !important;
+  cursor: default;
+}
+
+/* ── Life-details chips (marital status / children) ─────────── */
+@keyframes lf-chipIn { from { opacity:0; transform: translateY(6px) scale(.96); } to { opacity:1; transform:none; } }
+.lf-chip { animation: lf-chipIn .28s ease both; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.lf-chip:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.lf-chip:active:not(:disabled) { transform: scale(.95); }
+
+/* ── Public (no-login) pages ─────────────────────────────────────────────
+   Scoped to .pub so the logged-in app keeps its own look. Re-themes every var(--color-*) the shared
+   components use: cool indigo-grey page, white cards, marigold accent. */
+.pub {
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #eef1f8;
+  --color-background-tertiary: #f3f5fa;
+  --color-background-info: #e8efff;
+  --color-background-warning: #fff3d6;
+  --color-text-primary: #151c36;
+  --color-text-secondary: #46506b;
+  --color-text-tertiary: #7a839a;
+  --color-text-info: #2446b3;
+  --color-text-success: #0f766e;
+  --color-text-warning: #8a5a00;
+  --color-text-danger: #b42318;
+  --color-border-tertiary: #e1e6f1;
+  --color-border-secondary: #c9d1e3;
+  --pub-night: #12183a;
+  --pub-gold: #f0a81c;
+  font-family: var(--font-mukta), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--color-background-tertiary);
+  color: var(--color-text-primary);
+}
+@media (prefers-color-scheme: dark) {
+  .pub {
+    --color-background-primary: #181f43;
+    --color-background-secondary: #1f2750;
+    --color-background-tertiary: #0e1330;
+    --color-background-info: #1b2a63;
+    --color-background-warning: #3a2c08;
+    --color-text-primary: #eef1ff;
+    --color-text-secondary: #b8c0dc;
+    --color-text-tertiary: #8a93b3;
+    --color-text-info: #9db4ff;
+    --color-text-success: #5fd3c7;
+    --color-text-warning: #f6c76b;
+    --color-text-danger: #ff9b8f;
+    --color-border-tertiary: #2a3366;
+    --color-border-secondary: #3a4580;
+  }
+}
+.pub * { box-sizing: border-box; }
+.pub h1, .pub h2.display { font-family: var(--font-tiro), Georgia, serif; font-weight: 400; letter-spacing: 0; }
+.pub a { text-underline-offset: 3px; }
+.pub input, .pub select, .pub button { font-size: 15px; min-height: 42px; }
+.pub input[type='checkbox'] { min-height: 0; width: auto; }
+.pub { overflow-x: clip; }
+.pub-wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.pub-header { position: sticky; top: 0; z-index: 20; background: var(--pub-night); color: #fff; border-bottom: 1px solid rgba(255,255,255,.08); }
+.pub-header a { color: #dfe4ff; text-decoration: none; }
+.pub-header .pub-brand { font-family: var(--font-tiro), Georgia, serif; font-size: 20px; color: #fff; }
+.pub-nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.pub-nav a { padding: 8px 12px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
+.pub-nav a:hover { background: rgba(255,255,255,.1); }
+.pub-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; border: 0; }
+.pub-btn-gold { background: var(--pub-gold); color: #251a00; }
+.pub-btn-gold:hover { filter: brightness(1.06); }
+.pub-btn-line { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.pub-btn-line:hover { background: rgba(255,255,255,.08); }
+.pub-hero { background: var(--pub-night); color: #fff; position: relative; overflow: hidden; }
+.pub-hero::before { content: ''; position: absolute; inset: 0; opacity: .55; pointer-events: none;
+  background-image: radial-gradient(1.2px 1.2px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 78% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 64% 70%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 30% 80%, #fff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 90% 55%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 46% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 62%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 55% 40%, #fff 50%, transparent 51%); }
+.pub-hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; padding: 44px 16px 52px; }
+@media (max-width: 800px) { .pub-hero-grid { grid-template-columns: 1fr; padding: 28px 16px 36px; } }
+.pub-hero h1 { font-size: clamp(30px, 5.2vw, 46px); line-height: 1.2; margin: 0 0 14px; color: #fff; }
+.pub-sky { background: var(--color-background-primary); color: var(--color-text-primary); border-radius: 18px; padding: 18px; box-shadow: 0 18px 40px rgba(5,8,30,.35); }
+.pub-sky dl { margin: 0; }
+.pub-sky .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--color-border-tertiary); font-size: 15px; }
+.pub-sky .row:first-of-type { border-top: 0; }
+.pub-sky dt { color: var(--color-text-tertiary); }
+.pub-sky dd { margin: 0; text-align: right; font-weight: 600; }
+.pub-section { padding: 34px 0 6px; }
+.pub-section h2 { font-size: 22px; margin: 0 0 4px; }
+.pub-section > p.lead { margin: 0 0 16px; color: var(--color-text-secondary); font-size: 15px; }
+.pub-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.pub-tool { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); border-radius: 14px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.pub-tool:hover { border-color: var(--pub-gold); transform: translateY(-2px); }
+.pub-glyph { flex: 0 0 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--pub-night); color: var(--pub-gold); }
+.pub-tool b { display: block; font-size: 16px; color: var(--color-text-primary); }
+.pub-tool span.d { display: block; font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; margin-top: 2px; }
+.pub-rashi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pub-rashi { padding: 12px; background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); border-radius: 12px; text-decoration: none; color: inherit; }
+.pub-rashi:hover { border-color: var(--pub-gold); }
+.pub-faq details { background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.pub-faq summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.pub-faq p { margin: 8px 0 0; font-size: 14px; color: var(--color-text-secondary); line-height: 1.75; }
+.pub-footer { margin-top: 40px; background: var(--pub-night); color: #b8c0dc; font-size: 13px; }
+.pub-footer a { color: #dfe4ff; }
+
+/* ── Desktop-only "Home" bar on logged-in app pages ───────── */
+.lf-app-topbar { display: none; }
+@media (min-width: 769px) {
+  .lf-app-topbar { display: flex; align-items: center; padding: 8px 16px; border-bottom: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); }
+}
+
+/* ── Public pages: chat-first hero, preview and floating chat button ── */
+.pub-fab { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px;
+  background: var(--pub-gold); color: #251a00; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 10px 28px rgba(8,12,40,.35); }
+.pub-fab:hover { filter: brightness(1.06); }
+.pub-chat { background: #0d1230; color: #e9edff; border-radius: 18px; padding: 16px; box-shadow: 0 18px 40px rgba(5,8,30,.4); border: 1px solid rgba(255,255,255,.1); }
+.pub-chat .bar { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #aeb8e6; margin-bottom: 12px; }
+.pub-chat .dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc97; }
+.pub-bubble { max-width: 92%; padding: 10px 14px; border-radius: 14px; font-size: 15px; line-height: 1.65; margin-bottom: 10px; }
+.pub-bubble.me { margin-left: auto; background: var(--pub-gold); color: #251a00; border-bottom-right-radius: 4px; }
+.pub-bubble.ai { background: #1b2350; color: #e9edff; border-bottom-left-radius: 4px; }
+.pub-chat .fake { display: flex; gap: 8px; align-items: center; margin-top: 4px; padding: 6px 6px 6px 14px; border-radius: 12px; background: #151c42; border: 1px solid rgba(255,255,255,.12); font-size: 14px; color: #8d98c9; text-decoration: none; }
+.pub-chat .fake b { margin-left: auto; padding: 8px 14px; border-radius: 9px; background: var(--pub-gold); color: #251a00; font-size: 13px; }
+.pub-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.pub-step { background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); border-radius: 14px; padding: 16px; }
+.pub-step .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--pub-night); color: var(--pub-gold); font-weight: 700; margin-bottom: 8px; }
+.pub-ask { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.pub-ask a { display: block; padding: 13px 14px; border-radius: 12px; background: var(--color-background-primary); border: 1px solid var(--color-border-tertiary); text-decoration: none; color: var(--color-text-primary); font-size: 15px; line-height: 1.5; }
+.pub-ask a:hover { border-color: var(--pub-gold); }
+.pub-ask small { display: block; color: var(--color-text-tertiary); font-size: 12px; margin-bottom: 2px; }
+.pub-skybar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--color-border-tertiary); border: 1px solid var(--color-border-tertiary); border-radius: 14px; overflow: hidden; text-decoration: none; }
+.pub-skybar > div { background: var(--color-background-primary); padding: 12px 14px; }
+.pub-skybar small { display: block; color: var(--color-text-tertiary); font-size: 12px; }
+.pub-skybar b { font-size: 15px; color: var(--color-text-primary); }
+.pub-cta-band { background: var(--pub-night); color: #fff; border-radius: 20px; padding: 28px 22px; text-align: center; }
+.pub-cta-band h2 { color: #fff; margin: 0 0 8px; }
+@media (max-width: 800px) { .pub-fab { bottom: 14px; right: 14px; } }
+
+/* ── Header: logo + brand, two rows on phones (nav pills never get squeezed) ── */
+.pub-header-in { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding-top: 8px; padding-bottom: 6px; }
+.pub-brandlink { display: flex; align-items: center; gap: 10px; margin-right: auto; text-decoration: none; min-width: 0; }
+.pub-logo { border-radius: 22%; object-fit: contain; background: transparent; flex: 0 0 auto; }
+.pub-header .pub-nav { order: 3; flex: 1 0 100%; padding-bottom: 2px; }
+@media (min-width: 900px) {
+  .pub-brandlink { margin-right: 0; }
+  .pub-header .pub-nav { order: 0; flex: 1 1 auto; }
+}
+
+/* ── Page hero band used at the top of every public page ── */
+.pub-pagehero { position: relative; overflow: hidden; background: var(--pub-night); color: #fff; margin: -22px calc(50% - 50vw) 20px; padding: 26px calc(50vw - 50%) 30px; }
+.pub-pagehero::before { content: ''; position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image: radial-gradient(1.2px 1.2px at 8% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 22%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 90% 68%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 78%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 55% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 20% 85%, #fff 50%, transparent 51%); }
+.pub-pagehero::after { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(240,168,28,.28), transparent 68%); pointer-events: none; }
+.pub-pagehero-in { position: relative; max-width: 1040px; margin: 0 auto; padding: 0 16px; display: flex; gap: 16px; align-items: center; }
+.pub-pagehero .gl { flex: 0 0 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: rgba(240,168,28,.14); color: var(--pub-gold); border: 1px solid rgba(240,168,28,.4); }
+.pub-pagehero h1 { margin: 0; color: #fff; font-size: clamp(24px, 4.2vw, 36px); line-height: 1.25; }
+.pub-pagehero p { margin: 6px 0 0; color: #c4ccec; font-size: 15px; line-height: 1.65; max-width: 46em; }
+.pub-pagehero a { color: #f6d58a; }
+@media (max-width: 520px) { .pub-pagehero .gl { flex-basis: 46px; height: 46px; font-size: 23px; border-radius: 13px; } }
+.pub-tool:hover, .pub-rashi:hover, .pub-ask a:hover { box-shadow: 0 8px 22px rgba(20,28,70,.1); }
+
+/* ── Hindu month calendar (/calendar) — every day carries its tithi, nakshatra and observances ── */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--color-border-tertiary); border-radius: 12px; overflow: hidden; background: var(--color-background-primary); }
+.cal-wd { text-align: center; font-size: 12.5px; font-weight: 700; padding: 8px 0; background: var(--color-background-secondary); color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-tertiary); border-right: 1px solid var(--color-border-tertiary); }
+.cal-wd:nth-child(7n), .cal-d:nth-child(7n), .cal-blank:nth-child(7n) { border-right: 0; }
+.cal-masa { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 2px 10px; font-size: 13px; line-height: 1.5; color: var(--color-text-secondary); }
+.cal-masa b { color: var(--color-text-primary); margin-right: 2px; }
+.cal-masa em { font-style: normal; color: var(--color-text-tertiary); font-size: 12px; }
+.cal-sun { color: #c0392b; }
+.cal-blank { min-height: 40px; background: var(--color-background-secondary); opacity: .45; border-right: 1px solid var(--color-border-tertiary); border-bottom: 1px solid var(--color-border-tertiary); }
+.cal-d { display: flex; flex-direction: column; gap: 1px; min-height: 112px; padding: 6px 7px 5px; text-decoration: none; color: var(--color-text-primary); border-right: 1px solid var(--color-border-tertiary); border-bottom: 1px solid var(--color-border-tertiary); border-top: 3px solid transparent; min-width: 0; }
+.cal-d.cal-has { border-top-color: var(--ec, var(--pub-gold)); }
+.cal-d:hover { background: var(--color-background-secondary); }
+.cal-d[data-today], .cal-row[data-today] { box-shadow: inset 0 0 0 2px var(--pub-gold); background: var(--color-background-warning); }
+.cal-top { display: flex; justify-content: space-between; align-items: baseline; }
+.cal-n { font-size: 18px; line-height: 1.1; font-weight: 700; }
+.cal-d.cal-sun .cal-n { color: #c0392b; }
+.cal-moon { font-size: 14px; color: var(--color-text-secondary); }
+.cal-tf { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.cal-ts, .cal-dlist { display: none; }
+.cal-te { font-size: 10.5px; color: var(--color-text-tertiary); }
+.cal-nk { font-size: 11.5px; color: var(--color-text-secondary); margin-top: 1px; }
+.cal-e { order: 1; font-size: 12px; line-height: 1.25; font-weight: 700; margin: 3px 0 1px; padding: 2px 5px; border-radius: 4px; border-left: 3px solid currentColor; background: color-mix(in srgb, currentColor 11%, transparent); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cal-top { order: 0; } .cal-more { order: 1; } .cal-tf { order: 2; } .cal-ts { order: 2; } .cal-te { order: 3; } .cal-t2 { order: 3; } .cal-nk { order: 4; }
+.cal-t2 { font-size: 11px; color: var(--color-text-secondary); }
+.cal-more { font-size: 11px; line-height: 1.25; margin-top: 1px; color: var(--color-text-tertiary); font-weight: 500; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 2px 0; font-size: 12px; color: var(--color-text-secondary); }
+.cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cal-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+/* day-by-day list (phones) */
+.cal-row { display: flex; gap: 12px; padding: 10px 6px; border-bottom: 1px solid var(--color-border-tertiary); border-left: 3px solid transparent; text-decoration: none; color: var(--color-text-primary); }
+.cal-row.cal-has { border-left-color: var(--ec, var(--pub-gold)); }
+.cal-row:last-child { border-bottom: 0; }
+.cal-rd { display: flex; flex-direction: column; align-items: center; min-width: 40px; line-height: 1.15; }
+.cal-rd b { font-size: 21px; }
+.cal-rd small { font-size: 11px; color: var(--color-text-secondary); }
+.cal-row.cal-sun .cal-rd b, .cal-row.cal-sun .cal-rd small { color: #c0392b; }
+.cal-rb { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.cal-rev { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+.cal-rp { display: flex; flex-direction: column; gap: 1px; font-size: 12.5px; color: var(--color-text-secondary); line-height: 1.4; }
+.cal-rp em { font-style: normal; color: var(--color-text-tertiary); font-size: 11.5px; }
+@media (max-width: 640px) {
+  .cal-d { min-height: 78px; padding: 4px 1px 3px; align-items: center; text-align: center; gap: 0; }
+  .cal-d .cal-e { text-align: center; }
+  .cal-n { font-size: 16px; }
+  .cal-top { justify-content: center; gap: 2px; }
+  .cal-moon { font-size: 10px; }
+  .cal-tf, .cal-te, .cal-nk, .cal-t2 { display: none; }
+  .cal-ts { display: block; font-size: 11px; font-weight: 600; color: var(--color-text-secondary); }
+  /* the festival name stays in the cell (first one; the rest are in the list below), small enough for a 50px column */
+  .cal-e { order: 3; font-size: 9px; line-height: 1.15; margin: 2px 0 0; padding: 0; border-left: 0; background: none; font-weight: 700; -webkit-line-clamp: 3; word-break: break-word; }
+  .cal-more { order: 4; font-size: 8.5px; margin-top: 1px; }
+  .cal-wd { font-size: 11px; }
+  .cal-dlist { display: block; }
+  .cal-flist { display: none; }
+}
