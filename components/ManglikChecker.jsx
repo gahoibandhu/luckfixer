@@ -21,12 +21,12 @@ export default function ManglikChecker() {
   }
   const hl = res?.marsHouseFromLagna, hm = res?.marsHouseFromMoon;
   const mg = res?.manglik;                       // v19.2: verdict + parihar come from the server (lib/manglik.js)
-  const st = mg?.status;                          // none | full | reduced | cancelled
+  const st = mg?.status;                          // none | full | partial | guru_controlled | cancelled
   const byLagna = mg ? mg.raw : (hl ? MANGLIK_HOUSES.includes(hl) : null), byMoon = MANGLIK_HOUSES.includes(hm);
   const byVenus = mg?.fromVenus;
-  const verdictColor = st === 'full' ? 'var(--color-text-warning)' : st === 'reduced' ? 'var(--color-text-warning)' : 'var(--color-text-success)';
-  const verdictHi = { none: 'मांगलिक संकेत नहीं', full: 'मांगलिक संकेत', reduced: 'हल्का मांगलिक प्रभाव (परिहार सहित)', cancelled: 'मांगलिक दोष भंग — परिहार मिला' }[st];
-  const verdictEn = { none: 'no Manglik indication', full: 'Manglik indication', reduced: 'mild Manglik effect (with a parihar)', cancelled: 'Manglik dosha cancelled — parihar found' }[st];
+  const verdictColor = st === 'full' ? 'var(--color-text-warning)' : (st === 'partial' || st === 'guru_controlled') ? 'var(--color-text-warning)' : 'var(--color-text-success)';
+  const verdictHi = mg?.statusHi;   // v19.13: the named flag comes straight from lib/manglik.js (e.g. "अंशिक मांगलिक (Low Impact)", "मांगलिक — गुरु दृष्टि से नियंत्रित")
+  const verdictEn = mg?.statusEn;
   return (
     <div>
       <div style={{ ...card, marginBottom: '14px' }}>
@@ -55,8 +55,8 @@ export default function ManglikChecker() {
           </div>
           <p style={{ ...card, margin: 0, fontSize: '13px', color: 'var(--color-text-secondary)', lineHeight: 1.75 }}>
             {en
-              ? 'Common rule used: Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house from the Lagna. Traditions differ (some omit the 2nd house) and schools differ on the list of cancellations (parihar). This page checks: Mars in its own or exalted sign, Jupiter or the Moon with Mars (or Jupiter aspecting Mars), and a few other conjunctions. A Manglik partner, age beyond 28 and the like can only be judged from a full chart or a match. This is a basic indication, not a verdict, and should never be the sole basis of a marriage decision.'
-              : 'प्रयुक्त सामान्य नियम: मंगल लग्न से 1, 2, 4, 7, 8 या 12वें भाव में। परंपराओं में अंतर है (कुछ 2रा भाव नहीं गिनते) और परिहार की सूची भी सब जगह एक-सी नहीं है। यह पेज जाँचता है: मंगल का स्वराशि/उच्च होना, मंगल के साथ गुरु या चंद्र की युति (या गुरु की दृष्टि) और कुछ अन्य युतियाँ। जीवनसाथी का मांगलिक होना, 28 वर्ष के बाद आदि को केवल पूरी कुंडली या मिलान से परखा जा सकता है। यह एक बुनियादी संकेत है, अंतिम निर्णय नहीं, और इसे विवाह के निर्णय का एकमात्र आधार न बनाएँ।'}
+              ? 'Common rule used: Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house from the Lagna. The 2nd house is counted only as a partial (mild) Manglik. Schools differ on the list of cancellations (parihar). This page checks: Mars in its own or exalted sign, Jupiter or the Moon with Mars (or Jupiter aspecting Mars), and a few other conjunctions. A Manglik partner, age beyond 28 and the like can only be judged from a full chart or a match. This is a basic indication, not a verdict, and should never be the sole basis of a marriage decision.'
+              : 'प्रयुक्त सामान्य नियम: मंगल लग्न से 1, 2, 4, 7, 8 या 12वें भाव में। 2रे भाव का मंगल केवल अंशिक (हल्का) माना गया है, और परिहार की सूची परंपराओं में एक-सी नहीं है। यह पेज जाँचता है: मंगल का स्वराशि/उच्च होना, मंगल के साथ गुरु या चंद्र की युति (या गुरु की दृष्टि) और कुछ अन्य युतियाँ। जीवनसाथी का मांगलिक होना, 28 वर्ष के बाद आदि को केवल पूरी कुंडली या मिलान से परखा जा सकता है। यह एक बुनियादी संकेत है, अंतिम निर्णय नहीं, और इसे विवाह के निर्णय का एकमात्र आधार न बनाएँ।'}
           </p>
           <div style={{ ...card, background: 'var(--color-background-info)' }}>
             <Link href="/login" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}>{en ? '→ Get the full chart with cancellation checks' : '→ परिहार सहित पूरी कुंडली देखें'}</Link>

@@ -53,6 +53,7 @@ export default function PublicShell({ children, flush = false }) {
             <Link intent href="/vrat-calendar"><Bi hi="व्रत कैलेंडर" en="Vrat calendar" /></Link>
             <Link intent href="/tyohar"><Bi hi="त्योहार" en="Festivals" /></Link>
             <Link intent href="/aarti"><Bi hi="आरती-चालीसा" en="Aarti & Chalisa" /></Link>
+            <Link intent href="/mantra-stotra"><Bi hi="मंत्र-स्तोत्र" en="Mantras & Stotras" /></Link>
             <Link intent href="/vrat"><Bi hi="व्रत विधि व कथा" en="Vrat vidhi & katha" /></Link>
           </div>
           <p style={{ margin: '0 0 6px' }}><Bi hi={DISCLAIMER.hi} en={DISCLAIMER.en} /></p>
