@@ -115,3 +115,12 @@ Imported as given (round-trip test: every character of each text is on the page,
 
 Modern compositions (Santoshi Mata, Kuber, Navgrah's printed edition credits Sundardas) — confirm you may publish the exact edition you used. Benefit lines ("पाठ के लाभ") and deity-day lines are from your earlier file / my additions as noted before; the Kuber page has no "मुख्य भाव/पाठ के लाभ" yet.
 
+---
+
+# Batch 5 (Dec 2026) — Gayatri and the owner's answers
+- **Gayatri** — the owner sent the full text (2 dohas + 40 chaupais + closing doha). Checked against Drikpanchang and four other editions: of 30 couplets compared, 24 identical, 5 spelling-level, 1 edition variant ("सिताम्बर" in the printed edition, "श्वेतांबर" here — both mean white-clad). Live now. Printed verse numbers removed; "॥॥" gaps closed.
+- **Radha** — last doha confirmed by the owner (…रसिकेश्वर घनश्याम। करहुँ निरंतर बास मैं, श्री वृन्दावन धाम॥); our completed line matches.
+- **Sheetala** — "पाठ के लाभ" now uses the owner's wording: "…स्वास्थ्य, शीतलता, सुख-शांति और कष्टों के निवारण के लिए पढ़ा जाता है" (no medical promise).
+- **Kuber** — "मुख्य भाव" and "पाठ के लाभ" added from the owner's text (belief wording heading). Santoshi Mata and Kuber: owner confirmed they may be published.
+- Nothing is pending now; `lib/chalisa-pending.js` is an empty list.
+

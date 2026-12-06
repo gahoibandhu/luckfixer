@@ -1,5 +1,11 @@
 # LuckFixer2 — Changelog
 
+## Session: Library + manglik faisle + milan chat save (Dec 5, 2026) — v19.13
+
+1) devotional_library/tree.json: sirf owner ke diye text publish (49 mantra-stotra pages + 6 aarti); Claude ke likhe 53 aur 15 vrat katha data me hain par online nahi (DEVOTIONAL-REVIEW-LOG.md).
+2) Manglik: 2nd bhaav = partial, Guru = naam wala flag "गुरु दृष्टि से नियंत्रित", marriage score me koi banaya hua number nahi.
+3) Milan chat ab save hoti hai (migration_029_milan_chat.sql chalani hai; table na ho to bhi chat chalti hai). Gayatri aakhri chalisa live. Detail: V19.13-NOTES.md.
+
 ## Session: Chalisa batch 4 — baaki chalisa (Dec 3, 2026) — v19.12
 
 Owner ke bheje text se 7 chalisa live: Surya, Krishna, Lakshmi, Radha, Navgrah, Santoshi Mata, Kuber (ab /aarti/… par 30 pages). Har ek chhape sanskaran/Drikpanchang se milaya
