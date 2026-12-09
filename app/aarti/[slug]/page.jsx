@@ -5,16 +5,16 @@ import PublicShell, { card } from '@/components/PublicShell';
 import Bi from '@/components/Bi';
 import ReadingText from '@/components/ReadingText';
 import { AARTIS, aartiBySlug } from '@/lib/aarti';
+import ShareBar from '@/components/ShareBar';
+import { socialMeta } from '@/lib/share-meta';
 
 export function generateStaticParams() { return AARTIS.map(a => ({ slug: a.slug })); }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params; const a = aartiBySlug(slug); if (!a) return {};
-  return {
-    title: `${a.hi} — पूरा पाठ | ${a.en} Lyrics`,
-    description: `${a.hi} का पूरा पाठ बड़े अक्षरों में। ${[a.deity.hi, a.days.hi].filter(Boolean).join(' — ')}. Full text of the ${a.en} in Hindi.`,
-    alternates: { canonical: `/aarti/${a.slug}` },
-  };
+  const title = `${a.hi} — पूरा पाठ | ${a.en} Lyrics`;
+  const description = `${a.hi} का पूरा पाठ बड़े अक्षरों में। ${[a.deity.hi, a.days.hi].filter(Boolean).join(' — ')}. Full text of the ${a.en} in Hindi.`;
+  return { title, description, alternates: { canonical: `/aarti/${a.slug}` }, ...socialMeta({ title: `${a.hi} — ${a.en}`, description, path: `/aarti/${a.slug}` }) };
 }
 
 export default async function AartiPage({ params }) {
@@ -26,6 +26,7 @@ export default async function AartiPage({ params }) {
         sub={<Bi hi={[a.deity.hi, a.days.hi, `रचना: ${a.by.hi}`].filter(Boolean).join(' · ')} en={[a.deity.en, a.days.en, `By: ${a.by.en}`].filter(Boolean).join(' · ')} />} />
       <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--color-text-secondary)', lineHeight: 1.7 }}><Bi hi={a.note.hi} en={a.note.en} /></p>
       <ReadingText text={a.text} />
+      <ShareBar title={a.hi} path={`/aarti/${a.slug}`} text={a.text.map(st => st.join('\n')).join('\n\n')} />
       {a.about && (a.about.meaning || a.about.benefits) && (
         <section style={{ ...card, marginTop: '14px', fontSize: '14px', lineHeight: 1.8, color: 'var(--color-text-secondary)' }}>
           {a.about.meaning && (<>
