@@ -8,7 +8,7 @@ Items marked `drafted_unverified` (the file says: "written by Claude, needs proo
 texts written from memory can differ from the printed ones. To publish them later: proofread, set `text_status` to `proofread` in `data/devotional_library.json`, redeploy (or add 'drafted_unverified' to PUBLISH_STATUSES if you really want drafts online).
 
 ## Published (56 items): {'mantra': 33, 'arti': 7, 'stotra': 12, 'ashtakam': 4}
-- 49 pages under /mantra-stotra (33 mantras, 12 stotras, 4 ashtakams); empty groups (e.g. Bhairav) are not shown.
+- 49 pages under /mantra-stotra (33 mantras, 12 stotras, 4 ashtakams); empty groups (e.g. Bhairav) are not shown. (Routes: app/mantra-stotra/[kind]/[group]/[slug] — since v19.14; v19.13 used a catch-all folder that git tools disliked.)
 - 6 new aartis at the flat URL /aarti/<slug> (existing /aarti URLs unchanged). `arti-14` (Santoshi Mata aarti) is NOT added again: /aarti/santoshi-mata-aarti already exists.
 - All of them are in the search (new types "मंत्र" and "स्तोत्र"), in sitemap.xml (69 new URLs) and linked from the footer and the /aarti page.
 - Every item page says that the text is a compilation that is not fully proofread (the owner's own notes say "needs proofreading").

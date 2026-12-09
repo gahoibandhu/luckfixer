@@ -1,5 +1,10 @@
 # LuckFixer2 — Changelog
 
+## Session: mantra-stotra folder fix + share bar (Dec 6, 2026) — v19.14
+
+app/mantra-stotra/[[...path]] (git par error deta tha) ki jagah saade [kind]/[group]/[slug] folders; URL wahi. Aarti, chalisa, mantra, stotra pages par ShareBar
+(WhatsApp, Telegram, Facebook, X, share, copy text/link) aur har page ka apna share-preview (og:title/description/url/image). Detail: V19.14-NOTES.md.
+
 ## Session: Library + manglik faisle + milan chat save (Dec 5, 2026) — v19.13
 
 1) devotional_library/tree.json: sirf owner ke diye text publish (49 mantra-stotra pages + 6 aarti); Claude ke likhe 53 aur 15 vrat katha data me hain par online nahi (DEVOTIONAL-REVIEW-LOG.md).
