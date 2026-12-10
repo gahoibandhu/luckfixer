@@ -12,6 +12,11 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: [
         '/admin',
+        '/ai-astrologer',      // sign-in pages (v20.2): nothing for a crawler to read
+        '/dashboard',
+        '/kundli/saved',
+        '/kundli/create',
+        '/kundli/matching',
         '/api/',
         '/calendar?',        // old query-string calendar links (they redirect to /calendar/<year>/<month>)
         '/calendar/ics',     // downloadable files — for people, not crawlers
