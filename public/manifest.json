@@ -2,7 +2,7 @@
   "name": "AstroBharat — वैदिक ज्योतिष AI",
   "short_name": "AstroBharat",
   "description": "Parashari, Lal Kitab और Jaimini पर आधारित AI ज्योतिष सहायक — सभी के लिए",
-  "start_url": "/chat",
+  "start_url": "/ai-astrologer",
   "scope": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

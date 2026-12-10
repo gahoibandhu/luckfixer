@@ -23,7 +23,7 @@ const CASES = [
   ['panchang', '/panchang'], ['rahu kal', '/panchang'], ['choghadiya', '/panchang'], ['पंचांग', '/panchang'],
   ['ekadashi', '/ekadashi'], ['एकादशी', '/ekadashi'], ['purnima', '/purnima'], ['amavasya', '/amavasya'], ['pradosh', '/pradosh'], ['sankashti', '/sankashti'],
   ['rashifal', '/rashifal'], ['mesh rashi', '/rashi/mesh'], ['sade sati', '/sade-sati'], ['manglik', '/manglik'], ['numerology', '/moolank'], ['moolank', '/moolank'],
-  ['kundli milan', '/milan'], ['ai astrologer', '/chat'], ['ram shalaka', '/ram-shalaka'], ['gita', '/gita-shlok'],
+  ['kundli milan', '/kundli/matching'], ['ai astrologer', '/ai-astrologer'], ['create kundli', '/kundli/create'], ['meri kundlian', '/kundli/saved'], ['kundli', '/kundli'], ['ram shalaka', '/ram-shalaka'], ['gita', '/gita-shlok'],
   ['contact', '/contact'], ['faq', '/faq'], ['privacy', '/privacy'], ['mantra', '/mantra-stotra'],
 ];
 const prepared = prepareIndex(data.items);
