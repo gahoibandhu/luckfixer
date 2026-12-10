@@ -2,7 +2,7 @@
 // components/SiteOverlays.jsx — the two things the header and the bottom bar both open: the full menu (drawer) and the search.
 // Mounted ONCE in the root layout. Anything can open them with window.dispatchEvent(new Event('ab:menu')) / ('ab:search');
 // "/" and Ctrl/⌘+K open the search. The search code (and its index) is loaded only the first time it is opened.
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
@@ -64,8 +64,11 @@ export default function SiteOverlays() {
                 <details key={m.id} className="sx-group">
                   <summary><Bi hi={m.hi} en={m.en} /></summary>
                   <ul>
-                    {m.items.map(it => (
-                      <li key={it.href}><Link href={it.href} onClick={close}><Bi hi={it.hi} en={it.en} />{it.login && <span className="sh-lock" aria-label="login needed"> 🔒</span>}</Link></li>
+                    {m.items.map((it, k) => (
+                      <Fragment key={it.href}>
+                        {it.sec && it.sec.en !== m.items[k - 1]?.sec?.en && <li className="sx-sec"><Bi hi={it.sec.hi} en={it.sec.en} /></li>}
+                        <li><Link href={it.href} onClick={close}><Bi hi={it.hi} en={it.en} />{it.login && <span className="sh-lock" aria-label="login needed"> 🔒</span>}</Link></li>
+                      </Fragment>
                     ))}
                   </ul>
                 </details>

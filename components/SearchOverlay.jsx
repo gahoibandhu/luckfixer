@@ -10,7 +10,7 @@ import { prepareIndex, quickSearch, SEARCH_TYPES } from '@/lib/site-search';
 import { useAuthed } from '@/components/ChatLink';
 import { loginUrl } from '@/lib/nav';
 
-const POPULAR = [['हनुमान चालीसा', 'hanuman chalisa'], ['आज का पंचांग', 'aaj ka panchang'], ['राहु काल', 'rahu kaal'], ['एकादशी', 'ekadashi'], ['शिव आरती', 'shiv aarti'], ['राशिफल', 'rashifal']];
+const POPULAR = [['हनुमान चालीसा', 'hanuman chalisa'], ['राम शलाका', 'ram shalaka'], ['हनुमान प्रश्नावली', 'hanuman prashnavali'], ['आज का पंचांग', 'aaj ka panchang'], ['राहु काल', 'rahu kaal'], ['एकादशी', 'ekadashi'], ['शिव आरती', 'shiv aarti'], ['राशिफल', 'rashifal']];
 const RECENT_KEY = 'ab_recent_search';
 let cached = null;   // the index is fetched once per page visit
 let loading = null;
@@ -89,7 +89,7 @@ export default function SearchOverlay({ open, onClose }) {
             <button type="button" role="option" aria-selected={i === active} key={r.u + r.h} className={`sx-r${i === active ? ' on' : ''}`} onMouseEnter={() => setActive(i)} onClick={() => go(r.u)}>
               <span className="sx-rt">{label(r.t)}</span>
               <b>{en ? r.e : r.h}</b>
-              {r.s && <small>{r.s}</small>}
+              {(en ? r.s : (r.sh || r.s)) && <small>{en ? r.s : (r.sh || r.s)}</small>}
             </button>
           ))}
         </div>

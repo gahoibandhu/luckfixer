@@ -3,7 +3,7 @@
 // Desktop: logo + wordmark, five mega-menus, search box, language, AI button, account. Mobile: logo + wordmark, search, language, menu.
 // The mega-menu panels are in the HTML on first load (links visible to search engines); a menu opens on hover (mouse devices), on click/Enter, and closes on Esc or an outside click.
 // Search and the mobile menu are single instances in <SiteOverlays/> (root layout); this header only asks them to open.
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
 import BrandMark from '@/components/BrandMark';
@@ -48,11 +48,14 @@ export default function SiteHeader() {
                 </button>
                 <div className="sh-panel" id={`sh-p-${m.id}`}>
                   <div className="sh-panel-in">
-                    {m.items.map(it => (
-                      <Link key={it.href} href={it.href} className="sh-link" onClick={() => setOpen(null)}>
-                        <b><Bi hi={it.hi} en={it.en} />{it.login && <span className="sh-lock" title="Login" aria-label="login needed">🔒</span>}</b>
-                        <span><Bi hi={it.dHi} en={it.dEn} /></span>
-                      </Link>
+                    {m.items.map((it, k) => (
+                      <Fragment key={it.href}>
+                        {it.sec && it.sec.en !== m.items[k - 1]?.sec?.en && <div className="sh-sec"><Bi hi={it.sec.hi} en={it.sec.en} /></div>}
+                        <Link href={it.href} className="sh-link" onClick={() => setOpen(null)}>
+                          <b><Bi hi={it.hi} en={it.en} />{it.login && <span className="sh-lock" title="Login" aria-label="login needed">🔒</span>}</b>
+                          <span><Bi hi={it.dHi} en={it.dEn} /></span>
+                        </Link>
+                      </Fragment>
                     ))}
                   </div>
                 </div>
