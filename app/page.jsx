@@ -35,7 +35,8 @@ const TOOLS = [
   { href: '/tyohar', g: '🪔', hi: 'त्योहार कैलेंडर', en: 'Festival calendar', dh: 'व्रत-त्योहार तिथि के सटीक समय के साथ।', de: 'Festivals with exact tithi timings.' },
   { href: '/vrat', g: '☊', hi: 'व्रत विधि और कथा', en: 'Vrat vidhi & katha', dh: 'एकादशी, पूर्णिमा, अमावस्या, प्रदोष की पूजा।', de: 'Puja for Ekadashi, Purnima, Amavasya, Pradosh.' },
   { href: '/aarti', g: '🔱', hi: 'आरती और चालीसा', en: 'Aarti & Chalisa', dh: 'हनुमान चालीसा और प्रमुख आरतियाँ, बड़े अक्षरों में।', de: 'Hanuman Chalisa and main aartis in large type.' },
-  { href: '/ram-shalaka', g: '🕉', hi: 'राम शलाका', en: 'Ram Shalaka', dh: 'मन में प्रश्न रखकर रामचरितमानस से उत्तर।', de: 'Hold a question in mind and receive a Ramcharitmanas answer.' },
+  { href: '/ram-shalaka', g: '🕉', hi: 'राम शलाका', en: 'Ram Shalaka', dh: 'रामचरितमानस से मार्गदर्शन: मन में प्रश्न रखकर उत्तर पाएँ।', de: 'Guidance from Ramcharitmanas: hold a question in mind and receive an answer.' },
+  { href: '/hanuman-prashnavali', g: '🔱', hi: 'हनुमान प्रश्नावली', en: 'Hanuman Prashnavali', dh: 'हनुमान जी से मार्गदर्शन: 49 अंकों में से एक चुनें।', de: 'Guidance from Hanuman Ji: pick one of 49 numbers.' },
   { href: '/gita-shlok', g: '☸', hi: 'आज का गीता श्लोक', en: 'Gita verse of the day', dh: 'रोज़ एक श्लोक, सरल अर्थ के साथ।', de: 'One verse a day with a simple meaning.' },
 ];
 

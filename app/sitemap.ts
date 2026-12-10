@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const daily = ['/', '/panchang', '/rashifal', '/gita-shlok', '/aaj-ka-upay'];
   const guides = ['/search', '/calendar', '/ekadashi', '/tyohar', '/vrat', '/aarti'];
   const calendarMonths = [2026, 2027, 2028].flatMap(y => Array.from({ length: 12 }, (_, i) => `/calendar/${y}/${i + 1}`));
-  const stable = ['/tyohar', '/vrat', '/aarti', '/tools', '/meri-rashi', '/moolank', '/sade-sati', '/manglik', '/vrat-calendar', '/ram-shalaka', '/rashi', '/kundli', '/about', '/contact', '/faq', '/privacy', '/terms', '/disclaimer', '/login'];
+  const stable = ['/tyohar', '/vrat', '/aarti', '/tools', '/meri-rashi', '/moolank', '/sade-sati', '/manglik', '/vrat-calendar', '/ram-shalaka', '/hanuman-prashnavali', '/hanuman-prashnavali/all-guidance', '/rashi', '/kundli', '/about', '/contact', '/faq', '/privacy', '/terms', '/disclaimer', '/login'];
   // the next 90 days of day pages (inside the generated 2026-2028 range)
   const dayPages = Array.from({ length: 90 }, (_, i) => new Date(now.getTime() + (i * 24 + 5.5) * 3600 * 1000).toISOString().slice(0, 10)).filter(d => d >= '2026-01-01' && d <= '2028-12-31');
   const ekadashiPages = ['kamada', 'papmochani', 'varuthini', 'mohini', 'apara', 'nirjala', 'yogini', 'devshayani', 'kamika', 'shravana-putrada', 'aja', 'parivartini', 'indira', 'papankusha', 'rama', 'devutthana', 'utpanna', 'mokshada', 'saphala', 'pausha-putrada', 'shattila', 'jaya', 'vijaya', 'amalaki', 'padmini', 'parama'].map(k => `/ekadashi/${k}`);

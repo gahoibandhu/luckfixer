@@ -964,3 +964,8 @@ button:active { transform: scale(0.98); }
 .sx-sbar input[type="search"] { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; height: auto; -webkit-appearance: none; appearance: none; border-radius: 0; }
 .sx-sbar input[type="search"]::-webkit-search-cancel-button, .sx-sbar input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; display: none; }
 .pub-pagehero-crumbs:empty { display: none; }
+
+/* v20.2.1: sub-headings inside a menu (e.g. "Guidance through faith" / "Texts & scriptures") */
+.sh-sec { grid-column: 1 / -1; padding: 8px 12px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a93b8; }
+.sh-panel-in > .sh-sec:not(:first-child) { margin-top: 4px; padding-top: 10px; border-top: 1px solid #eef1f8; }
+.sx-group li.sx-sec { padding: 8px 6px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8d98c9; }
