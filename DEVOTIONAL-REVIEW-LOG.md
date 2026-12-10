@@ -79,3 +79,13 @@ texts written from memory can differ from the printed ones. To publish them late
 
 ## Cost
 /search page: 509 KB -> 725 KB uncompressed, 96 KB -> 135 KB gzip (the library cards carry the full text).
+
+
+## Hanuman Prashnavali (added v20.2.1; module v1.2.1) — status: needs_review, PUBLISHED with a "not yet fully proofread" caution under both pages
+- What it is: /hanuman-prashnavali (49-number chakra, one answer per question) and /hanuman-prashnavali/all-guidance (all 49 answers by topic).
+- Source of the 49 answers: the list at bhaktisatsang.com/hanuman-prashnawali-chakra-shlaka/ provided by the owner (2026-12-04); the wording is a rewording, the English is a translation.
+- Written by Claude and NOT from a printed source: topic, title, detail, chaupai pairing, meanings of the chaupais, the category guidance, the layout of the triangle.
+- Checked against the site's own Hanuman Chalisa text (lib/aarti.js): 22 chaupais used; 6 spellings aligned to the site's text (महाबीर, पिसाच, सोइ, आपन, सजीवन, विद्यावान).
+  The earlier verse ch01 ("कवन सो काज कठिन जग माहीं…") is not in that Chalisa text; it was removed and its two answers (1, 39) now use ch02 ("दुर्गम काज जगत के जेते…"), the Chalisa couplet with the same meaning.
+- Note: the site's rule in lib/devotional.js is that text written by Claude from memory is not published until the owner has proofread it. The owner asked for this module to go live, so it is live with the caution above.
+- To do by the owner: read the 49 answers and the chaupai pairings once; then set `meta.status` in data/hanuman-prashnavali.json to a reviewed value and delete app/hanuman-prashnavali/Caution.jsx (and its two uses).
