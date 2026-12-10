@@ -1,0 +1,923 @@
+{
+  "meta": {
+    "name": "hanuman_prashnavali",
+    "version": "1.2.1",
+    "generated_on": "2026-12-04",
+    "language": [
+      "hi",
+      "en"
+    ],
+    "what_this_is": "Hanuman Prashnavali (Hanuman Trikon Prashnavali): 49 numbered cells, each with one short answer. The seeker thinks of a question, chants the invocation mantras, then chooses one number.",
+    "source": {
+      "answers": "https://bhaktisatsang.com/hanuman-prashnawali-chakra-shlaka/ (provided by the owner on 2026-12-04); answer wording rewritten in Claude's own words, meaning kept; English is Claude's translation.",
+      "invocation_counts": "Mantras and counts follow the same page (Om Ram Ramaya Namah x11, Om Ham Hanumate Namah x11). Other sites give 5 and 11; the counts are configurable below.",
+      "rules": "Rules (do not repeat the same question; at most 3 questions a day; pure body and mind) are common to the sites checked.",
+      "variants_seen": "Other sites print slightly longer answers with an added remedy for some numbers (16, 17, 21, 22, 39, 40); this module uses the owner-provided list only."
+    },
+    "status": "needs_review: answers are Claude's rewording of an owner-provided web list; chaupai pairings, titles, details and guidance are Claude's editorial additions; nothing has been checked against the original Hanuman Jyotish text or a printed edition.",
+    "tone_adjustments": "Answers 24, 30, 33, 34 and 37 are phrased as cautions (\"may\", \"risk\") instead of flat predictions, in line with the product rule of no fear-based predictions. Meanings are unchanged.",
+    "layout_note": "The triangle arrangement (rows of 1,3,5,7,9,11,13 cells) is a UI arrangement; answers belong to the number, not the position, so the arrangement can be changed freely in layout.rows.",
+    "editorial_content": "Fields category, chaupai, title_*, detail_* and the category guidance are written by Claude (editorial, not from the source list). The chaupais are verses of the Hanuman Chalisa by Tulsidas, paired with each answer by theme; the pairing and the meanings are Claude's and need review.",
+    "invocation_note": "The reference-style flow uses a short dhyan step before choosing a number; the optional 11/11 chant of the owner source is kept in invocation.steps and shown as an optional instruction.",
+    "site_edit_v20_2_1": "Verse spelling aligned to the Hanuman Chalisa text published on the site (lib/aarti.js); ch01 (not a Hanuman Chalisa verse) removed, its answers now use ch02. Answers, titles, details and guidance unchanged. Status still needs_review."
+  },
+  "invocation": {
+    "steps": [
+      {
+        "id": "ram",
+        "mantra": "ॐ रां रामाय नमः",
+        "mantra_en": "Om Ram Ramaya Namah",
+        "count": 11
+      },
+      {
+        "id": "hanuman",
+        "mantra": "ॐ हं हनुमते नमः",
+        "mantra_en": "Om Ham Hanumate Namah",
+        "count": 11
+      }
+    ]
+  },
+  "limits": {
+    "per_day": 3
+  },
+  "outcomes": {
+    "shubh": {
+      "hi": "शुभ संकेत",
+      "en": "Favourable"
+    },
+    "dhairya": {
+      "hi": "धैर्य रखें",
+      "en": "Be patient"
+    },
+    "savdhan": {
+      "hi": "सावधानी",
+      "en": "Take care"
+    },
+    "margdarshan": {
+      "hi": "मार्गदर्शन",
+      "en": "Guidance"
+    }
+  },
+  "layout": {
+    "rows": [
+      [
+        23
+      ],
+      [
+        5,
+        3,
+        10
+      ],
+      [
+        27,
+        1,
+        17,
+        34,
+        49
+      ],
+      [
+        29,
+        28,
+        26,
+        32,
+        16,
+        24,
+        38
+      ],
+      [
+        48,
+        15,
+        19,
+        2,
+        40,
+        36,
+        7,
+        33,
+        22
+      ],
+      [
+        11,
+        31,
+        4,
+        39,
+        44,
+        30,
+        41,
+        35,
+        8,
+        37,
+        21
+      ],
+      [
+        42,
+        12,
+        14,
+        20,
+        47,
+        13,
+        45,
+        18,
+        25,
+        43,
+        6,
+        46,
+        9
+      ]
+    ]
+  },
+  "answers": [
+    {
+      "n": 1,
+      "outcome": "shubh",
+      "hi": "आपका कार्य शीघ्र ही पूर्ण होगा।",
+      "en": "Your work will be completed soon.",
+      "category": "career",
+      "chaupai": "ch02",
+      "title_hi": "कार्य सिद्धि",
+      "title_en": "Success in work",
+      "detail_hi": "यह उत्तर कार्य में बाधा न रहने और शीघ्र सिद्धि की ओर संकेत करता है; आत्मविश्वास से आगे बढ़ें।",
+      "detail_en": "This answer points to no obstacle and a quick result; move ahead with confidence."
+    },
+    {
+      "n": 2,
+      "outcome": "dhairya",
+      "hi": "धैर्य और संयम रखें; आपके कार्य के पूरा होने में समय लगेगा।",
+      "en": "Stay patient and composed; your work will take some time to complete.",
+      "category": "career",
+      "chaupai": "ch24",
+      "title_hi": "धैर्य",
+      "title_en": "Patience",
+      "detail_hi": "कार्य में समय लगेगा; जल्दबाज़ी छोड़कर धैर्य और नियमित प्रयास रखें।",
+      "detail_en": "The work will take time; drop the hurry and keep patient, steady effort."
+    },
+    {
+      "n": 3,
+      "outcome": "shubh",
+      "hi": "हनुमान जी की आराधना करें; कार्य शीघ्र पूरा होगा।",
+      "en": "Worship Hanuman ji; your work will be completed soon.",
+      "upay_hi": "हनुमान जी की आराधना करें।",
+      "upay_en": "Worship Hanuman ji.",
+      "category": "career",
+      "chaupai": "ch04",
+      "title_hi": "आराधना से सिद्धि",
+      "title_en": "Success through worship",
+      "detail_hi": "श्रद्धा से हनुमान जी की आराधना करने पर कार्य सिद्ध होने का संकेत है।",
+      "detail_en": "Devoted worship of Hanuman ji points towards the work succeeding."
+    },
+    {
+      "n": 4,
+      "outcome": "dhairya",
+      "hi": "अभी कार्य पूर्ण होने का समय नहीं आया है।",
+      "en": "The time for this work to be completed has not come yet.",
+      "category": "career",
+      "chaupai": "ch24",
+      "title_hi": "समय की प्रतीक्षा",
+      "title_en": "Waiting for the time",
+      "detail_hi": "अभी अनुकूल समय की प्रतीक्षा करें और तब तक तैयारी जारी रखें।",
+      "detail_en": "Wait for the right time and keep preparing until then."
+    },
+    {
+      "n": 5,
+      "outcome": "shubh",
+      "hi": "किसी अन्य व्यक्ति की सहायता से आपका कार्य बनेगा।",
+      "en": "Your work will be done with the help of another person.",
+      "category": "career",
+      "chaupai": "ch05",
+      "title_hi": "सहयोग से सिद्धि",
+      "title_en": "Success through help",
+      "detail_hi": "किसी का सहयोग मिलने से कार्य बनता दिखता है; विनम्रता से सही व्यक्ति से सहायता माँगें।",
+      "detail_en": "Help from another person makes the work possible; ask the right person humbly for support."
+    },
+    {
+      "n": 6,
+      "outcome": "dhairya",
+      "hi": "किसी और के कारण आपका कार्य रुका हुआ है; हनुमान जी की आराधना से कार्य पूर्ण होगा।",
+      "en": "Your work is held up because of someone else; it will be completed through worship of Hanuman ji.",
+      "upay_hi": "हनुमान जी की आराधना करें।",
+      "upay_en": "Worship Hanuman ji.",
+      "category": "career",
+      "chaupai": "ch03",
+      "title_hi": "रुकावट का निवारण",
+      "title_en": "Clearing a blockage",
+      "detail_hi": "रुकावट किसी और के कारण दिखती है; धैर्य रखें और हनुमान जी की आराधना करें।",
+      "detail_en": "The blockage seems to come from someone else; stay patient and worship Hanuman ji."
+    },
+    {
+      "n": 7,
+      "outcome": "shubh",
+      "hi": "किसी स्त्री की सहायता से आपका कार्य पूरा होगा।",
+      "en": "Your work will be completed with the help of a woman.",
+      "category": "career",
+      "chaupai": "ch11",
+      "title_hi": "स्त्री का सहयोग",
+      "title_en": "A woman’s help",
+      "detail_hi": "किसी स्त्री के सहयोग से कार्य बनता है; उनके परामर्श का सम्मान करें।",
+      "detail_en": "A woman’s help brings the work to completion; respect her advice."
+    },
+    {
+      "n": 8,
+      "outcome": "savdhan",
+      "hi": "इस कार्य को टाल देने में ही आपकी भलाई है।",
+      "en": "It is in your interest to put this work off.",
+      "category": "career",
+      "chaupai": "ch16",
+      "title_hi": "कार्य स्थगन",
+      "title_en": "Postponing the work",
+      "detail_hi": "यह उत्तर कार्य को कुछ समय टालने की सलाह देता है; जल्दबाज़ी न करें।",
+      "detail_en": "This answer advises putting the work off for a while; do not rush."
+    },
+    {
+      "n": 9,
+      "outcome": "dhairya",
+      "hi": "कार्य की सिद्धि के लिए कठिन प्रयास करने होंगे।",
+      "en": "You will need to make determined efforts to accomplish this work.",
+      "category": "career",
+      "chaupai": "ch02",
+      "title_hi": "कठिन प्रयास",
+      "title_en": "Determined effort",
+      "detail_hi": "सिद्धि सरल नहीं है; दृढ़ संकल्प और निरंतर प्रयास आवश्यक हैं।",
+      "detail_en": "Success is not easy; firm resolve and steady effort are needed."
+    },
+    {
+      "n": 10,
+      "outcome": "shubh",
+      "hi": "मंगलवार का व्रत रखने से आपकी इच्छा पूरी होगी।",
+      "en": "Keeping the Tuesday fast will fulfil your wish.",
+      "upay_hi": "मंगलवार का व्रत रखें।",
+      "upay_en": "Keep the Tuesday (Mangalvar) fast.",
+      "category": "career",
+      "chaupai": "ch13",
+      "title_hi": "मंगलवार व्रत",
+      "title_en": "Tuesday fast",
+      "detail_hi": "मंगलवार का व्रत इच्छा-पूर्ति का साधन बताया गया है; नियम से व्रत रखें।",
+      "detail_en": "The Tuesday fast is indicated as the means to fulfil your wish; keep it with discipline."
+    },
+    {
+      "n": 11,
+      "outcome": "shubh",
+      "hi": "नियमित रूप से सुंदरकांड का पाठ करने पर आपका कार्य शीघ्र पूरा होगा।",
+      "en": "Your work will be completed soon if you recite the Sundarkand regularly.",
+      "upay_hi": "नियमित रूप से सुंदरकांड का पाठ करें।",
+      "upay_en": "Recite the Sundarkand regularly.",
+      "category": "career",
+      "chaupai": "ch10",
+      "title_hi": "सुंदरकांड पाठ",
+      "title_en": "Reciting the Sundarkand",
+      "detail_hi": "सुंदरकांड का नियमित पाठ संकल्प और भरोसा बढ़ाता है और कार्य सिद्धि का संकेत देता है।",
+      "detail_en": "Regular recitation of the Sundarkand builds resolve and trust, and points to the work succeeding."
+    },
+    {
+      "n": 12,
+      "outcome": "savdhan",
+      "hi": "शत्रुओं से सावधान रहें।",
+      "en": "Be careful of your adversaries.",
+      "category": "dispute",
+      "chaupai": "ch18",
+      "title_hi": "शत्रु से सावधानी",
+      "title_en": "Caution about adversaries",
+      "detail_hi": "विरोधी पक्ष के विषय में सतर्कता की सलाह है; अपनी योजनाएँ हर किसी से साझा न करें।",
+      "detail_en": "You are advised to be alert about opponents; do not share your plans with everyone."
+    },
+    {
+      "n": 13,
+      "outcome": "dhairya",
+      "hi": "कार्य पूरा होने में कुछ समय लगेगा।",
+      "en": "Your work will take some time to complete.",
+      "category": "career",
+      "chaupai": "ch24",
+      "title_hi": "विलंबित सिद्धि",
+      "title_en": "Delayed success",
+      "detail_hi": "कार्य पूर्ण होगा, पर समय लगेगा; धैर्य रखें।",
+      "detail_en": "The work will be completed, but it will take time; stay patient."
+    },
+    {
+      "n": 14,
+      "outcome": "shubh",
+      "hi": "गाय की सेवा करें; शीघ्र ही आपको लाभ होगा।",
+      "en": "Serve the cow; you will benefit soon.",
+      "upay_hi": "गाय की सेवा करें।",
+      "upay_en": "Serve the cow.",
+      "category": "general",
+      "chaupai": "ch08",
+      "title_hi": "गौसेवा",
+      "title_en": "Serving the cow",
+      "detail_hi": "गौसेवा के पुण्य से शीघ्र लाभ का संकेत है।",
+      "detail_en": "Serving the cow points to benefit coming soon."
+    },
+    {
+      "n": 15,
+      "outcome": "shubh",
+      "hi": "धैर्य रखें; सभी चिंताओं के समाप्त होने का समय आ गया है।",
+      "en": "Be patient; the time for your worries to end has come.",
+      "category": "general",
+      "chaupai": "ch27",
+      "title_hi": "चिंता-निवारण",
+      "title_en": "Relief from worry",
+      "detail_hi": "चिंताओं के शमन का संकेत है; मन को शांत रखकर आगे बढ़ें।",
+      "detail_en": "Worries are indicated to ease; keep the mind calm and move forward."
+    },
+    {
+      "n": 16,
+      "outcome": "margdarshan",
+      "hi": "माता-पिता की सेवा करना ही उचित होगा।",
+      "en": "It is right for you to serve your parents.",
+      "upay_hi": "माता-पिता की सेवा करें।",
+      "upay_en": "Serve your parents.",
+      "category": "family",
+      "chaupai": "ch14",
+      "title_hi": "माता-पिता की सेवा",
+      "title_en": "Serving parents",
+      "detail_hi": "माता-पिता की सेवा और सम्मान को प्राथमिकता देने की सलाह है।",
+      "detail_en": "You are advised to give priority to serving and respecting your parents."
+    },
+    {
+      "n": 17,
+      "outcome": "shubh",
+      "hi": "ॐ हनुमते नमः मंत्र के स्मरण से सभी कार्य पूरे होंगे।",
+      "en": "All your work will be accomplished by remembering the mantra Om Hanumate Namah.",
+      "upay_hi": "ॐ हनुमते नमः मंत्र का स्मरण करें।",
+      "upay_en": "Chant the mantra Om Hanumate Namah.",
+      "category": "general",
+      "chaupai": "ch23",
+      "title_hi": "मंत्र स्मरण",
+      "title_en": "Remembering the mantra",
+      "detail_hi": "हनुमान जी के नाम-स्मरण से मन में दृढ़ता आती है और कार्य सिद्ध होते हैं।",
+      "detail_en": "Remembering Hanuman ji’s name brings steadiness of mind, and work succeeds."
+    },
+    {
+      "n": 18,
+      "outcome": "shubh",
+      "hi": "हनुमान जी के पूजन से शीघ्र ही लाभ होगा।",
+      "en": "Worship of Hanuman ji will bring you benefit soon.",
+      "upay_hi": "हनुमान जी का पूजन करें।",
+      "upay_en": "Worship Hanuman ji.",
+      "category": "general",
+      "chaupai": "ch12",
+      "title_hi": "हनुमान पूजन",
+      "title_en": "Worship of Hanuman ji",
+      "detail_hi": "श्रद्धापूर्वक पूजन से शीघ्र लाभ का संकेत है; नियमितता रखें।",
+      "detail_en": "Devoted worship points to benefit soon; keep it regular."
+    },
+    {
+      "n": 19,
+      "outcome": "shubh",
+      "hi": "दक्षिण दिशा से लाभ होने के आसार हैं।",
+      "en": "There are signs of benefit from the south direction.",
+      "category": "wealth",
+      "chaupai": "ch11",
+      "title_hi": "लाभ का संकेत",
+      "title_en": "A sign of gain",
+      "detail_hi": "दक्षिण दिशा की ओर से लाभ के योग का संकेत है; अवसरों पर ध्यान रखें।",
+      "detail_en": "A gain is indicated from the south direction; watch for opportunities."
+    },
+    {
+      "n": 20,
+      "outcome": "shubh",
+      "hi": "धन की प्राप्ति और सुख की उपलब्धि शीघ्र हो सकती है।",
+      "en": "Wealth and comfort may come to you soon.",
+      "category": "wealth",
+      "chaupai": "ch11",
+      "title_hi": "धन एवं सुख",
+      "title_en": "Wealth and comfort",
+      "detail_hi": "धन और सुख की प्राप्ति का शुभ संकेत है; उसका विवेक से उपयोग करें।",
+      "detail_en": "A good sign of wealth and comfort; use them wisely."
+    },
+    {
+      "n": 21,
+      "outcome": "shubh",
+      "hi": "भगवान श्रीराम की कृपा से शीघ्र ही धन लाभ होगा।",
+      "en": "By the grace of Lord Shri Ram, you will soon gain wealth.",
+      "category": "wealth",
+      "chaupai": "ch06",
+      "title_hi": "श्रीराम की कृपा",
+      "title_en": "Grace of Shri Ram",
+      "detail_hi": "श्रीराम की कृपा से धन-लाभ का संकेत है; कृतज्ञ रहें।",
+      "detail_en": "Gain of wealth by Shri Ram’s grace is indicated; stay grateful."
+    },
+    {
+      "n": 22,
+      "outcome": "dhairya",
+      "hi": "संघर्ष करना होगा, परंतु विजय आपकी ही होगी।",
+      "en": "You will have to struggle, but victory will be yours.",
+      "category": "dispute",
+      "chaupai": "ch19",
+      "title_hi": "संघर्ष के बाद विजय",
+      "title_en": "Victory after struggle",
+      "detail_hi": "मार्ग में संघर्ष है, पर अंततः विजय का संकेत है; डटे रहें।",
+      "detail_en": "There is struggle ahead, but victory is indicated in the end; stand firm."
+    },
+    {
+      "n": 23,
+      "outcome": "savdhan",
+      "hi": "अभी समय अच्छा नहीं चल रहा है; हनुमान जी का स्मरण और पूजन करें।",
+      "en": "The time is not good at the moment; remember and worship Hanuman ji.",
+      "upay_hi": "हनुमान जी का स्मरण और पूजन करें।",
+      "upay_en": "Remember and worship Hanuman ji.",
+      "category": "general",
+      "chaupai": "ch03",
+      "title_hi": "समय की सावधानी",
+      "title_en": "Caution about the time",
+      "detail_hi": "समय अनुकूल नहीं है; इस काल में हनुमान जी के स्मरण से मन स्थिर रखें।",
+      "detail_en": "The time is not favourable; keep the mind steady by remembering Hanuman ji."
+    },
+    {
+      "n": 24,
+      "outcome": "savdhan",
+      "hi": "घर के लोगों की ओर से विरोध हो सकता है।",
+      "en": "You may face opposition from people at home.",
+      "category": "family",
+      "chaupai": "ch08",
+      "title_hi": "पारिवारिक मतभेद",
+      "title_en": "Differences at home",
+      "detail_hi": "घर के लोगों की असहमति संभव है; शांत संवाद से समाधान खोजें।",
+      "detail_en": "Disagreement at home is possible; look for a solution through calm conversation."
+    },
+    {
+      "n": 25,
+      "outcome": "shubh",
+      "hi": "शीघ्र शुभ समाचार मिलेगा।",
+      "en": "You will soon receive good news.",
+      "category": "general",
+      "chaupai": "ch22",
+      "title_hi": "शुभ समाचार",
+      "title_en": "Good news",
+      "detail_hi": "शीघ्र शुभ समाचार का संकेत है; मन प्रसन्न रखें।",
+      "detail_en": "Good news is indicated soon; keep your spirits up."
+    },
+    {
+      "n": 26,
+      "outcome": "savdhan",
+      "hi": "बिना सोचे-समझे कोई कदम न बढ़ाएँ।",
+      "en": "Do not take any step without careful thought.",
+      "category": "dispute",
+      "chaupai": "ch16",
+      "title_hi": "विवेक की सलाह",
+      "title_en": "Advice to think first",
+      "detail_hi": "यह उत्तर सोच-समझकर निर्णय लेने को कहता है; जल्दबाज़ी में कदम न बढ़ाएँ।",
+      "detail_en": "This answer asks you to decide thoughtfully; do not step forward in haste."
+    },
+    {
+      "n": 27,
+      "outcome": "shubh",
+      "hi": "स्त्री पक्ष की सहायता से आपका कार्य बनेगा।",
+      "en": "Your work will be done with help from the women in your circle.",
+      "category": "career",
+      "chaupai": "ch11",
+      "title_hi": "स्त्री पक्ष का सहयोग",
+      "title_en": "Support from women",
+      "detail_hi": "स्त्री पक्ष से सहयोग का संकेत है; आभार और सम्मान रखें।",
+      "detail_en": "Support from women in your circle is indicated; show gratitude and respect."
+    },
+    {
+      "n": 28,
+      "outcome": "dhairya",
+      "hi": "धैर्य और संयम रखें।",
+      "en": "Stay patient and composed.",
+      "category": "general",
+      "chaupai": "ch24",
+      "title_hi": "धैर्य",
+      "title_en": "Patience",
+      "detail_hi": "धैर्य और संयम इस समय की साधना हैं।",
+      "detail_en": "Patience and restraint are the practice for this time."
+    },
+    {
+      "n": 29,
+      "outcome": "dhairya",
+      "hi": "धैर्य और संयम रखें।",
+      "en": "Stay patient and composed.",
+      "category": "general",
+      "chaupai": "ch24",
+      "title_hi": "संयम",
+      "title_en": "Restraint",
+      "detail_hi": "इस समय संयम रखना ही उचित है; हड़बड़ी में कोई निर्णय न लें।",
+      "detail_en": "Restraint is right at this time; do not decide in a hurry."
+    },
+    {
+      "n": 30,
+      "outcome": "savdhan",
+      "hi": "मित्रों से सावधान रहें; वे ही आपके सबसे बड़े शत्रु हो सकते हैं।",
+      "en": "Be careful of friends; they may turn out to be your biggest adversaries.",
+      "category": "dispute",
+      "chaupai": "ch18",
+      "title_hi": "मित्रता में सावधानी",
+      "title_en": "Care in friendships",
+      "detail_hi": "मित्रता में सजगता की सलाह है; भरोसा सोच-समझकर करें।",
+      "detail_en": "You are advised to stay alert in friendships; place trust thoughtfully."
+    },
+    {
+      "n": 31,
+      "outcome": "shubh",
+      "hi": "भगवान शिव की आराधना से कार्य शीघ्र पूर्ण होगा।",
+      "en": "Worship of Lord Shiva will bring your work to completion soon.",
+      "upay_hi": "भगवान शिव की आराधना करें।",
+      "upay_en": "Worship Lord Shiva.",
+      "category": "general",
+      "chaupai": "ch20",
+      "title_hi": "शिव आराधना",
+      "title_en": "Worship of Shiva",
+      "detail_hi": "शिव-आराधना से कार्य सिद्धि का संकेत है।",
+      "detail_en": "Worship of Shiva points to the work succeeding."
+    },
+    {
+      "n": 32,
+      "outcome": "shubh",
+      "hi": "महादेव की शरण में जाएँ; वही आपका भला करेंगे।",
+      "en": "Take refuge in Mahadev; he will do you good.",
+      "upay_hi": "महादेव की शरण में जाएँ।",
+      "upay_en": "Take refuge in Mahadev.",
+      "category": "general",
+      "chaupai": "ch20",
+      "title_hi": "महादेव की शरण",
+      "title_en": "Refuge in Mahadev",
+      "detail_hi": "महादेव की शरण से कल्याण का संकेत है; श्रद्धा और संयम रखें।",
+      "detail_en": "Taking refuge in Mahadev points to well-being; keep faith and restraint."
+    },
+    {
+      "n": 33,
+      "outcome": "savdhan",
+      "hi": "किसी स्त्री से धोखे की आशंका है; सतर्क रहें।",
+      "en": "There is a risk of being deceived by a woman; stay alert.",
+      "category": "dispute",
+      "chaupai": "ch07",
+      "title_hi": "संबंधों में सावधानी",
+      "title_en": "Care in relationships",
+      "detail_hi": "संबंधों में सतर्कता की सलाह है; किसी पर बिना जाँचे भरोसा न करें।",
+      "detail_en": "You are advised to stay alert in relationships; do not trust anyone without checking."
+    },
+    {
+      "n": 34,
+      "outcome": "savdhan",
+      "hi": "भाई-बंधुओं का साथ न मिलने की आशंका है; इसका ध्यान रखें।",
+      "en": "Your brothers and relatives may not support you; keep this in mind.",
+      "category": "family",
+      "chaupai": "ch08",
+      "title_hi": "परिवार का साथ",
+      "title_en": "Family support",
+      "detail_hi": "परिवारजनों का साथ कम मिल सकता है; अपने प्रयास और विवेक पर भरोसा रखें।",
+      "detail_en": "Support from relatives may be limited; rely on your own effort and judgement."
+    },
+    {
+      "n": 35,
+      "outcome": "shubh",
+      "hi": "नौकरी या व्यापार से लाभ होगा।",
+      "en": "You will gain from your job or business.",
+      "category": "career",
+      "chaupai": "ch28",
+      "title_hi": "आजीविका में लाभ",
+      "title_en": "Gain in livelihood",
+      "detail_hi": "नौकरी या व्यापार में लाभ का संकेत है; परिश्रम जारी रखें।",
+      "detail_en": "Gain in job or business is indicated; keep working hard."
+    },
+    {
+      "n": 36,
+      "outcome": "shubh",
+      "hi": "आपके अच्छे दिन आ गए हैं।",
+      "en": "Your good days have arrived.",
+      "category": "general",
+      "chaupai": "ch22",
+      "title_hi": "शुभ समय",
+      "title_en": "Good times",
+      "detail_hi": "अच्छे समय का संकेत है; उत्साह के साथ अवसरों का उपयोग करें।",
+      "detail_en": "Good times are indicated; use opportunities with enthusiasm."
+    },
+    {
+      "n": 37,
+      "outcome": "savdhan",
+      "hi": "संतान की ओर से कष्ट प्राप्त होने की आशंका है; सावधान रहें।",
+      "en": "There may be distress from your children; stay careful.",
+      "category": "family",
+      "chaupai": "ch07",
+      "title_hi": "संतान संबंधी सावधानी",
+      "title_en": "Care regarding children",
+      "detail_hi": "संतान के विषय में सावधानी की सलाह है; प्रेम और धैर्य से संवाद रखें।",
+      "detail_en": "You are advised to be careful regarding children; keep talking with love and patience."
+    },
+    {
+      "n": 38,
+      "outcome": "dhairya",
+      "hi": "कार्य की सिद्धि में थोड़ा समय लगेगा।",
+      "en": "The work will take a little time to succeed.",
+      "category": "career",
+      "chaupai": "ch24",
+      "title_hi": "थोड़ा विलंब",
+      "title_en": "A little delay",
+      "detail_hi": "कार्य सफल होगा, पर कुछ समय लगेगा; धैर्य रखें।",
+      "detail_en": "The work will succeed, but it will take a little time; stay patient."
+    },
+    {
+      "n": 39,
+      "outcome": "shubh",
+      "hi": "शीघ्र ही सफलता मिल सकती है।",
+      "en": "Success may come soon.",
+      "category": "career",
+      "chaupai": "ch02",
+      "title_hi": "शीघ्र सफलता",
+      "title_en": "Early success",
+      "detail_hi": "सफलता निकट है; प्रयास में ढील न दें।",
+      "detail_en": "Success is near; do not slacken your effort."
+    },
+    {
+      "n": 40,
+      "outcome": "shubh",
+      "hi": "समाज में आपको प्रतिष्ठा प्राप्त होगी।",
+      "en": "You will gain standing in society.",
+      "category": "general",
+      "chaupai": "ch21",
+      "title_hi": "प्रतिष्ठा",
+      "title_en": "Standing in society",
+      "detail_hi": "समाज में मान-सम्मान का संकेत है; विनम्र बने रहें।",
+      "detail_en": "Respect in society is indicated; remain humble."
+    },
+    {
+      "n": 41,
+      "outcome": "shubh",
+      "hi": "आपकी मनोकामना शीघ्र ही पूर्ण होगी।",
+      "en": "Your wish will soon be fulfilled.",
+      "category": "general",
+      "chaupai": "ch13",
+      "title_hi": "मनोकामना पूर्ति",
+      "title_en": "Wish fulfilled",
+      "detail_hi": "मनोकामना पूर्ण होने का शुभ संकेत है; श्रद्धा बनाए रखें।",
+      "detail_en": "A good sign that your wish will be fulfilled; keep your faith."
+    },
+    {
+      "n": 42,
+      "outcome": "dhairya",
+      "hi": "अच्छे दिन आने में समय लगेगा।",
+      "en": "The good days will take time to come.",
+      "category": "general",
+      "chaupai": "ch24",
+      "title_hi": "प्रतीक्षा",
+      "title_en": "Waiting",
+      "detail_hi": "अच्छे समय के लिए प्रतीक्षा करनी होगी; तब तक अपना कर्म करते रहें।",
+      "detail_en": "You will have to wait for good times; keep doing your duty meanwhile."
+    },
+    {
+      "n": 43,
+      "outcome": "savdhan",
+      "hi": "आर्थिक कष्टों का सामना करना पड़ सकता है।",
+      "en": "You may have to face financial difficulties.",
+      "category": "wealth",
+      "chaupai": "ch27",
+      "title_hi": "आर्थिक सावधानी",
+      "title_en": "Financial care",
+      "detail_hi": "आर्थिक सावधानी की सलाह है; खर्च और ऋण के निर्णय सोच-समझकर लें।",
+      "detail_en": "Care with money is advised; decide on spending and debt thoughtfully."
+    },
+    {
+      "n": 44,
+      "outcome": "shubh",
+      "hi": "शीघ्र ही धन की प्राप्ति होगी।",
+      "en": "You will soon receive wealth.",
+      "category": "wealth",
+      "chaupai": "ch11",
+      "title_hi": "धन प्राप्ति",
+      "title_en": "Receipt of wealth",
+      "detail_hi": "धन-प्राप्ति का शुभ संकेत है; विवेक से उपयोग करें।",
+      "detail_en": "A good sign of receiving wealth; use it wisely."
+    },
+    {
+      "n": 45,
+      "outcome": "shubh",
+      "hi": "जीवन-साथी से सुख प्राप्त होगा।",
+      "en": "You will receive happiness from your life partner.",
+      "category": "family",
+      "chaupai": "ch13",
+      "title_hi": "दांपत्य सुख",
+      "title_en": "Marital happiness",
+      "detail_hi": "जीवन-साथी से सुख का संकेत है; परस्पर सम्मान बनाए रखें।",
+      "detail_en": "Happiness from your life partner is indicated; keep mutual respect."
+    },
+    {
+      "n": 46,
+      "outcome": "shubh",
+      "hi": "संतान सुख की प्राप्ति हो सकती है।",
+      "en": "You may receive the joy of children.",
+      "category": "family",
+      "chaupai": "ch13",
+      "title_hi": "संतान सुख",
+      "title_en": "Joy of children",
+      "detail_hi": "संतान-सुख के योग का संकेत है; श्रद्धा बनाए रखें।",
+      "detail_en": "The joy of children is indicated; keep your faith."
+    },
+    {
+      "n": 47,
+      "outcome": "dhairya",
+      "hi": "शुभ समय आने में अभी देर है।",
+      "en": "The auspicious time is still some way off.",
+      "category": "general",
+      "chaupai": "ch24",
+      "title_hi": "शुभ समय में देरी",
+      "title_en": "Auspicious time is delayed",
+      "detail_hi": "शुभ समय आने में अभी देर है; धैर्य रखें।",
+      "detail_en": "The auspicious time is still some way off; stay patient."
+    },
+    {
+      "n": 48,
+      "outcome": "shubh",
+      "hi": "सामाजिक और व्यावसायिक क्षेत्र में लाभ मिलेगा।",
+      "en": "You will gain in the social and professional sphere.",
+      "category": "career",
+      "chaupai": "ch28",
+      "title_hi": "सामाजिक एवं व्यावसायिक लाभ",
+      "title_en": "Social and professional gain",
+      "detail_hi": "सामाजिक और व्यावसायिक क्षेत्र में लाभ का संकेत है; संबंधों का ध्यान रखें।",
+      "detail_en": "Gain in the social and professional sphere is indicated; look after your relationships."
+    },
+    {
+      "n": 49,
+      "outcome": "shubh",
+      "hi": "अच्छे दिन आ गए हैं; मन का सोचा हर कार्य पूर्ण होगा।",
+      "en": "Good days have arrived; every task you have in mind will be accomplished.",
+      "category": "general",
+      "chaupai": "ch22",
+      "title_hi": "परम शुभ",
+      "title_en": "Highly auspicious",
+      "detail_hi": "यह परम शुभ संकेत है; मन के संकल्प पूर्ण होने की ओर बढ़ें।",
+      "detail_en": "A highly auspicious sign; move towards fulfilling your resolves."
+    }
+  ],
+  "categories": {
+    "career": {
+      "hi": "कार्य एवं आजीविका",
+      "en": "Work & Livelihood",
+      "guidance_hi": [
+        "कार्य की स्पष्ट योजना बनाकर नियमित प्रयास करते रहें।",
+        "मंगलवार को हनुमान जी के दर्शन करें और हनुमान चालीसा का पाठ करें।"
+      ],
+      "guidance_en": [
+        "Plan the work clearly and keep up steady effort.",
+        "Visit a Hanuman temple on Tuesday and recite the Hanuman Chalisa."
+      ]
+    },
+    "wealth": {
+      "hi": "धन एवं आर्थिक विषय",
+      "en": "Wealth & Finance",
+      "guidance_hi": [
+        "आय-व्यय का हिसाब रखें और बड़े निर्णय सोच-समझकर लें।",
+        "मंगलवार को हनुमान जी के दर्शन करें और सुंदरकांड या हनुमान चालीसा का पाठ करें।"
+      ],
+      "guidance_en": [
+        "Keep track of income and spending and take big decisions thoughtfully.",
+        "Visit Hanuman ji on Tuesday and recite the Sundarkand or Hanuman Chalisa."
+      ]
+    },
+    "family": {
+      "hi": "परिवार, संतान एवं दांपत्य",
+      "en": "Family & Relationships",
+      "guidance_hi": [
+        "परिवार से शांत मन से संवाद रखें; जल्दबाज़ी में कठोर बात न कहें।",
+        "हनुमान चालीसा का पाठ करें और घर की शांति के लिए प्रार्थना करें।"
+      ],
+      "guidance_en": [
+        "Talk with family calmly; do not say harsh things in haste.",
+        "Recite the Hanuman Chalisa and pray for peace at home."
+      ]
+    },
+    "dispute": {
+      "hi": "विरोध, मित्र एवं सावधानी",
+      "en": "Conflict & Caution",
+      "guidance_hi": [
+        "सोच-समझकर कदम उठाएँ और विवाद से बचने का प्रयास करें।",
+        "मन में भय या चिंता हो तो हनुमान चालीसा का पाठ करें; कानूनी या गंभीर मामलों में योग्य व्यक्ति की सलाह लें।"
+      ],
+      "guidance_en": [
+        "Step forward thoughtfully and try to avoid disputes.",
+        "If you feel fear or worry, recite the Hanuman Chalisa; in legal or serious matters, take qualified advice."
+      ]
+    },
+    "general": {
+      "hi": "सामान्य एवं आध्यात्मिक मार्गदर्शन",
+      "en": "General & Spiritual",
+      "guidance_hi": [
+        "शांत चित्त से हनुमान जी का स्मरण करें।",
+        "“ॐ हं हनुमते नमः” का 11 बार जप करें।"
+      ],
+      "guidance_en": [
+        "Remember Hanuman ji with a calm mind.",
+        "Chant “Om Ham Hanumate Namah” 11 times."
+      ]
+    }
+  },
+  "chaupais": {
+    "ch02": {
+      "text": "दुर्गम काज जगत के जेते। सुगम अनुग्रह तुम्हरे तेते॥",
+      "meaning_hi": "संसार के जितने भी कठिन कार्य हैं, आपकी कृपा से सरल हो जाते हैं।",
+      "meaning_en": "All the hard tasks of the world become easy by your grace."
+    },
+    "ch03": {
+      "text": "संकट तें हनुमान छुड़ावै। मन क्रम बचन ध्यान जो लावै॥",
+      "meaning_hi": "जो मन, कर्म और वचन से ध्यान लगाता है, उसे हनुमान जी संकट से छुड़ाते हैं।",
+      "meaning_en": "Hanuman frees from trouble the one who meditates with mind, deed and word."
+    },
+    "ch04": {
+      "text": "संकट कटै मिटै सब पीरा। जो सुमिरै हनुमत बलबीरा॥",
+      "meaning_hi": "जो बलवीर हनुमान जी का स्मरण करता है, उसके संकट और सब पीड़ाएँ मिट जाती हैं।",
+      "meaning_en": "Troubles and all pain end for whoever remembers the mighty Hanuman."
+    },
+    "ch05": {
+      "text": "तुम उपकार सुग्रीवहिं कीन्हा। राम मिलाय राज पद दीन्हा॥",
+      "meaning_hi": "आपने सुग्रीव का उपकार किया; उसे श्रीराम से मिलाकर राजपद दिलाया।",
+      "meaning_en": "You helped Sugriva by uniting him with Ram, who gave him his kingdom."
+    },
+    "ch06": {
+      "text": "सब पर राम तपस्वी राजा। तिन के काज सकल तुम साजा॥",
+      "meaning_hi": "तपस्वी राजा श्रीराम सब पर हैं; उनके सारे कार्य आपने संवारे।",
+      "meaning_en": "Ram, the ascetic king, rules over all; you accomplished all his tasks."
+    },
+    "ch07": {
+      "text": "भूत पिसाच निकट नहिं आवै। महाबीर जब नाम सुनावै॥",
+      "meaning_hi": "महावीर का नाम सुनते ही भय और बाधाएँ पास नहीं आतीं।",
+      "meaning_en": "Fears and obstacles do not come near where the name of Mahavir is spoken."
+    },
+    "ch08": {
+      "text": "सब सुख लहै तुम्हारी सरना। तुम रक्षक काहू को डर ना॥",
+      "meaning_hi": "आपकी शरण में सब सुख मिलते हैं; आप रक्षक हों तो किसी का भय नहीं रहता।",
+      "meaning_en": "All comfort is found in your shelter; with you as protector there is nothing to fear."
+    },
+    "ch10": {
+      "text": "जो यह पढ़ै हनुमान चालीसा। होय सिद्धि साखी गौरीसा॥",
+      "meaning_hi": "जो हनुमान चालीसा पढ़ता है, उसे सिद्धि मिलती है; स्वयं शिव इसके साक्षी हैं।",
+      "meaning_en": "Whoever reads the Hanuman Chalisa attains success; Shiva himself is witness."
+    },
+    "ch11": {
+      "text": "अष्ट सिद्धि नौ निधि के दाता। अस बर दीन जानकी माता॥",
+      "meaning_hi": "माता जानकी ने आपको अष्ट सिद्धियों और नौ निधियों के दाता होने का वर दिया।",
+      "meaning_en": "Mother Janaki blessed you to be the giver of the eight siddhis and nine treasures."
+    },
+    "ch12": {
+      "text": "राम रसायन तुम्हरे पासा। सदा रहो रघुपति के दासा॥",
+      "meaning_hi": "आपके पास राम-नाम का रसायन है; आप सदा रघुपति के दास रहें।",
+      "meaning_en": "You hold the elixir of Ram’s name; may you ever remain Raghupati’s servant."
+    },
+    "ch13": {
+      "text": "और मनोरथ जो कोई लावै। सोइ अमित जीवन फल पावै॥",
+      "meaning_hi": "जो कोई मनोरथ लेकर आता है, वह जीवन में अपार फल पाता है।",
+      "meaning_en": "Whoever comes with a heartfelt wish receives boundless fruit in life."
+    },
+    "ch14": {
+      "text": "तुम्हरो मंत्र बिभीषन माना। लंकेस्वर भए सब जग जाना॥",
+      "meaning_hi": "विभीषण ने आपकी सलाह मानी और लंका के स्वामी बने, यह सारा जगत जानता है।",
+      "meaning_en": "Vibhishana heeded your counsel and became lord of Lanka, as the whole world knows."
+    },
+    "ch16": {
+      "text": "महाबीर बिक्रम बजरंगी। कुमति निवार सुमति के संगी॥",
+      "meaning_hi": "आप कुमति को दूर करने वाले और सुमति के साथी हैं।",
+      "meaning_en": "You remove wrong thinking and keep company with right thinking."
+    },
+    "ch18": {
+      "text": "साधु संत के तुम रखवारे। असुर निकंदन राम दुलारे॥",
+      "meaning_hi": "आप साधु-संतों के रक्षक, असुरों का नाश करने वाले और श्रीराम के प्रिय हैं।",
+      "meaning_en": "You protect the good, destroy demons and are dear to Ram."
+    },
+    "ch19": {
+      "text": "आपन तेज सम्हारो आपै। तीनों लोक हांक तें कांपै॥",
+      "meaning_hi": "आपके तेज को केवल आप ही सम्हाल सकते हैं; आपकी हाँक से तीनों लोक काँपते हैं।",
+      "meaning_en": "Only you can hold your own radiance; the three worlds tremble at your call."
+    },
+    "ch20": {
+      "text": "तुम्हरे भजन राम को पावै। जनम जनम के दुख बिसरावै॥",
+      "meaning_hi": "आपके भजन से श्रीराम की प्राप्ति होती है और जन्म-जन्म के दुख मिटते हैं।",
+      "meaning_en": "Through devotion to you one reaches Ram and forgets the sorrows of many lives."
+    },
+    "ch21": {
+      "text": "चारों जुग परताप तुम्हारा। है परसिद्ध जगत उजियारा॥",
+      "meaning_hi": "चारों युगों में आपका प्रताप है; आपकी कीर्ति से जगत में उजियारा है।",
+      "meaning_en": "Your glory spans all four ages and lights up the world."
+    },
+    "ch22": {
+      "text": "जय हनुमान ज्ञान गुन सागर। जय कपीस तिहुं लोक उजागर॥",
+      "meaning_hi": "ज्ञान और गुणों के सागर हनुमान जी की जय हो; आप तीनों लोकों को प्रकाशित करने वाले हैं।",
+      "meaning_en": "Glory to Hanuman, ocean of wisdom and virtue, who lights up the three worlds."
+    },
+    "ch23": {
+      "text": "राम दूत अतुलित बल धामा। अंजनि पुत्र पवनसुत नामा॥",
+      "meaning_hi": "आप श्रीराम के दूत, अतुल बल के धाम, अंजनि पुत्र और पवनसुत कहलाते हैं।",
+      "meaning_en": "You are Ram’s messenger, abode of matchless strength, known as Anjani’s son and the son of the wind."
+    },
+    "ch24": {
+      "text": "पवन तनय संकट हरन मंगल मूरति रूप। राम लखन सीता सहित हृदय बसहु सुर भूप॥",
+      "meaning_hi": "संकट हरने वाले मंगलमूर्ति पवनपुत्र, श्रीराम-लक्ष्मण-सीता सहित मेरे हृदय में निवास करें।",
+      "meaning_en": "Son of the wind, remover of troubles, embodiment of good fortune: dwell in my heart with Ram, Lakshman and Sita."
+    },
+    "ch27": {
+      "text": "लाय सजीवन लखन जियाये। श्री रघुबीर हरषि उर लाये॥",
+      "meaning_hi": "आप संजीवनी लाए, लक्ष्मण को जीवन मिला और श्रीराम ने हर्ष से आपको हृदय से लगाया।",
+      "meaning_en": "You brought the Sanjivani herb, Lakshman revived, and Ram embraced you with joy."
+    },
+    "ch28": {
+      "text": "विद्यावान गुनी अति चातुर। राम काज करिबे को आतुर॥",
+      "meaning_hi": "आप विद्यावान, गुणी और अति चतुर हैं, और श्रीराम का कार्य करने को आतुर रहते हैं।",
+      "meaning_en": "Learned, skilled and very clever, you are always eager to do Ram’s work."
+    }
+  },
+  "japa_helper": {
+    "mantra": "ॐ हं हनुमते नमः",
+    "mantra_en": "Om Ham Hanumate Namah",
+    "count": 11
+  },
+  "dhyan_mantra": {
+    "text": "ॐ हं हनुमते रुद्रात्मकाय हुं फट्॥",
+    "library_ref": "mantra-07-02"
+  }
+}

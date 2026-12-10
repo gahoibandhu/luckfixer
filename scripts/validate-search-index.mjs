@@ -14,7 +14,7 @@ for (const e of data.items) {
   if (!e.h || !e.e) fail(`entry without a title: ${e.u}`);
 }
 const have = new Set(data.items.map(e => e.t));
-for (const t of ['kundli', 'panchang', 'tool', 'vrat', 'bhakti', 'page', 'rashi', 'chalisa', 'aarti', 'mantra', 'stotra', 'katha', 'vidhi']) if (!have.has(t)) fail(`no entries of type: ${t}`);
+for (const t of ['kundli', 'panchang', 'tool', 'vrat', 'bhakti', 'guidance', 'page', 'rashi', 'chalisa', 'aarti', 'mantra', 'stotra', 'katha', 'vidhi']) if (!have.has(t)) fail(`no entries of type: ${t}`);
 
 // [query, a href part that must be among the top 3]
 const CASES = [
@@ -23,7 +23,7 @@ const CASES = [
   ['panchang', '/panchang'], ['rahu kal', '/panchang'], ['choghadiya', '/panchang'], ['पंचांग', '/panchang'],
   ['ekadashi', '/ekadashi'], ['एकादशी', '/ekadashi'], ['purnima', '/purnima'], ['amavasya', '/amavasya'], ['pradosh', '/pradosh'], ['sankashti', '/sankashti'],
   ['rashifal', '/rashifal'], ['mesh rashi', '/rashi/mesh'], ['sade sati', '/sade-sati'], ['manglik', '/manglik'], ['numerology', '/moolank'], ['moolank', '/moolank'],
-  ['kundli milan', '/kundli/matching'], ['ai astrologer', '/ai-astrologer'], ['create kundli', '/kundli/create'], ['meri kundlian', '/kundli/saved'], ['kundli', '/kundli'], ['ram shalaka', '/ram-shalaka'], ['gita', '/gita-shlok'],
+  ['kundli milan', '/kundli/matching'], ['ai astrologer', '/ai-astrologer'], ['create kundli', '/kundli/create'], ['meri kundlian', '/kundli/saved'], ['kundli', '/kundli'], ['ram shalaka', '/ram-shalaka'], ['guidance from ramcharitmanas', '/ram-shalaka'], ['रामचरितमानस से मार्गदर्शन', '/ram-shalaka'], ['ramcharitmanas', '/ram-shalaka'], ['राम शलाका', '/ram-shalaka'], ['hanuman prashnavali', '/hanuman-prashnavali'], ['hanuman prashnawali', '/hanuman-prashnavali'], ['हनुमान प्रश्नावली', '/hanuman-prashnavali'], ['guidance from hanuman ji', '/hanuman-prashnavali'], ['hanuman prashnavali career', 'category=career'], ['prashnavali', '/hanuman-prashnavali'], ['gita', '/gita-shlok'],
   ['contact', '/contact'], ['faq', '/faq'], ['privacy', '/privacy'], ['mantra', '/mantra-stotra'],
 ];
 const prepared = prepareIndex(data.items);
