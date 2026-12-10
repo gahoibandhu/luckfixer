@@ -44,6 +44,12 @@ const nextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       },
       {
+        // header search index (v20.1): rebuilt on every deploy, so an hour in the browser and a day of background refresh is plenty;
+        // it is fetched only when someone opens the search.
+        source: '/search-index.json',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }],
+      },
+      {
         // linked from every page; as a /public file it defaulted to "max-age=0", i.e. one request per page view just to ask "changed?"
         source: '/manifest.json',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
