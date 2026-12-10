@@ -1,7 +1,8 @@
 // app/layout.jsx
 import './globals.css';
 import PwaRegister from '@/components/PwaRegister';
-import BottomNav from '@/components/BottomNav';
+import BottomTabs from '@/components/BottomTabs';
+import SiteOverlays from '@/components/SiteOverlays';
 import SessionMark from '@/components/SessionMark';
 import AppTopBar from '@/components/AppTopBar';
 import { Analytics } from '@vercel/analytics/next';
@@ -71,7 +72,8 @@ export default function RootLayout({ children }) {
         <SessionMark />
         <AppTopBar />
         {children}
-        <BottomNav />
+        <BottomTabs />
+        <SiteOverlays />
         <Analytics />
       </body>
     </html>

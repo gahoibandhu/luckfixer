@@ -10,6 +10,8 @@ import { CITIES, fmt } from '@/lib/panchang';
 import { getDailyContext, buildRashifal, todayIST } from '@/lib/rashifal';
 import { gitaOfDay } from '@/lib/gita';
 import { BRAND } from '@/lib/brand';
+import { FAQ } from '@/lib/faq';
+import BrandMark from '@/components/BrandMark';
 
 export const revalidate = 900;
 
@@ -37,19 +39,6 @@ const TOOLS = [
   { href: '/gita-shlok', g: '☸', hi: 'आज का गीता श्लोक', en: 'Gita verse of the day', dh: 'रोज़ एक श्लोक, सरल अर्थ के साथ।', de: 'One verse a day with a simple meaning.' },
 ];
 
-const FAQ = [
-  { q: { hi: 'पंचांग कितना सटीक है?', en: 'How accurate is the panchang?' },
-    a: { hi: 'तिथि, नक्षत्र, योग और करण के समाप्ति-समय स्विस एफेमेरिस (लाहिड़ी अयनांश) से निकाले जाते हैं और अपने शहर के सूर्योदय के हिसाब से चुने जाते हैं। हमने इन्हें प्रकाशित दिल्ली पंचांग से मिलाकर देखा है; आम तौर पर फ़र्क़ एक-दो मिनट से ज़्यादा नहीं होता। व्रत-त्योहार के लिए स्थानीय पंचांग से भी मिलान कर लें।', en: 'Tithi, nakshatra, yoga and karana end-times come from the Swiss Ephemeris (Lahiri ayanamsa) and are picked by your city’s own sunrise. We checked them against a published Delhi panchang; the difference is normally a minute or two. For fasts and festivals, also confirm with your local almanac.' } },
-  { q: { hi: 'राशिफल कैसे बनता है?', en: 'How is the horoscope made?' },
-    a: { hi: 'हम रोज़ चंद्रमा की असली स्थिति निकालते हैं और देखते हैं कि वह आपकी राशि से कौन से भाव में है (चंद्र गोचर)। यह सभी एक राशि वालों के लिए सामान्य संकेत है — निजी फल पूरी कुंडली पर निर्भर करते हैं।', en: 'Every day we calculate the Moon’s real position and see which house it falls in from your rashi (Chandra gochar). It is a general pointer for everyone of a sign — personal results depend on your full kundli.' } },
-  { q: { hi: 'क्या मेरा जन्म-विवरण सहेजा जाता है?', en: 'Is my birth data saved?' },
-    a: { hi: 'इन मुफ़्त टूल में नहीं। जन्म तिथि, समय और स्थान सिर्फ़ गणना के लिए इस्तेमाल होते हैं और सहेजे नहीं जाते। कुंडली तभी सहेजी जाती है जब आप लॉगिन करके खुद बनाएँ।', en: 'Not in these free tools. Birth date, time and place are used only for the calculation and are not stored. A kundli is saved only when you log in and create one yourself.' } },
-  { q: { hi: 'AI चैट क्या है?', en: 'What is the AI chat?' },
-    a: { hi: 'आप अपनी कुंडली बनाकर उसी पर सवाल पूछ सकते हैं — करियर, रिश्ते, दशा, उपाय। ग्रहों की गणना सॉफ़्टवेयर करता है, AI केवल उसे सरल भाषा में समझाता है। यह मार्गदर्शन है, गारंटी नहीं।', en: 'You create your kundli and ask questions on it — career, relationships, dasha, remedies. Software does the planetary calculation; the AI only explains it in plain words. It is guidance, not a guarantee.' } },
-  { q: { hi: 'क्या यह चिकित्सा या वित्तीय सलाह है?', en: 'Is this medical or financial advice?' },
-    a: { hi: 'नहीं। ज्योतिष सामान्य मार्गदर्शन है। स्वास्थ्य, कानून और पैसों के फैसले योग्य विशेषज्ञ की सलाह से लें।', en: 'No. Astrology here is general guidance. Take health, legal and money decisions with a qualified professional.' } },
-];
-
 const ASK = [
   { t: { hi: 'करियर', en: 'Career' }, q: { hi: 'मेरी चल रही दशा में नौकरी बदलना कैसा रहेगा?', en: 'Is my running dasha good for changing jobs?' } },
   { t: { hi: 'रिश्ते', en: 'Relationships' }, q: { hi: 'मेरी कुंडली में विवाह का योग कब बनता है?', en: 'When do marriage yogas show up in my kundli?' } },
@@ -68,7 +57,7 @@ export default async function Home() {
   const gita = gitaOfDay(iso);
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q.en, acceptedAnswer: { '@type': 'Answer', text: f.a.en } })) };
   const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: BRAND.name, url: BRAND.site, logo: `${BRAND.site}/brand/icon-512.png` };
-const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND.name, url: BRAND.site, inLanguage: ['hi', 'en'] };
+const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: BRAND.name, url: BRAND.site, inLanguage: ['hi', 'en'], potentialAction: { '@type': 'SearchAction', target: `${BRAND.site}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } };
 const appLd = { '@context': 'https://schema.org', '@type': 'WebApplication', name: BRAND.name, applicationCategory: 'LifestyleApplication', operatingSystem: 'Web', inLanguage: ['hi', 'en'], description: 'AI chat on your own Vedic kundli, plus free daily panchang, horoscope and astrology tools.' };
 
   return (
@@ -84,7 +73,7 @@ const appLd = { '@context': 'https://schema.org', '@type': 'WebApplication', nam
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={BRAND.logo} alt={BRAND.name} width="72" height="72" className="pub-logo" style={{ width: 72, height: 72, borderRadius: 18, boxShadow: '0 0 0 2px rgba(240,168,28,.7), 0 10px 30px rgba(240,168,28,.25)' }} />
               <div>
-                <div className="pub-brand" style={{ fontSize: '26px', lineHeight: 1.1 }}>{BRAND.name}</div>
+                <div style={{ lineHeight: 0 }}><BrandMark variant="wordmark" tone="dark" className="bm-hero" /></div>
                 <p style={{ margin: '4px 0 0', fontSize: '13px', letterSpacing: '1.5px', textTransform: 'uppercase', color: '#f6d58a' }}><Bi hi="AI वैदिक ज्योतिष चैट" en="AI Vedic astrology chat" /></p>
               </div>
             </div>
