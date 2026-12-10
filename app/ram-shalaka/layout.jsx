@@ -1,10 +1,14 @@
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
+import { socialMeta } from '@/lib/share-meta';
 
+const title = 'राम शलाका — रामचरितमानस से मार्गदर्शन | Ram Shalaka: Guidance from Ramcharitmanas';
+const description = 'मन में अपना प्रश्न रखकर राम शलाका (राम प्रश्नावली) चलाएँ और रामचरितमानस की चौपाई से मार्गदर्शन पाएँ — बिना लॉगिन। Ram Shalaka online: hold a question in mind and receive guidance from the Ramcharitmanas, free and without login.';
 export const metadata = {
-  title: 'राम शलाका — रामचरितमानस से प्रश्न का उत्तर | Ram Shalaka Prashnavali Online',
-  description: 'मन में अपना प्रश्न रखकर राम शलाका चलाएँ और रामचरितमानस की चौपाई से मार्गदर्शन पाएँ — बिना लॉगिन। Ask Ram Shalaka online and receive a Ramcharitmanas answer, no login needed.',
+  title, description,
+  keywords: ['राम शलाका', 'राम प्रश्नावली', 'रामचरितमानस से मार्गदर्शन', 'Ram Shalaka', 'Ram Prashnavali', 'Guidance from Ramcharitmanas', 'Ramcharitmanas chaupai answer', 'Ram Shalaka online'],
   alternates: { canonical: '/ram-shalaka' },
+  ...socialMeta({ title, description, path: '/ram-shalaka' }),
 };
 
 // Static, original explanatory text under the tool: tells visitors (and search engines) what the page is.

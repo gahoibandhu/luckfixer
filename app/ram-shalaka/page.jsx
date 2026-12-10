@@ -81,6 +81,10 @@ export default function RamShalakaPage() {
       <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
         <p style={{ fontSize: '11px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--color-text-tertiary)', marginBottom: '6px' }}>{t('ramShalakaSubtitle', uiLang)}</p>
         <h1 style={{ fontSize: '22px', fontWeight: '500', color: 'var(--color-text-primary)', marginBottom: '6px' }}>{t('ramShalakaTitle', uiLang)}</h1>
+        {/* v20.2.1: the tag in BOTH languages at once (the h1 follows the language switch); the same words are in the search entry */}
+        <p style={{ display: 'inline-block', margin: '0 0 10px', padding: '3px 12px', fontSize: '12px', borderRadius: '999px', border: '1px solid var(--color-border-secondary)', color: 'var(--color-text-secondary)' }}>
+          रामचरितमानस से मार्गदर्शन · Guidance from Ramcharitmanas
+        </p>
         <p style={{ fontSize: '13px', color: 'var(--color-text-secondary)', lineHeight: '1.6', maxWidth: '480px', margin: '0 auto' }}>
           {mode === 'wheel' ? t('ramShalakaInstrWheel', uiLang) : t('ramShalakaInstrGrid', uiLang)}
         </p>

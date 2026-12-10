@@ -6,7 +6,7 @@ import Bi from '@/components/Bi';
 
 export const metadata = {
   title: 'सभी मुफ़्त ज्योतिष टूल | Free Vedic Astrology Tools',
-  description: 'पंचांग, राशिफल, मेरी राशि, मूलांक, साढ़ेसाती, मांगलिक जाँच, व्रत कैलेंडर, राम शलाका और गीता श्लोक — सब बिना लॉगिन।',
+  description: 'पंचांग, राशिफल, मेरी राशि, मूलांक, साढ़ेसाती, मांगलिक जाँच, व्रत कैलेंडर, राम शलाका, हनुमान प्रश्नावली और गीता श्लोक — सब बिना लॉगिन।',
   alternates: { canonical: '/tools' },
 };
 
@@ -31,7 +31,8 @@ const GROUPS = [
   { hi: 'श्रद्धा', en: 'Devotion', items: [
     { href: '/vrat', g: '☊', hi: 'व्रत की पूजा विधि और कथा', en: 'Vrat puja vidhi & katha', dh: 'एकादशी, पूर्णिमा, अमावस्या, प्रदोष, श्राद्ध', de: 'Ekadashi, Purnima, Amavasya, Pradosh, Shraddh' },
     { href: '/aarti', g: '🕉', hi: 'आरती और चालीसा', en: 'Aarti & Chalisa', dh: 'हनुमान चालीसा और 7 प्रमुख आरतियाँ, बड़े अक्षरों में', de: 'Hanuman Chalisa and 7 major aartis, in large type' },
-    { href: '/ram-shalaka', g: '🕉', hi: 'राम शलाका', en: 'Ram Shalaka', dh: 'मन में प्रश्न रखकर रामचरितमानस से उत्तर', de: 'Hold a question in mind; receive a Ramcharitmanas answer' } ] },
+  { href: '/ram-shalaka', g: '🕉', hi: 'राम शलाका', en: 'Ram Shalaka', dh: 'रामचरितमानस से मार्गदर्शन: मन में प्रश्न रखकर उत्तर', de: 'Guidance from Ramcharitmanas: hold a question in mind, receive an answer' },
+  { href: '/hanuman-prashnavali', g: '🔱', hi: 'हनुमान प्रश्नावली', en: 'Hanuman Prashnavali', dh: 'हनुमान जी से मार्गदर्शन: 49 अंकों का चक्र', de: 'Guidance from Hanuman Ji: the 49-number chakra' } ] },
 ];
 
 export default function Tools() {
