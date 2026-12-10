@@ -31,7 +31,7 @@ export default function Header({ subtitle, showHome = true }) {
 
   return (
     <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'12px 16px', borderBottom:'0.5px solid var(--color-border-tertiary)', background:'var(--color-background-primary)' }}>
-      <div onClick={() => router.push('/profile')} style={{ display:'flex', alignItems:'center', gap:'10px', cursor:'pointer' }}>
+      <div onClick={() => router.push('/dashboard')} style={{ display:'flex', alignItems:'center', gap:'10px', cursor:'pointer' }}>
         <img src={LOGO_URL} alt={botName} className="lf-logo-sm" />
         <div>
           <p style={{ margin:0, fontSize:'14px', fontWeight:'500', color:'var(--color-text-primary)' }}>{botName}</p>
@@ -44,7 +44,7 @@ export default function Header({ subtitle, showHome = true }) {
           {uiLang === 'en' ? 'हि' : 'EN'}
         </button>
         {showHome && (
-          <button onClick={() => router.push('/profile')} aria-label="Home" style={{ display:'flex', alignItems:'center', gap:'6px', padding:'6px 12px', fontSize:'13px', background:'var(--color-background-secondary)', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', cursor:'pointer', color:'var(--color-text-primary)' }}>
+          <button onClick={() => router.push('/dashboard')} aria-label="Home" style={{ display:'flex', alignItems:'center', gap:'6px', padding:'6px 12px', fontSize:'13px', background:'var(--color-background-secondary)', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', cursor:'pointer', color:'var(--color-text-primary)' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             {uiLang === 'en' ? 'Home' : 'होम'}
           </button>

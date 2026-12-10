@@ -51,7 +51,7 @@ export default function MoolankCalculator() {
           </div>
           <div style={{ ...card, background: 'var(--color-background-info)' }}>
             <p style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--color-text-info)', lineHeight: 1.6 }}>{en ? 'Numerology is one lens. For a reading tied to your full kundli, ask the AI.' : 'अंक ज्योतिष एक दृष्टिकोण है। अपनी पूरी कुंडली के हिसाब से पढ़ने के लिए AI से पूछें।'}</p>
-            <Link href="/login" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}>{en ? '→ Create your kundli' : '→ अपनी कुंडली बनाएँ'}</Link>
+            <Link href="/login?next=%2Fkundli%2Fcreate" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}>{en ? '→ Create your kundli' : '→ अपनी कुंडली बनाएँ'}</Link>
           </div>
         </div>
       )}

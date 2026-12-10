@@ -56,10 +56,10 @@ export default function SiteOverlays() {
             </div>
             <div className="sx-dbody">
               <div className="sx-quick">
-                <Link href={authed ? '/chat' : loginUrl('/chat')} onClick={close} className="sx-gold"><Bi hi="AI ज्योतिषी से पूछें" en="Ask AI Astrologer" /></Link>
+                <Link href={authed ? '/ai-astrologer' : loginUrl('/ai-astrologer')} onClick={close} className="sx-gold"><Bi hi="AI ज्योतिषी से पूछें" en="Ask AI Astrologer" /></Link>
                 <button type="button" className="sx-line" onClick={() => { close(); window.dispatchEvent(new Event('ab:search')); }}>🔍 <Bi hi="खोजें" en="Search" /></button>
               </div>
-              <Link href={authed ? '/profile' : '/login'} onClick={close} className="sx-acct">👤 <Bi hi={authed ? 'मेरा खाता' : 'लॉगिन / साइन अप'} en={authed ? 'My account' : 'Log in / Sign up'} /></Link>
+              <Link href={authed ? '/dashboard' : '/login'} onClick={close} className="sx-acct">👤 <Bi hi={authed ? 'मेरा खाता' : 'लॉगिन / साइन अप'} en={authed ? 'My account' : 'Log in / Sign up'} /></Link>
               {MENUS.map(m => (
                 <details key={m.id} className="sx-group">
                   <summary><Bi hi={m.hi} en={m.en} /></summary>

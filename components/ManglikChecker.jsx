@@ -59,7 +59,7 @@ export default function ManglikChecker() {
               : 'प्रयुक्त सामान्य नियम: मंगल लग्न से 1, 2, 4, 7, 8 या 12वें भाव में। 2रे भाव का मंगल केवल अंशिक (हल्का) माना गया है, और परिहार की सूची परंपराओं में एक-सी नहीं है। यह पेज जाँचता है: मंगल का स्वराशि/उच्च होना, मंगल के साथ गुरु या चंद्र की युति (या गुरु की दृष्टि) और कुछ अन्य युतियाँ। जीवनसाथी का मांगलिक होना, 28 वर्ष के बाद आदि को केवल पूरी कुंडली या मिलान से परखा जा सकता है। यह एक बुनियादी संकेत है, अंतिम निर्णय नहीं, और इसे विवाह के निर्णय का एकमात्र आधार न बनाएँ।'}
           </p>
           <div style={{ ...card, background: 'var(--color-background-info)' }}>
-            <Link href="/login" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}>{en ? '→ Get the full chart with cancellation checks' : '→ परिहार सहित पूरी कुंडली देखें'}</Link>
+            <Link href="/login?next=%2Fkundli%2Fcreate" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}>{en ? '→ Get the full chart with cancellation checks' : '→ परिहार सहित पूरी कुंडली देखें'}</Link>
           </div>
         </div>
       )}

@@ -66,8 +66,8 @@ export default function SiteHeader() {
               <span><Bi hi="खोजें: चालीसा, पंचांग, एकादशी…" en="Search: chalisa, panchang, ekadashi…" /></span><kbd>/</kbd>
             </button>
             <LangToggle />
-            <Link href={authed ? '/chat' : loginUrl('/chat')} className="sh-cta"><Bi hi="AI ज्योतिषी से पूछें" en="Ask AI Astrologer" /></Link>
-            <Link href={authed ? '/profile' : '/login'} className="sh-acct"><Bi hi={authed ? 'मेरा खाता' : 'लॉगिन'} en={authed ? 'My account' : 'Log in'} /></Link>
+            <Link href={authed ? '/ai-astrologer' : loginUrl('/ai-astrologer')} className="sh-cta"><Bi hi="AI ज्योतिषी से पूछें" en="Ask AI Astrologer" /></Link>
+            <Link href={authed ? '/dashboard' : '/login'} className="sh-acct"><Bi hi={authed ? 'मेरा खाता' : 'लॉगिन'} en={authed ? 'My account' : 'Log in'} /></Link>
             <button type="button" className="sh-burger" onClick={openMenu} aria-label="Menu / मेनू">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
             </button>

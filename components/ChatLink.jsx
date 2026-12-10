@@ -1,9 +1,10 @@
 'use client';
 // A link to the AI chat that knows whether the visitor is signed in.
-// Signed out -> /login (label = children). Signed in -> /chat (label = authedChildren, if given).
+// Signed out -> /login?next=/ai-astrologer (label = children). Signed in -> /ai-astrologer (label = authedChildren, if given).
 // Public pages stay static/cached: the login state is read in the browser after load, never on the server,
 // so a cached page can never show the wrong state to a signed-in visitor.
 import Link from '@/components/PLink';
+import { loginUrl } from '@/lib/nav';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 
@@ -25,5 +26,5 @@ export function useAuthed() {
 
 export default function ChatLink({ children, authedChildren, ...props }) {
   const authed = useAuthed();
-  return <Link href={authed ? '/chat' : '/login'} {...props}>{authed && authedChildren ? authedChildren : children}</Link>;
+  return <Link href={authed ? '/ai-astrologer' : loginUrl('/ai-astrologer')} {...props}>{authed && authedChildren ? authedChildren : children}</Link>;
 }

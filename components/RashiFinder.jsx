@@ -66,7 +66,7 @@ export default function RashiFinder({ focus = 'rashi' }) {
           {!res.timeKnown && <p style={{ ...card, fontSize: '13px', color: 'var(--color-text-secondary)', margin: 0 }}>{en ? 'The name letter needs the birth time, because the pada changes every ~6 hours.' : 'नामाक्षर के लिए जन्म समय ज़रूरी है, क्योंकि चरण लगभग हर 6 घंटे में बदलता है।'}</p>}
           <div style={{ ...card, background: 'var(--color-background-info)' }}>
             <p style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--color-text-info)', lineHeight: 1.6 }}>{en ? 'Your lagna, dasha and yogas tell far more than the rashi alone.' : 'सिर्फ़ राशि से कहीं ज़्यादा आपका लग्न, दशा और योग बताते हैं।'}</p>
-            <Link href="/login" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}>{en ? '→ Create your full kundli' : '→ अपनी पूरी कुंडली बनाएँ'}</Link>
+            <Link href="/login?next=%2Fkundli%2Fcreate" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}>{en ? '→ Create your full kundli' : '→ अपनी पूरी कुंडली बनाएँ'}</Link>
           </div>
         </div>
       )}

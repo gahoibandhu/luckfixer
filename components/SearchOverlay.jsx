@@ -82,7 +82,7 @@ export default function SearchOverlay({ open, onClose }) {
           {q.trim() && prepared && results.length === 0 && (
             <div className="sx-note">
               <p><Bi hi="इस नाम से कुछ नहीं मिला। दूसरी वर्तनी या Roman में लिखकर देखें।" en="Nothing matched. Try another spelling, or Roman letters." /></p>
-              <a href={authed ? '/chat' : loginUrl('/chat')} className="sx-ai">✨ <Bi hi="AI ज्योतिषी से पूछें" en="Ask the AI Astrologer" /></a>
+              <a href={authed ? '/ai-astrologer' : loginUrl('/ai-astrologer')} className="sx-ai">✨ <Bi hi="AI ज्योतिषी से पूछें" en="Ask the AI Astrologer" /></a>
             </div>
           )}
           {results.map((r, i) => (

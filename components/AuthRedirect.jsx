@@ -15,7 +15,7 @@ export default function AuthRedirect() {
   });
   useEffect(() => {
     if (!firstPage) return;
-    createClient().auth.getSession().then(({ data: { session } }) => { if (session) router.replace('/chat'); }).catch(() => {});
+    createClient().auth.getSession().then(({ data: { session } }) => { if (session) router.replace('/ai-astrologer'); }).catch(() => {});
   }, [firstPage, router]);
   return null;
 }
