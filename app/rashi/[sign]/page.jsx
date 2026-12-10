@@ -58,7 +58,7 @@ export default async function RashiPage({ params }) {
 
       <div style={{ ...card, marginBottom: '12px', background: 'var(--color-background-info)' }}>
         <p style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--color-text-info)', lineHeight: 1.6 }}><Bi hi="ये सामान्य बातें हैं। आपकी पूरी कुंडली (लग्न, दशा, ग्रह-स्थिति) इससे कहीं ज़्यादा निजी तस्वीर देती है।" en="These are general notes. Your full kundli (lagna, dasha, planetary positions) gives a far more personal picture." /></p>
-        <Link href="/login" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}><Bi hi="→ अपनी कुंडली बनाएँ और AI से पूछें" en="→ Create your kundli and ask the AI" /></Link>
+        <Link href="/login?next=%2Fkundli%2Fcreate" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}><Bi hi="→ अपनी कुंडली बनाएँ और AI से पूछें" en="→ Create your kundli and ask the AI" /></Link>
       </div>
 
       <p style={{ margin: '0 0 8px', fontSize: '14px' }}><Link href={`/rashifal/${r.slug}`} style={{ color: 'var(--color-text-info)' }}><Bi hi={`→ आज का ${r.hi} राशिफल`} en={`→ Today’s ${r.en} horoscope`} /></Link></p>

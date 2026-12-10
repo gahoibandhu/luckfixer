@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 import { useRouter } from 'next/navigation';
+import { safeNext, itemByHref, NEXT_COOKIE, AFTER_LOGIN } from '@/lib/nav';
 import { t, getSavedUiLang, setSavedUiLang } from '@/lib/i18n';
 import { BRAND } from '@/lib/brand';
 
@@ -35,6 +36,11 @@ export default function LoginPage() {
   const [msg,     setMsg]     = useState('');
   const [animated, setAnimated] = useState(false);
   const [uiLang, setUiLang] = useState('hi');
+  // v20.2: where to go after sign-in (?next=/kundli/saved …): a path on this site, else the AI astrologer
+  const [nextPath, setNextPath] = useState(AFTER_LOGIN);
+  const [asked, setAsked] = useState(false);   // a ?next= was given, so say which page the sign-in is for
+  useEffect(() => { const n = new URLSearchParams(window.location.search).get('next'); setNextPath(safeNext(n)); setAsked(!!n); }, []);
+  const wanted = asked ? itemByHref(nextPath.split('?')[0]) : null;
 
   useEffect(() => {
     // First-time visitor (no saved preference yet) — take a best guess
@@ -66,8 +72,7 @@ export default function LoginPage() {
     } catch {}
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session) return;
-      const next = new URLSearchParams(window.location.search).get('next');
-      router.replace(next && next.startsWith('/') && !next.startsWith('//') ? next : '/chat');
+      router.replace(safeNext(new URLSearchParams(window.location.search).get('next')));
     }).catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -80,6 +85,8 @@ export default function LoginPage() {
 
   async function signInWithGoogle() {
     setLoading(true); setError('');
+    // The Google round trip comes back through /auth/callback, which cannot see this page's address: keep the wanted page in a short-lived cookie.
+    try { document.cookie = `${NEXT_COOKIE}=${encodeURIComponent(nextPath)}; path=/; max-age=900; samesite=lax`; } catch {}
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: `${location.origin}/auth/callback` },
@@ -105,7 +112,7 @@ export default function LoginPage() {
     const { data, error } = await supabase.auth.verifyOtp({ email, token: otp, type: 'email' });
     if (error) { setError(t('wrongOtp', uiLang)); setLoading(false); return; }
     await supabase.from('user_profiles').upsert({ id: data.user.id, email: data.user.email }, { onConflict: 'id' });
-    router.push('/chat');
+    router.push(nextPath);
   }
 
   return (
@@ -216,6 +223,11 @@ export default function LoginPage() {
             textAlign: 'center',
             letterSpacing: '-0.3px',
           }}>{t('welcomeHeading', uiLang)}</h1>
+          {wanted && (
+            <p style={{ margin: '0 0 8px', fontSize: '13px', color: '#f3d9a4', textAlign: 'center', lineHeight: 1.5 }}>
+              {uiLang === 'en' ? `Sign in to open ${wanted.en}.` : `${wanted.hi} खोलने के लिए लॉगिन करें।`}
+            </p>
+          )}
           {inApp && (
             <p style={{ margin: '0 0 12px', padding: '8px 10px', borderRadius: '8px', background: 'rgba(200,131,26,0.15)', color: '#f3d9a4', fontSize: '12px', lineHeight: 1.5, textAlign: 'center' }}>
               {uiLang === 'en'

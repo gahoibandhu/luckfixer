@@ -40,7 +40,7 @@ export default async function MoolankNumber({ params }) {
       <Sec t="🪔 सरल उपाय / Simple practice" d={m.upay} />
       <div style={{ ...card, background: 'var(--color-background-info)', marginBottom: '12px' }}>
         <p style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--color-text-info)', lineHeight: 1.6 }}><Bi hi="ये सामान्य बातें हैं; आपकी पूरी कुंडली और दशा कहीं ज़्यादा निजी तस्वीर देती है।" en="These are general notes; your full kundli and dasha give a far more personal picture." /></p>
-        <Link href="/login" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}><Bi hi="→ अपनी कुंडली बनाएँ" en="→ Create your kundli" /></Link>
+        <Link href="/login?next=%2Fkundli%2Fcreate" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-info)' }}><Bi hi="→ अपनी कुंडली बनाएँ" en="→ Create your kundli" /></Link>
       </div>
       <nav aria-label="Prev next" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
         <Link href={`/moolank/${m.n === 1 ? 9 : m.n - 1}`} style={{ color: 'var(--color-text-secondary)' }}>← {m.n === 1 ? 9 : m.n - 1}</Link>

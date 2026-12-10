@@ -5,6 +5,7 @@
 // same route — the only difference is `type`: 'feedback' is one-way
 // (no reply expected), 'support' is ticket-style and shows the
 // admin's reply back here once answered.
+import { loginUrlHere } from '@/lib/nav';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 import { useRouter } from 'next/navigation';
@@ -28,7 +29,7 @@ export default function SupportPage() {
 
   async function checkAuthAndLoad() {
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) { router.push('/login'); return; }
+    if (!session) { router.push(loginUrlHere()); return; }
     load();
   }
 
@@ -69,7 +70,7 @@ export default function SupportPage() {
     <div className="lf-page" style={{ maxWidth:'640px', margin:'0 auto', padding:'1.5rem 1rem' }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'1.25rem' }}>
         <h2 style={{ fontSize:'18px', fontWeight:'500', color:'var(--color-text-primary)', margin:0 }}>Contact Us / Feedback</h2>
-        <button onClick={() => router.push('/profile')} style={{ fontSize:'13px', color:'var(--color-text-secondary)', background:'var(--color-background-secondary)', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', padding:'6px 12px', cursor:'pointer' }}>
+        <button onClick={() => router.push('/dashboard')} style={{ fontSize:'13px', color:'var(--color-text-secondary)', background:'var(--color-background-secondary)', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', padding:'6px 12px', cursor:'pointer' }}>
           {en ? '← Profile' : '← प्रोफाइल'}
         </button>
       </div>

@@ -74,7 +74,7 @@ export default function RamShalakaPage() {
 
   return (
     <div style={{ maxWidth: '720px', margin: '0 auto', padding: '1.5rem 1rem 3rem' }}>
-      <button onClick={() => router.push('/chat')} style={{ fontSize: '13px', color: 'var(--color-text-tertiary)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, marginBottom: '1rem' }}>
+      <button onClick={() => router.push('/ai-astrologer')} style={{ fontSize: '13px', color: 'var(--color-text-tertiary)', background: 'none', border: 'none', cursor: 'pointer', padding: 0, marginBottom: '1rem' }}>
         {t('backToChat', uiLang)}
       </button>
 
@@ -218,7 +218,7 @@ export default function RamShalakaPage() {
             <button onClick={reset} style={{ flex: 1, padding: '11px', fontSize: '14px', background: 'var(--color-background-secondary)', border: '0.5px solid var(--color-border-tertiary)', borderRadius: 'var(--border-radius-md)', cursor: 'pointer', color: 'var(--color-text-primary)' }}>
               {t('askAgain', uiLang)}
             </button>
-            <button onClick={() => router.push('/chat')} style={{ flex: 1, padding: '11px', fontSize: '14px', background: 'var(--color-text-primary)', color: 'var(--color-background-primary)', border: 'none', borderRadius: 'var(--border-radius-md)', cursor: 'pointer', fontWeight: '500' }}>
+            <button onClick={() => router.push('/ai-astrologer')} style={{ flex: 1, padding: '11px', fontSize: '14px', background: 'var(--color-text-primary)', color: 'var(--color-background-primary)', border: 'none', borderRadius: 'var(--border-radius-md)', cursor: 'pointer', fontWeight: '500' }}>
               {t('discussFurther', uiLang)}
             </button>
           </div>

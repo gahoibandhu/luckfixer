@@ -5,6 +5,7 @@
 // remedy should start, for how long, and only surfaces what's
 // actually active right now (see migration_017, lib/date-format.js).
 
+import { loginUrlHere } from '@/lib/nav';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 import { useRouter } from 'next/navigation';
@@ -67,7 +68,7 @@ export default function RemediesPage() {
 
   async function init() {
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) { router.push('/login'); return; }
+    if (!session) { router.push(loginUrlHere()); return; }
 
     const [{ data: prof }, { data: kundlisData }] = await Promise.all([
       supabase.from('user_profiles').select('*').eq('id', session.user.id).maybeSingle(),
@@ -147,7 +148,7 @@ export default function RemediesPage() {
 
   return (
     <div style={{ maxWidth:'680px', margin:'0 auto', padding:'1.5rem 1rem' }}>
-      <button onClick={() => router.push('/profile')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0, marginBottom:'1rem' }}>{t('backBtn', uiLang)}</button>
+      <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0, marginBottom:'1rem' }}>{t('backBtn', uiLang)}</button>
 
       <p style={{ fontSize:'11px', letterSpacing:'2px', textTransform:'uppercase', color:'var(--color-text-tertiary)', margin:'0 0 4px' }}>AstroBharat</p>
       <h1 style={{ fontSize:'22px', fontWeight:'500', margin:'0 0 1rem', color:'var(--color-text-primary)' }}>{t('remediesTitle', uiLang)}</h1>

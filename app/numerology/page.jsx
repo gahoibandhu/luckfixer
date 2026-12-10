@@ -4,6 +4,7 @@
 // saved kundli. Also hosts a public, open-to-all star-rating widget
 // for this feature (see app/api/ratings/route.js, feature=numerology).
 
+import { loginUrlHere } from '@/lib/nav';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 import { useRouter } from 'next/navigation';
@@ -68,7 +69,7 @@ export default function NumerologyPage() {
   useEffect(() => {
     async function init() {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) { router.push('/login'); return; }
+      if (!session) { router.push(loginUrlHere()); return; }
       loadRatings();
       const { data: ks } = await supabase
         .from('saved_kundlis').select('id, label, full_name, dob, birth_place')
@@ -150,7 +151,7 @@ export default function NumerologyPage() {
   return (
     <div className="lf-page" style={{ maxWidth:'680px', margin:'0 auto', padding:'1.5rem 1rem' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'1.5rem' }}>
-        <button onClick={() => router.push('/profile')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0 }}>{t('backBtn', uiLang)}</button>
+        <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0 }}>{t('backBtn', uiLang)}</button>
         <img src={LOGO_URL} alt="AstroBharat" className="lf-logo-sm" />
         <h1 style={{ fontSize:'20px', fontWeight:'500', color:'var(--color-text-primary)', margin:0 }}>{t('numerologyTitle', uiLang)}</h1>
       </div>
@@ -245,7 +246,7 @@ export default function NumerologyPage() {
             </div>
           )}
 
-          <button onClick={() => router.push('/chat')} style={{ padding:'10px', background:'var(--color-text-primary)', color:'var(--color-background-primary)', border:'none', borderRadius:'var(--border-radius-md)', cursor:'pointer', fontSize:'13px', fontWeight:'500' }}>
+          <button onClick={() => router.push('/ai-astrologer')} style={{ padding:'10px', background:'var(--color-text-primary)', color:'var(--color-background-primary)', border:'none', borderRadius:'var(--border-radius-md)', cursor:'pointer', fontSize:'13px', fontWeight:'500' }}>
             {t('chatForDetail', uiLang)}
           </button>
         </div>
