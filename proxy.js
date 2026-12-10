@@ -33,6 +33,7 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/login', '/auth/:path*', '/chat/:path*', '/profile/:path*', '/kundli/:path*', '/milan/:path*',
+  // v20.2: the signed-in pages. /kundli itself is a public page, so only /kundli/<something> is matched (the landing stays cacheable).
+  matcher: ['/login', '/auth/:path*', '/ai-astrologer/:path*', '/dashboard/:path*', '/kundli/:path+',
             '/numerology/:path*', '/remedies/:path*', '/support/:path*', '/admin/:path*'],
 };

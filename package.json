@@ -10,7 +10,8 @@
     "build:search": "node --import ./scripts/register-alias.mjs scripts/build-search-index.mjs",
     "prebuild": "npm run build:search --silent || echo 'search index not rebuilt - keeping the committed public/search-index.json'",
     "validate:nav": "node --import ./scripts/register-alias.mjs scripts/validate-nav.mjs",
-    "validate:search": "node --import ./scripts/register-alias.mjs scripts/validate-search-index.mjs"
+    "validate:search": "node --import ./scripts/register-alias.mjs scripts/validate-search-index.mjs",
+    "smoke:urls": "node scripts/smoke-urls.mjs"
   },
   "dependencies": {
     "@google/genai": ">=1.0.0 <3.0.0",

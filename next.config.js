@@ -21,6 +21,17 @@ const nextConfig = {
     return [
       { source: '/calendar', has: [Y, { type: 'query', key: 'm', value: '(?<m>1[0-2]|[1-9])' }], destination: '/calendar/:y/:m', permanent: true },
       { source: '/calendar', has: [Y], destination: '/calendar/:y/1', permanent: true },
+
+      // v20.2 URL architecture. Permanent (308); the query string is kept (/chat?kundliId=3 -> /ai-astrologer?kundliId=3).
+      // Old links, bookmarks, shared WhatsApp messages and the installed app's start page keep working.
+      { source: '/chat', destination: '/ai-astrologer', permanent: true },
+      { source: '/chat/:path*', destination: '/ai-astrologer/:path*', permanent: true },
+      { source: '/profile', destination: '/dashboard', permanent: true },
+      { source: '/profile/:path*', destination: '/dashboard/:path*', permanent: true },
+      { source: '/milan', destination: '/kundli/matching', permanent: true },
+      { source: '/milan/:path*', destination: '/kundli/matching/:path*', permanent: true },
+      // the old "add a kundli" deep link; plain /kundli is now the public Kundli page
+      { source: '/kundli', has: [{ type: 'query', key: 'addKundli' }], destination: '/kundli/create', permanent: true },
     ];
   },
 
