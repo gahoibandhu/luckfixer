@@ -89,3 +89,5 @@ texts written from memory can differ from the printed ones. To publish them late
   The earlier verse ch01 ("कवन सो काज कठिन जग माहीं…") is not in that Chalisa text; it was removed and its two answers (1, 39) now use ch02 ("दुर्गम काज जगत के जेते…"), the Chalisa couplet with the same meaning.
 - Note: the site's rule in lib/devotional.js is that text written by Claude from memory is not published until the owner has proofread it. The owner asked for this module to go live, so it is live with the caution above.
 - To do by the owner: read the 49 answers and the chaupai pairings once; then set `meta.status` in data/hanuman-prashnavali.json to a reviewed value and delete app/hanuman-prashnavali/Caution.jsx (and its two uses).
+
+- **December 2026: proofread by the owner, all fine.** `meta.status` is now `reviewed_by_owner`; the "not yet fully proofread" caution (Caution.jsx) was removed from both pages.

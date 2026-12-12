@@ -1,5 +1,10 @@
 # LuckFixer2 — Changelog
 
+## Redevelopment v20.1 → v20.5 (Dec 2026) — naya structure, ek hi shell, Global Search, Prashna Kundli
+Ek header/footer/bottom-bar (lib/nav.js se), 5 mega-menu, header search (/search-index.json), AstroBharat wordmark, naye URLs (/ai-astrologer, /kundli/…, /dashboard, /chalisa) purane URLs ke 308 redirects ke saath,
+login ke baad wapas wahi page, Rahu Kaal / Choghadiya / Muhurat, Dasha / Gochar, Hanuman Prashnavali, Prashna Kundli (migration_031_prashna.sql chalani hai), Dashboard v2, 404 page, accessibility pass.
+Detail: docs/V20.1-NOTES.md, V20.2-NOTES.md, V20.2.1-NOTES.md, V20.5-NOTES.md. Purane notes: docs/archive/.
+
 ## Session: mantra-stotra folder fix + share bar (Dec 6, 2026) — v19.14
 
 app/mantra-stotra/[[...path]] (git par error deta tha) ki jagah saade [kind]/[group]/[slug] folders; URL wahi. Aarti, chalisa, mantra, stotra pages par ShareBar

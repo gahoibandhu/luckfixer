@@ -1,0 +1,2125 @@
+{
+  "_meta": {
+    "name": "devotional_tree",
+    "version": "1.1.0",
+    "generated_on": "2026-12-04",
+    "library_file": "devotional_library_clean.json (v2.0.0)",
+    "what_this_is": "Navigation tree for the devotional library. Each item id appears in exactly one node (primary placement); the tree is editorial and does not change the library file.",
+    "how_to_use": [
+      "Render nodes from root[] in order; each node has label_hi, label_en, slug, path, item_ids (own items) and children.",
+      "Use item_index[item_id].url_path as the page route and breadcrumb_hi / breadcrumb_en for breadcrumbs.",
+      "Cross-links between items are in the library (related, same_work_as).",
+      "Counts: count_own = items directly in the node, count_total = including children.",
+      "Items with canonical_id in item_index (stotra-12) are the same work as another entry: show one page at the canonical url_path."
+    ],
+    "total_items": 109,
+    "top_level": [
+      {
+        "id": "aarti",
+        "label_hi": "आरती",
+        "label_en": "Aarti",
+        "count_total": 25
+      },
+      {
+        "id": "chalisa",
+        "label_hi": "चालीसा",
+        "label_en": "Chalisa",
+        "count_total": 0
+      },
+      {
+        "id": "vrat-tyohar",
+        "label_hi": "व्रत एवं त्योहार",
+        "label_en": "Vrat & Tyohar",
+        "count_total": 15
+      },
+      {
+        "id": "mantra-stotra",
+        "label_hi": "मंत्र एवं स्तोत्र",
+        "label_en": "Mantra & Stotra",
+        "count_total": 69
+      }
+    ],
+    "design_decisions": [
+      "Owner decision (2026-12-04): stotras and ashtakams live inside the Mantra node, which is named \"Mantra & Stotra\" with two children: Mantra (42) and Stotra & Ashtakam (27).",
+      "The Chalisa node is reserved and empty: the library has no chalisa entries yet."
+    ]
+  },
+  "root": [
+    {
+      "id": "aarti",
+      "label_hi": "आरती",
+      "label_en": "Aarti",
+      "slug": "aarti",
+      "item_ids": [],
+      "children": [
+        {
+          "id": "aarti.vishnu-krishna-ram",
+          "label_hi": "विष्णु, कृष्ण एवं राम",
+          "label_en": "Vishnu, Krishna & Ram",
+          "slug": "vishnu-krishna-ram",
+          "item_ids": [
+            "arti-09",
+            "arti-01",
+            "arti-11",
+            "arti-19",
+            "arti-18",
+            "arti-12",
+            "arti-26"
+          ],
+          "children": [],
+          "path": "/aarti/vishnu-krishna-ram",
+          "count_own": 7,
+          "count_total": 7
+        },
+        {
+          "id": "aarti.shiv-parivar",
+          "label_hi": "शिव एवं शिव-परिवार",
+          "label_en": "Shiv & Family",
+          "slug": "shiv-parivar",
+          "item_ids": [
+            "arti-03",
+            "arti-02",
+            "arti-20",
+            "arti-23"
+          ],
+          "children": [],
+          "path": "/aarti/shiv-parivar",
+          "count_own": 4,
+          "count_total": 4
+        },
+        {
+          "id": "aarti.ganesh",
+          "label_hi": "गणेश",
+          "label_en": "Ganesh",
+          "slug": "ganesh",
+          "item_ids": [
+            "arti-07",
+            "arti-08"
+          ],
+          "children": [],
+          "path": "/aarti/ganesh",
+          "count_own": 2,
+          "count_total": 2
+        },
+        {
+          "id": "aarti.hanuman",
+          "label_hi": "हनुमान",
+          "label_en": "Hanuman",
+          "slug": "hanuman",
+          "item_ids": [
+            "arti-04"
+          ],
+          "children": [],
+          "path": "/aarti/hanuman",
+          "count_own": 1,
+          "count_total": 1
+        },
+        {
+          "id": "aarti.devi",
+          "label_hi": "देवी",
+          "label_en": "Devi",
+          "slug": "devi",
+          "item_ids": [
+            "arti-06",
+            "arti-05",
+            "arti-10",
+            "arti-13",
+            "arti-14",
+            "arti-25",
+            "arti-21",
+            "arti-17"
+          ],
+          "children": [],
+          "path": "/aarti/devi",
+          "count_own": 8,
+          "count_total": 8
+        },
+        {
+          "id": "aarti.grah-aur-anya",
+          "label_hi": "सूर्य, शनि एवं अन्य",
+          "label_en": "Surya, Shani & Others",
+          "slug": "grah-aur-anya",
+          "item_ids": [
+            "arti-16",
+            "arti-15",
+            "arti-24"
+          ],
+          "children": [],
+          "path": "/aarti/grah-aur-anya",
+          "count_own": 3,
+          "count_total": 3
+        }
+      ],
+      "path": "/aarti",
+      "count_own": 0,
+      "count_total": 25
+    },
+    {
+      "id": "chalisa",
+      "label_hi": "चालीसा",
+      "label_en": "Chalisa",
+      "slug": "chalisa",
+      "item_ids": [],
+      "children": [],
+      "note": "No Chalisa entries are in this library yet (Hanuman Chalisa and the other chalisas come from the separate Chalisa work). The node is reserved so routes and navigation can be built now.",
+      "path": "/chalisa",
+      "count_own": 0,
+      "count_total": 0
+    },
+    {
+      "id": "vrat-tyohar",
+      "label_hi": "व्रत एवं त्योहार",
+      "label_en": "Vrat & Tyohar",
+      "slug": "vrat-tyohar",
+      "item_ids": [],
+      "children": [
+        {
+          "id": "vrat-tyohar.ekadashi",
+          "label_hi": "एकादशी",
+          "label_en": "Ekadashi",
+          "slug": "ekadashi",
+          "item_ids": [
+            "vrat_katha-09"
+          ],
+          "children": [],
+          "note": "Only the general Ekadashi katha is here; the individual Ekadashi pages live outside this library.",
+          "path": "/vrat-tyohar/ekadashi",
+          "count_own": 1,
+          "count_total": 1
+        },
+        {
+          "id": "vrat-tyohar.vaar-vrat",
+          "label_hi": "वार व्रत (साप्ताहिक)",
+          "label_en": "Weekday Vrats",
+          "slug": "vaar-vrat",
+          "item_ids": [
+            "vrat_katha-04",
+            "vrat_katha-05",
+            "vrat_katha-06",
+            "vrat_katha-02",
+            "vrat_katha-07",
+            "vrat_katha-10"
+          ],
+          "children": [],
+          "path": "/vrat-tyohar/vaar-vrat",
+          "count_own": 6,
+          "count_total": 6
+        },
+        {
+          "id": "vrat-tyohar.tithi-vrat",
+          "label_hi": "तिथि व्रत",
+          "label_en": "Tithi Vrats",
+          "slug": "tithi-vrat",
+          "item_ids": [
+            "vrat_katha-03",
+            "vrat_katha-14",
+            "vrat_katha-01"
+          ],
+          "children": [],
+          "path": "/vrat-tyohar/tithi-vrat",
+          "count_own": 3,
+          "count_total": 3
+        },
+        {
+          "id": "vrat-tyohar.tyohar",
+          "label_hi": "त्योहार एवं पर्व",
+          "label_en": "Festivals",
+          "slug": "tyohar",
+          "item_ids": [
+            "vrat_katha-08",
+            "vrat_katha-11",
+            "vrat_katha-12",
+            "vrat_katha-13",
+            "vrat_katha-15"
+          ],
+          "children": [],
+          "path": "/vrat-tyohar/tyohar",
+          "count_own": 5,
+          "count_total": 5
+        }
+      ],
+      "path": "/vrat-tyohar",
+      "count_own": 0,
+      "count_total": 15
+    },
+    {
+      "id": "mantra-stotra",
+      "label_hi": "मंत्र एवं स्तोत्र",
+      "label_en": "Mantra & Stotra",
+      "slug": "mantra-stotra",
+      "item_ids": [],
+      "children": [
+        {
+          "id": "mantra",
+          "label_hi": "मंत्र",
+          "label_en": "Mantra",
+          "slug": "mantra",
+          "item_ids": [],
+          "children": [
+            {
+              "id": "mantra.lakshmi-dhan",
+              "label_hi": "लक्ष्मी, धन-धान्य एवं समृद्धि",
+              "label_en": "Lakshmi & Prosperity",
+              "slug": "lakshmi-dhan",
+              "item_ids": [
+                "mantra-01-01",
+                "mantra-01-02",
+                "mantra-01-03",
+                "mantra-01-04",
+                "mantra-01-05"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/lakshmi-dhan",
+              "count_own": 5,
+              "count_total": 5
+            },
+            {
+              "id": "mantra.santan",
+              "label_hi": "संतान एवं वंश वृद्धि",
+              "label_en": "Santan & Family",
+              "slug": "santan",
+              "item_ids": [
+                "mantra-02-01",
+                "mantra-02-03"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/santan",
+              "count_own": 2,
+              "count_total": 2
+            },
+            {
+              "id": "mantra.arogya",
+              "label_hi": "आरोग्य एवं दीर्घायु",
+              "label_en": "Health & Longevity",
+              "slug": "arogya",
+              "item_ids": [
+                "mantra-03-01",
+                "mantra-03-02",
+                "mantra-03-03",
+                "mantra-03-04"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/arogya",
+              "count_own": 4,
+              "count_total": 4
+            },
+            {
+              "id": "mantra.gyan",
+              "label_hi": "ज्ञान, बुद्धि एवं विद्या",
+              "label_en": "Knowledge & Wisdom",
+              "slug": "gyan",
+              "item_ids": [
+                "mantra-04-01",
+                "mantra-04-02",
+                "mantra-04-03",
+                "mantra-04-04"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/gyan",
+              "count_own": 4,
+              "count_total": 4
+            },
+            {
+              "id": "mantra.shanti",
+              "label_hi": "शांति एवं मानसिक स्थिरता",
+              "label_en": "Peace & Calm",
+              "slug": "shanti",
+              "item_ids": [
+                "mantra-05-01",
+                "mantra-05-02",
+                "mantra-05-03",
+                "mantra-05-04"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/shanti",
+              "count_own": 4,
+              "count_total": 4
+            },
+            {
+              "id": "mantra.lok-kalyan",
+              "label_hi": "लोक-कल्याण, स्वस्तिवाचन एवं मंगल",
+              "label_en": "Welfare, Swasti & Mangal",
+              "slug": "lok-kalyan",
+              "item_ids": [
+                "mantra-06-01",
+                "mantra-06-02",
+                "mantra-06-03",
+                "mantra-06-04",
+                "mantra-06-05",
+                "mantra-06-06"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/lok-kalyan",
+              "count_own": 6,
+              "count_total": 6
+            },
+            {
+              "id": "mantra.suraksha",
+              "label_hi": "सुरक्षा एवं विघ्न निवारण",
+              "label_en": "Protection & Obstacle Removal",
+              "slug": "suraksha",
+              "item_ids": [
+                "mantra-07-01",
+                "mantra-07-02",
+                "mantra-07-03",
+                "mantra-07-04",
+                "mantra-07-05",
+                "mantra-07-06"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/suraksha",
+              "count_own": 6,
+              "count_total": 6
+            },
+            {
+              "id": "mantra.bhojan",
+              "label_hi": "भोजन मंत्र",
+              "label_en": "Food Prayers",
+              "slug": "bhojan",
+              "item_ids": [
+                "mantra-08-01",
+                "mantra-08-02"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/bhojan",
+              "count_own": 2,
+              "count_total": 2
+            },
+            {
+              "id": "mantra.samarpan",
+              "label_hi": "ईश्वर-समर्पण प्रार्थना",
+              "label_en": "Surrender Prayers",
+              "slug": "samarpan",
+              "item_ids": [
+                "mantra-09-01"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/samarpan",
+              "count_own": 1,
+              "count_total": 1
+            },
+            {
+              "id": "mantra.dainik",
+              "label_hi": "प्रातःकालीन एवं दैनिक प्रार्थनाएँ",
+              "label_en": "Morning & Daily Prayers",
+              "slug": "dainik",
+              "item_ids": [
+                "mantra-10-01",
+                "mantra-10-02",
+                "mantra-10-03"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/dainik",
+              "count_own": 3,
+              "count_total": 3
+            },
+            {
+              "id": "mantra.vividh",
+              "label_hi": "विविध मंत्र एवं स्तुतियाँ",
+              "label_en": "Miscellaneous Mantras & Stutis",
+              "slug": "vividh",
+              "item_ids": [
+                "mantra-11-01",
+                "mantra-11-02",
+                "mantra-11-03",
+                "mantra-11-04",
+                "mantra-11-05"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/mantra/vividh",
+              "count_own": 5,
+              "count_total": 5
+            }
+          ],
+          "path": "/mantra-stotra/mantra",
+          "count_own": 0,
+          "count_total": 42
+        },
+        {
+          "id": "stotra-ashtakam",
+          "label_hi": "स्तोत्र एवं अष्टकम्",
+          "label_en": "Stotra & Ashtakam",
+          "slug": "stotra-ashtakam",
+          "item_ids": [],
+          "children": [
+            {
+              "id": "stotra-ashtakam.shiv",
+              "label_hi": "शिव",
+              "label_en": "Shiv",
+              "slug": "shiv",
+              "item_ids": [
+                "stotra-05",
+                "stotra-06",
+                "stotra-12",
+                "ashtakam-01",
+                "ashtakam-02",
+                "ashtakam-07",
+                "ashtakam-08"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/stotra-ashtakam/shiv",
+              "count_own": 7,
+              "count_total": 7
+            },
+            {
+              "id": "stotra-ashtakam.bhairav",
+              "label_hi": "भैरव",
+              "label_en": "Bhairav",
+              "slug": "bhairav",
+              "item_ids": [
+                "ashtakam-05"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/stotra-ashtakam/bhairav",
+              "count_own": 1,
+              "count_total": 1
+            },
+            {
+              "id": "stotra-ashtakam.vishnu-krishna-ram",
+              "label_hi": "विष्णु, कृष्ण एवं राम",
+              "label_en": "Vishnu, Krishna & Ram",
+              "slug": "vishnu-krishna-ram",
+              "item_ids": [
+                "stotra-01",
+                "stotra-02",
+                "stotra-04",
+                "ashtakam-04",
+                "ashtakam-10"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram",
+              "count_own": 5,
+              "count_total": 5
+            },
+            {
+              "id": "stotra-ashtakam.hanuman",
+              "label_hi": "हनुमान",
+              "label_en": "Hanuman",
+              "slug": "hanuman",
+              "item_ids": [
+                "stotra-03",
+                "stotra-07",
+                "ashtakam-03"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/stotra-ashtakam/hanuman",
+              "count_own": 3,
+              "count_total": 3
+            },
+            {
+              "id": "stotra-ashtakam.devi-lakshmi",
+              "label_hi": "देवी एवं लक्ष्मी",
+              "label_en": "Devi & Lakshmi",
+              "slug": "devi-lakshmi",
+              "item_ids": [
+                "stotra-08",
+                "stotra-10",
+                "stotra-11",
+                "stotra-13",
+                "ashtakam-06",
+                "ashtakam-11"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi",
+              "count_own": 6,
+              "count_total": 6
+            },
+            {
+              "id": "stotra-ashtakam.ganesh",
+              "label_hi": "गणेश",
+              "label_en": "Ganesh",
+              "slug": "ganesh",
+              "item_ids": [
+                "stotra-14",
+                "ashtakam-12",
+                "ashtakam-13"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/stotra-ashtakam/ganesh",
+              "count_own": 3,
+              "count_total": 3
+            },
+            {
+              "id": "stotra-ashtakam.surya-ganga",
+              "label_hi": "सूर्य एवं गंगा",
+              "label_en": "Surya & Ganga",
+              "slug": "surya-ganga",
+              "item_ids": [
+                "stotra-09",
+                "ashtakam-09"
+              ],
+              "children": [],
+              "path": "/mantra-stotra/stotra-ashtakam/surya-ganga",
+              "count_own": 2,
+              "count_total": 2
+            }
+          ],
+          "path": "/mantra-stotra/stotra-ashtakam",
+          "count_own": 0,
+          "count_total": 27
+        }
+      ],
+      "path": "/mantra-stotra",
+      "count_own": 0,
+      "count_total": 69
+    }
+  ],
+  "item_index": {
+    "arti-09": {
+      "node": "aarti.vishnu-krishna-ram",
+      "node_path": "/aarti/vishnu-krishna-ram",
+      "url_path": "/aarti/vishnu-krishna-ram/om-jai-jagdish-hare",
+      "breadcrumb_hi": [
+        "आरती",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "arti-01": {
+      "node": "aarti.vishnu-krishna-ram",
+      "node_path": "/aarti/vishnu-krishna-ram",
+      "url_path": "/aarti/vishnu-krishna-ram/lakshmi-ramana-satyanarayan-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "arti-11": {
+      "node": "aarti.vishnu-krishna-ram",
+      "node_path": "/aarti/vishnu-krishna-ram",
+      "url_path": "/aarti/vishnu-krishna-ram/kunj-bihari-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "arti-19": {
+      "node": "aarti.vishnu-krishna-ram",
+      "node_path": "/aarti/vishnu-krishna-ram",
+      "url_path": "/aarti/vishnu-krishna-ram/radha-ji-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "arti-18": {
+      "node": "aarti.vishnu-krishna-ram",
+      "node_path": "/aarti/vishnu-krishna-ram",
+      "url_path": "/aarti/vishnu-krishna-ram/khatu-shyam-ji-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "arti-12": {
+      "node": "aarti.vishnu-krishna-ram",
+      "node_path": "/aarti/vishnu-krishna-ram",
+      "url_path": "/aarti/vishnu-krishna-ram/aarti-shri-ramayan-ji-ki",
+      "breadcrumb_hi": [
+        "आरती",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "arti-26": {
+      "node": "aarti.vishnu-krishna-ram",
+      "node_path": "/aarti/vishnu-krishna-ram",
+      "url_path": "/aarti/vishnu-krishna-ram/ramchandra-kripalu-bhaju-man-ram-stuti",
+      "breadcrumb_hi": [
+        "आरती",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "arti-03": {
+      "node": "aarti.shiv-parivar",
+      "node_path": "/aarti/shiv-parivar",
+      "url_path": "/aarti/shiv-parivar/om-jai-shiv-omkara",
+      "breadcrumb_hi": [
+        "आरती",
+        "शिव एवं शिव-परिवार"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Shiv & Family"
+      ]
+    },
+    "arti-02": {
+      "node": "aarti.shiv-parivar",
+      "node_path": "/aarti/shiv-parivar",
+      "url_path": "/aarti/shiv-parivar/karpuragauram-karunavataram",
+      "breadcrumb_hi": [
+        "आरती",
+        "शिव एवं शिव-परिवार"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Shiv & Family"
+      ]
+    },
+    "arti-20": {
+      "node": "aarti.shiv-parivar",
+      "node_path": "/aarti/shiv-parivar",
+      "url_path": "/aarti/shiv-parivar/bhairav-ji-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "शिव एवं शिव-परिवार"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Shiv & Family"
+      ]
+    },
+    "arti-23": {
+      "node": "aarti.shiv-parivar",
+      "node_path": "/aarti/shiv-parivar",
+      "url_path": "/aarti/shiv-parivar/kartikeya-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "शिव एवं शिव-परिवार"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Shiv & Family"
+      ]
+    },
+    "arti-07": {
+      "node": "aarti.ganesh",
+      "node_path": "/aarti/ganesh",
+      "url_path": "/aarti/ganesh/ganesh-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "गणेश"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Ganesh"
+      ]
+    },
+    "arti-08": {
+      "node": "aarti.ganesh",
+      "node_path": "/aarti/ganesh",
+      "url_path": "/aarti/ganesh/sukhkarta-dukhaharta",
+      "breadcrumb_hi": [
+        "आरती",
+        "गणेश"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Ganesh"
+      ]
+    },
+    "arti-04": {
+      "node": "aarti.hanuman",
+      "node_path": "/aarti/hanuman",
+      "url_path": "/aarti/hanuman/hanuman-ji-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "हनुमान"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Hanuman"
+      ]
+    },
+    "arti-06": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/durga-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-05": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/ambe-tu-hai-jagdambe-kali-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-10": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/laxmi-mata-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-13": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/saraswati-mata-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-14": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/santoshi-mata-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-25": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/gayatri-mata-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-21": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/tulsi-mata-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-17": {
+      "node": "aarti.devi",
+      "node_path": "/aarti/devi",
+      "url_path": "/aarti/devi/ganga-mata-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "देवी"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Devi"
+      ]
+    },
+    "arti-16": {
+      "node": "aarti.grah-aur-anya",
+      "node_path": "/aarti/grah-aur-anya",
+      "url_path": "/aarti/grah-aur-anya/surya-dev-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "सूर्य, शनि एवं अन्य"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Surya, Shani & Others"
+      ]
+    },
+    "arti-15": {
+      "node": "aarti.grah-aur-anya",
+      "node_path": "/aarti/grah-aur-anya",
+      "url_path": "/aarti/grah-aur-anya/shanidev-ji-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "सूर्य, शनि एवं अन्य"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Surya, Shani & Others"
+      ]
+    },
+    "arti-24": {
+      "node": "aarti.grah-aur-anya",
+      "node_path": "/aarti/grah-aur-anya",
+      "url_path": "/aarti/grah-aur-anya/chitragupta-ji-ki-aarti",
+      "breadcrumb_hi": [
+        "आरती",
+        "सूर्य, शनि एवं अन्य"
+      ],
+      "breadcrumb_en": [
+        "Aarti",
+        "Surya, Shani & Others"
+      ]
+    },
+    "vrat_katha-09": {
+      "node": "vrat-tyohar.ekadashi",
+      "node_path": "/vrat-tyohar/ekadashi",
+      "url_path": "/vrat-tyohar/ekadashi/ekadashi-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "एकादशी"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Ekadashi"
+      ]
+    },
+    "vrat_katha-04": {
+      "node": "vrat-tyohar.vaar-vrat",
+      "node_path": "/vrat-tyohar/vaar-vrat",
+      "url_path": "/vrat-tyohar/vaar-vrat/somvar-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "वार व्रत (साप्ताहिक)"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Weekday Vrats"
+      ]
+    },
+    "vrat_katha-05": {
+      "node": "vrat-tyohar.vaar-vrat",
+      "node_path": "/vrat-tyohar/vaar-vrat",
+      "url_path": "/vrat-tyohar/vaar-vrat/mangalvar-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "वार व्रत (साप्ताहिक)"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Weekday Vrats"
+      ]
+    },
+    "vrat_katha-06": {
+      "node": "vrat-tyohar.vaar-vrat",
+      "node_path": "/vrat-tyohar/vaar-vrat",
+      "url_path": "/vrat-tyohar/vaar-vrat/budhvar-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "वार व्रत (साप्ताहिक)"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Weekday Vrats"
+      ]
+    },
+    "vrat_katha-02": {
+      "node": "vrat-tyohar.vaar-vrat",
+      "node_path": "/vrat-tyohar/vaar-vrat",
+      "url_path": "/vrat-tyohar/vaar-vrat/guruvar-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "वार व्रत (साप्ताहिक)"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Weekday Vrats"
+      ]
+    },
+    "vrat_katha-07": {
+      "node": "vrat-tyohar.vaar-vrat",
+      "node_path": "/vrat-tyohar/vaar-vrat",
+      "url_path": "/vrat-tyohar/vaar-vrat/vaibhav-lakshmi-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "वार व्रत (साप्ताहिक)"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Weekday Vrats"
+      ]
+    },
+    "vrat_katha-10": {
+      "node": "vrat-tyohar.vaar-vrat",
+      "node_path": "/vrat-tyohar/vaar-vrat",
+      "url_path": "/vrat-tyohar/vaar-vrat/santoshi-mata-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "वार व्रत (साप्ताहिक)"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Weekday Vrats"
+      ]
+    },
+    "vrat_katha-03": {
+      "node": "vrat-tyohar.tithi-vrat",
+      "node_path": "/vrat-tyohar/tithi-vrat",
+      "url_path": "/vrat-tyohar/tithi-vrat/pradosh-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "तिथि व्रत"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Tithi Vrats"
+      ]
+    },
+    "vrat_katha-14": {
+      "node": "vrat-tyohar.tithi-vrat",
+      "node_path": "/vrat-tyohar/tithi-vrat",
+      "url_path": "/vrat-tyohar/tithi-vrat/sankashti-chaturthi-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "तिथि व्रत"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Tithi Vrats"
+      ]
+    },
+    "vrat_katha-01": {
+      "node": "vrat-tyohar.tithi-vrat",
+      "node_path": "/vrat-tyohar/tithi-vrat",
+      "url_path": "/vrat-tyohar/tithi-vrat/satyanarayan-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "तिथि व्रत"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Tithi Vrats"
+      ]
+    },
+    "vrat_katha-08": {
+      "node": "vrat-tyohar.tyohar",
+      "node_path": "/vrat-tyohar/tyohar",
+      "url_path": "/vrat-tyohar/tyohar/karwa-chowth-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "त्योहार एवं पर्व"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Festivals"
+      ]
+    },
+    "vrat_katha-11": {
+      "node": "vrat-tyohar.tyohar",
+      "node_path": "/vrat-tyohar/tyohar",
+      "url_path": "/vrat-tyohar/tyohar/hartalika-teej-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "त्योहार एवं पर्व"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Festivals"
+      ]
+    },
+    "vrat_katha-12": {
+      "node": "vrat-tyohar.tyohar",
+      "node_path": "/vrat-tyohar/tyohar",
+      "url_path": "/vrat-tyohar/tyohar/vat-savitri-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "त्योहार एवं पर्व"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Festivals"
+      ]
+    },
+    "vrat_katha-13": {
+      "node": "vrat-tyohar.tyohar",
+      "node_path": "/vrat-tyohar/tyohar",
+      "url_path": "/vrat-tyohar/tyohar/chhath-puja-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "त्योहार एवं पर्व"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Festivals"
+      ]
+    },
+    "vrat_katha-15": {
+      "node": "vrat-tyohar.tyohar",
+      "node_path": "/vrat-tyohar/tyohar",
+      "url_path": "/vrat-tyohar/tyohar/ganesh-chaturthi-vrat-katha",
+      "breadcrumb_hi": [
+        "व्रत एवं त्योहार",
+        "त्योहार एवं पर्व"
+      ],
+      "breadcrumb_en": [
+        "Vrat & Tyohar",
+        "Festivals"
+      ]
+    },
+    "mantra-01-01": {
+      "node": "mantra.lakshmi-dhan",
+      "node_path": "/mantra-stotra/mantra/lakshmi-dhan",
+      "url_path": "/mantra-stotra/mantra/lakshmi-dhan/mahalaxmi-beej-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लक्ष्मी, धन-धान्य एवं समृद्धि"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Lakshmi & Prosperity"
+      ]
+    },
+    "mantra-01-02": {
+      "node": "mantra.lakshmi-dhan",
+      "node_path": "/mantra-stotra/mantra/lakshmi-dhan",
+      "url_path": "/mantra-stotra/mantra/lakshmi-dhan/kanakadhara-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लक्ष्मी, धन-धान्य एवं समृद्धि"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Lakshmi & Prosperity"
+      ]
+    },
+    "mantra-01-03": {
+      "node": "mantra.lakshmi-dhan",
+      "node_path": "/mantra-stotra/mantra/lakshmi-dhan",
+      "url_path": "/mantra-stotra/mantra/lakshmi-dhan/kuber-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लक्ष्मी, धन-धान्य एवं समृद्धि"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Lakshmi & Prosperity"
+      ]
+    },
+    "mantra-01-04": {
+      "node": "mantra.lakshmi-dhan",
+      "node_path": "/mantra-stotra/mantra/lakshmi-dhan",
+      "url_path": "/mantra-stotra/mantra/lakshmi-dhan/suktam-vedic-mantras",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लक्ष्मी, धन-धान्य एवं समृद्धि"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Lakshmi & Prosperity"
+      ]
+    },
+    "mantra-01-05": {
+      "node": "mantra.lakshmi-dhan",
+      "node_path": "/mantra-stotra/mantra/lakshmi-dhan",
+      "url_path": "/mantra-stotra/mantra/lakshmi-dhan/annapurna-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लक्ष्मी, धन-धान्य एवं समृद्धि"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Lakshmi & Prosperity"
+      ]
+    },
+    "mantra-02-01": {
+      "node": "mantra.santan",
+      "node_path": "/mantra-stotra/mantra/santan",
+      "url_path": "/mantra-stotra/mantra/santan/santan-gopal-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "संतान एवं वंश वृद्धि"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Santan & Family"
+      ]
+    },
+    "mantra-02-03": {
+      "node": "mantra.santan",
+      "node_path": "/mantra-stotra/mantra/santan",
+      "url_path": "/mantra-stotra/mantra/santan/shashthi-devi-skandamata-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "संतान एवं वंश वृद्धि"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Santan & Family"
+      ]
+    },
+    "mantra-03-01": {
+      "node": "mantra.arogya",
+      "node_path": "/mantra-stotra/mantra/arogya",
+      "url_path": "/mantra-stotra/mantra/arogya/mahamrityunjaya-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "आरोग्य एवं दीर्घायु"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Health & Longevity"
+      ]
+    },
+    "mantra-03-02": {
+      "node": "mantra.arogya",
+      "node_path": "/mantra-stotra/mantra/arogya",
+      "url_path": "/mantra-stotra/mantra/arogya/surya-arogya-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "आरोग्य एवं दीर्घायु"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Health & Longevity"
+      ]
+    },
+    "mantra-03-03": {
+      "node": "mantra.arogya",
+      "node_path": "/mantra-stotra/mantra/arogya",
+      "url_path": "/mantra-stotra/mantra/arogya/dhanvantari-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "आरोग्य एवं दीर्घायु"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Health & Longevity"
+      ]
+    },
+    "mantra-03-04": {
+      "node": "mantra.arogya",
+      "node_path": "/mantra-stotra/mantra/arogya",
+      "url_path": "/mantra-stotra/mantra/arogya/rog-nashak-durga-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "आरोग्य एवं दीर्घायु"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Health & Longevity"
+      ]
+    },
+    "mantra-04-01": {
+      "node": "mantra.gyan",
+      "node_path": "/mantra-stotra/mantra/gyan",
+      "url_path": "/mantra-stotra/mantra/gyan/gayatri-mahamantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "ज्ञान, बुद्धि एवं विद्या"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Knowledge & Wisdom"
+      ]
+    },
+    "mantra-04-02": {
+      "node": "mantra.gyan",
+      "node_path": "/mantra-stotra/mantra/gyan",
+      "url_path": "/mantra-stotra/mantra/gyan/saraswati-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "ज्ञान, बुद्धि एवं विद्या"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Knowledge & Wisdom"
+      ]
+    },
+    "mantra-04-03": {
+      "node": "mantra.gyan",
+      "node_path": "/mantra-stotra/mantra/gyan",
+      "url_path": "/mantra-stotra/mantra/gyan/ganesh-vidya-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "ज्ञान, बुद्धि एवं विद्या"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Knowledge & Wisdom"
+      ]
+    },
+    "mantra-04-04": {
+      "node": "mantra.gyan",
+      "node_path": "/mantra-stotra/mantra/gyan",
+      "url_path": "/mantra-stotra/mantra/gyan/hayagriva-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "ज्ञान, बुद्धि एवं विद्या"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Knowledge & Wisdom"
+      ]
+    },
+    "mantra-05-01": {
+      "node": "mantra.shanti",
+      "node_path": "/mantra-stotra/mantra/shanti",
+      "url_path": "/mantra-stotra/mantra/shanti/vedic-shanti-mantras",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "शांति एवं मानसिक स्थिरता"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Peace & Calm"
+      ]
+    },
+    "mantra-05-02": {
+      "node": "mantra.shanti",
+      "node_path": "/mantra-stotra/mantra/shanti",
+      "url_path": "/mantra-stotra/mantra/shanti/durga-apad-uddhar-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "शांति एवं मानसिक स्थिरता"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Peace & Calm"
+      ]
+    },
+    "mantra-05-03": {
+      "node": "mantra.shanti",
+      "node_path": "/mantra-stotra/mantra/shanti",
+      "url_path": "/mantra-stotra/mantra/shanti/chandra-shanti-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "शांति एवं मानसिक स्थिरता"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Peace & Calm"
+      ]
+    },
+    "mantra-05-04": {
+      "node": "mantra.shanti",
+      "node_path": "/mantra-stotra/mantra/shanti",
+      "url_path": "/mantra-stotra/mantra/shanti/navgrah-shanti-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "शांति एवं मानसिक स्थिरता"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Peace & Calm"
+      ]
+    },
+    "mantra-06-01": {
+      "node": "mantra.lok-kalyan",
+      "node_path": "/mantra-stotra/mantra/lok-kalyan",
+      "url_path": "/mantra-stotra/mantra/lok-kalyan/sarve-bhavantu-sukhinah",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लोक-कल्याण, स्वस्तिवाचन एवं मंगल"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Welfare, Swasti & Mangal"
+      ]
+    },
+    "mantra-06-02": {
+      "node": "mantra.lok-kalyan",
+      "node_path": "/mantra-stotra/mantra/lok-kalyan",
+      "url_path": "/mantra-stotra/mantra/lok-kalyan/swasti-vachan-mantras",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लोक-कल्याण, स्वस्तिवाचन एवं मंगल"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Welfare, Swasti & Mangal"
+      ]
+    },
+    "mantra-06-03": {
+      "node": "mantra.lok-kalyan",
+      "node_path": "/mantra-stotra/mantra/lok-kalyan",
+      "url_path": "/mantra-stotra/mantra/lok-kalyan/vishwa-kalyan-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लोक-कल्याण, स्वस्तिवाचन एवं मंगल"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Welfare, Swasti & Mangal"
+      ]
+    },
+    "mantra-06-04": {
+      "node": "mantra.lok-kalyan",
+      "node_path": "/mantra-stotra/mantra/lok-kalyan",
+      "url_path": "/mantra-stotra/mantra/lok-kalyan/swastivachanam-full-path",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लोक-कल्याण, स्वस्तिवाचन एवं मंगल"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Welfare, Swasti & Mangal"
+      ]
+    },
+    "mantra-06-05": {
+      "node": "mantra.lok-kalyan",
+      "node_path": "/mantra-stotra/mantra/lok-kalyan",
+      "url_path": "/mantra-stotra/mantra/lok-kalyan/pramukh-swastivachan-mantras",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लोक-कल्याण, स्वस्तिवाचन एवं मंगल"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Welfare, Swasti & Mangal"
+      ]
+    },
+    "mantra-06-06": {
+      "node": "mantra.lok-kalyan",
+      "node_path": "/mantra-stotra/mantra/lok-kalyan",
+      "url_path": "/mantra-stotra/mantra/lok-kalyan/mangal-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "लोक-कल्याण, स्वस्तिवाचन एवं मंगल"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Welfare, Swasti & Mangal"
+      ]
+    },
+    "mantra-07-01": {
+      "node": "mantra.suraksha",
+      "node_path": "/mantra-stotra/mantra/suraksha",
+      "url_path": "/mantra-stotra/mantra/suraksha/narasimha-mahamantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "सुरक्षा एवं विघ्न निवारण"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Protection & Obstacle Removal"
+      ]
+    },
+    "mantra-07-02": {
+      "node": "mantra.suraksha",
+      "node_path": "/mantra-stotra/mantra/suraksha",
+      "url_path": "/mantra-stotra/mantra/suraksha/hanumat-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "सुरक्षा एवं विघ्न निवारण"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Protection & Obstacle Removal"
+      ]
+    },
+    "mantra-07-03": {
+      "node": "mantra.suraksha",
+      "node_path": "/mantra-stotra/mantra/suraksha",
+      "url_path": "/mantra-stotra/mantra/suraksha/shiv-panchakshara-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "सुरक्षा एवं विघ्न निवारण"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Protection & Obstacle Removal"
+      ]
+    },
+    "mantra-07-04": {
+      "node": "mantra.suraksha",
+      "node_path": "/mantra-stotra/mantra/suraksha",
+      "url_path": "/mantra-stotra/mantra/suraksha/vishnu-dwadashakshara-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "सुरक्षा एवं विघ्न निवारण"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Protection & Obstacle Removal"
+      ]
+    },
+    "mantra-07-05": {
+      "node": "mantra.suraksha",
+      "node_path": "/mantra-stotra/mantra/suraksha",
+      "url_path": "/mantra-stotra/mantra/suraksha/sarvabadha-vinirmukto-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "सुरक्षा एवं विघ्न निवारण"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Protection & Obstacle Removal"
+      ]
+    },
+    "mantra-07-06": {
+      "node": "mantra.suraksha",
+      "node_path": "/mantra-stotra/mantra/suraksha",
+      "url_path": "/mantra-stotra/mantra/suraksha/baglamukhi-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "सुरक्षा एवं विघ्न निवारण"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Protection & Obstacle Removal"
+      ]
+    },
+    "mantra-08-01": {
+      "node": "mantra.bhojan",
+      "node_path": "/mantra-stotra/mantra/bhojan",
+      "url_path": "/mantra-stotra/mantra/bhojan/bhojan-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "भोजन मंत्र"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Food Prayers"
+      ]
+    },
+    "mantra-08-02": {
+      "node": "mantra.bhojan",
+      "node_path": "/mantra-stotra/mantra/bhojan",
+      "url_path": "/mantra-stotra/mantra/bhojan/annapurna-smaran",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "भोजन मंत्र"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Food Prayers"
+      ]
+    },
+    "mantra-09-01": {
+      "node": "mantra.samarpan",
+      "node_path": "/mantra-stotra/mantra/samarpan",
+      "url_path": "/mantra-stotra/mantra/samarpan/tvameva-mata-cha-pita-tvameva",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "ईश्वर-समर्पण प्रार्थना"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Surrender Prayers"
+      ]
+    },
+    "mantra-10-01": {
+      "node": "mantra.dainik",
+      "node_path": "/mantra-stotra/mantra/dainik",
+      "url_path": "/mantra-stotra/mantra/dainik/kar-darshan-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "प्रातःकालीन एवं दैनिक प्रार्थनाएँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Morning & Daily Prayers"
+      ]
+    },
+    "mantra-10-02": {
+      "node": "mantra.dainik",
+      "node_path": "/mantra-stotra/mantra/dainik",
+      "url_path": "/mantra-stotra/mantra/dainik/bhumi-pranam-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "प्रातःकालीन एवं दैनिक प्रार्थनाएँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Morning & Daily Prayers"
+      ]
+    },
+    "mantra-10-03": {
+      "node": "mantra.dainik",
+      "node_path": "/mantra-stotra/mantra/dainik",
+      "url_path": "/mantra-stotra/mantra/dainik/shubham-karoti",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "प्रातःकालीन एवं दैनिक प्रार्थनाएँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Morning & Daily Prayers"
+      ]
+    },
+    "mantra-11-01": {
+      "node": "mantra.vividh",
+      "node_path": "/mantra-stotra/mantra/vividh",
+      "url_path": "/mantra-stotra/mantra/vividh/raksha-sutra-mantra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "विविध मंत्र एवं स्तुतियाँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Miscellaneous Mantras & Stutis"
+      ]
+    },
+    "mantra-11-02": {
+      "node": "mantra.vividh",
+      "node_path": "/mantra-stotra/mantra/vividh",
+      "url_path": "/mantra-stotra/mantra/vividh/deity-gayatri-mantras",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "विविध मंत्र एवं स्तुतियाँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Miscellaneous Mantras & Stutis"
+      ]
+    },
+    "mantra-11-03": {
+      "node": "mantra.vividh",
+      "node_path": "/mantra-stotra/mantra/vividh",
+      "url_path": "/mantra-stotra/mantra/vividh/shiv-kshama-prarthana",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "विविध मंत्र एवं स्तुतियाँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Miscellaneous Mantras & Stutis"
+      ]
+    },
+    "mantra-11-04": {
+      "node": "mantra.vividh",
+      "node_path": "/mantra-stotra/mantra/vividh",
+      "url_path": "/mantra-stotra/mantra/vividh/rudra-stotra-short",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "विविध मंत्र एवं स्तुतियाँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Miscellaneous Mantras & Stutis"
+      ]
+    },
+    "mantra-11-05": {
+      "node": "mantra.vividh",
+      "node_path": "/mantra-stotra/mantra/vividh",
+      "url_path": "/mantra-stotra/mantra/vividh/ashutosh-shashank-shekhar-shiv-stuti",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "मंत्र",
+        "विविध मंत्र एवं स्तुतियाँ"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Mantra",
+        "Miscellaneous Mantras & Stutis"
+      ]
+    },
+    "stotra-05": {
+      "node": "stotra-ashtakam.shiv",
+      "node_path": "/mantra-stotra/stotra-ashtakam/shiv",
+      "url_path": "/mantra-stotra/stotra-ashtakam/shiv/shiv-tandav-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "शिव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Shiv"
+      ]
+    },
+    "stotra-06": {
+      "node": "stotra-ashtakam.shiv",
+      "node_path": "/mantra-stotra/stotra-ashtakam/shiv",
+      "url_path": "/mantra-stotra/stotra-ashtakam/shiv/shiv-panchakshara-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "शिव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Shiv"
+      ]
+    },
+    "stotra-12": {
+      "node": "stotra-ashtakam.shiv",
+      "node_path": "/mantra-stotra/stotra-ashtakam/shiv",
+      "url_path": "/mantra-stotra/stotra-ashtakam/shiv/rudrashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "शिव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Shiv"
+      ],
+      "canonical_id": "ashtakam-02"
+    },
+    "ashtakam-01": {
+      "node": "stotra-ashtakam.shiv",
+      "node_path": "/mantra-stotra/stotra-ashtakam/shiv",
+      "url_path": "/mantra-stotra/stotra-ashtakam/shiv/lingashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "शिव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Shiv"
+      ]
+    },
+    "ashtakam-02": {
+      "node": "stotra-ashtakam.shiv",
+      "node_path": "/mantra-stotra/stotra-ashtakam/shiv",
+      "url_path": "/mantra-stotra/stotra-ashtakam/shiv/rudrashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "शिव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Shiv"
+      ]
+    },
+    "ashtakam-07": {
+      "node": "stotra-ashtakam.shiv",
+      "node_path": "/mantra-stotra/stotra-ashtakam/shiv",
+      "url_path": "/mantra-stotra/stotra-ashtakam/shiv/bilvashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "शिव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Shiv"
+      ]
+    },
+    "ashtakam-08": {
+      "node": "stotra-ashtakam.shiv",
+      "node_path": "/mantra-stotra/stotra-ashtakam/shiv",
+      "url_path": "/mantra-stotra/stotra-ashtakam/shiv/chandrashekharashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "शिव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Shiv"
+      ]
+    },
+    "ashtakam-05": {
+      "node": "stotra-ashtakam.bhairav",
+      "node_path": "/mantra-stotra/stotra-ashtakam/bhairav",
+      "url_path": "/mantra-stotra/stotra-ashtakam/bhairav/kalabhairavashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "भैरव"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Bhairav"
+      ]
+    },
+    "stotra-01": {
+      "node": "stotra-ashtakam.vishnu-krishna-ram",
+      "node_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram",
+      "url_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram/narayan-kavach",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "stotra-02": {
+      "node": "stotra-ashtakam.vishnu-krishna-ram",
+      "node_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram",
+      "url_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram/gajendra-moksha-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "stotra-04": {
+      "node": "stotra-ashtakam.vishnu-krishna-ram",
+      "node_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram",
+      "url_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram/ram-raksha-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "ashtakam-04": {
+      "node": "stotra-ashtakam.vishnu-krishna-ram",
+      "node_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram",
+      "url_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram/madhurashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "ashtakam-10": {
+      "node": "stotra-ashtakam.vishnu-krishna-ram",
+      "node_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram",
+      "url_path": "/mantra-stotra/stotra-ashtakam/vishnu-krishna-ram/achyutashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "विष्णु, कृष्ण एवं राम"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Vishnu, Krishna & Ram"
+      ]
+    },
+    "stotra-03": {
+      "node": "stotra-ashtakam.hanuman",
+      "node_path": "/mantra-stotra/stotra-ashtakam/hanuman",
+      "url_path": "/mantra-stotra/stotra-ashtakam/hanuman/bajrang-baan",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "हनुमान"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Hanuman"
+      ]
+    },
+    "stotra-07": {
+      "node": "stotra-ashtakam.hanuman",
+      "node_path": "/mantra-stotra/stotra-ashtakam/hanuman",
+      "url_path": "/mantra-stotra/stotra-ashtakam/hanuman/hanuman-stavan-sankatmochan-ashtak",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "हनुमान"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Hanuman"
+      ]
+    },
+    "ashtakam-03": {
+      "node": "stotra-ashtakam.hanuman",
+      "node_path": "/mantra-stotra/stotra-ashtakam/hanuman",
+      "url_path": "/mantra-stotra/stotra-ashtakam/hanuman/sankatmochan-hanumanashtak",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "हनुमान"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Hanuman"
+      ]
+    },
+    "stotra-08": {
+      "node": "stotra-ashtakam.devi-lakshmi",
+      "node_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi",
+      "url_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi/suktam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "देवी एवं लक्ष्मी"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Devi & Lakshmi"
+      ]
+    },
+    "stotra-10": {
+      "node": "stotra-ashtakam.devi-lakshmi",
+      "node_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi",
+      "url_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi/durga-saptashloki-kavach",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "देवी एवं लक्ष्मी"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Devi & Lakshmi"
+      ]
+    },
+    "stotra-11": {
+      "node": "stotra-ashtakam.devi-lakshmi",
+      "node_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi",
+      "url_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi/kanakadhara-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "देवी एवं लक्ष्मी"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Devi & Lakshmi"
+      ]
+    },
+    "stotra-13": {
+      "node": "stotra-ashtakam.devi-lakshmi",
+      "node_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi",
+      "url_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi/mahishasura-mardini-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "देवी एवं लक्ष्मी"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Devi & Lakshmi"
+      ]
+    },
+    "ashtakam-06": {
+      "node": "stotra-ashtakam.devi-lakshmi",
+      "node_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi",
+      "url_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi/mahalakshmyashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "देवी एवं लक्ष्मी"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Devi & Lakshmi"
+      ]
+    },
+    "ashtakam-11": {
+      "node": "stotra-ashtakam.devi-lakshmi",
+      "node_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi",
+      "url_path": "/mantra-stotra/stotra-ashtakam/devi-lakshmi/bhavanyashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "देवी एवं लक्ष्मी"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Devi & Lakshmi"
+      ]
+    },
+    "stotra-14": {
+      "node": "stotra-ashtakam.ganesh",
+      "node_path": "/mantra-stotra/stotra-ashtakam/ganesh",
+      "url_path": "/mantra-stotra/stotra-ashtakam/ganesh/sankatanashana-ganesha-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "गणेश"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Ganesh"
+      ]
+    },
+    "ashtakam-12": {
+      "node": "stotra-ashtakam.ganesh",
+      "node_path": "/mantra-stotra/stotra-ashtakam/ganesh",
+      "url_path": "/mantra-stotra/stotra-ashtakam/ganesh/ganeshashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "गणेश"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Ganesh"
+      ]
+    },
+    "ashtakam-13": {
+      "node": "stotra-ashtakam.ganesh",
+      "node_path": "/mantra-stotra/stotra-ashtakam/ganesh",
+      "url_path": "/mantra-stotra/stotra-ashtakam/ganesh/gananayakashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "गणेश"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Ganesh"
+      ]
+    },
+    "stotra-09": {
+      "node": "stotra-ashtakam.surya-ganga",
+      "node_path": "/mantra-stotra/stotra-ashtakam/surya-ganga",
+      "url_path": "/mantra-stotra/stotra-ashtakam/surya-ganga/aditya-hridaya-stotra",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "सूर्य एवं गंगा"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Surya & Ganga"
+      ]
+    },
+    "ashtakam-09": {
+      "node": "stotra-ashtakam.surya-ganga",
+      "node_path": "/mantra-stotra/stotra-ashtakam/surya-ganga",
+      "url_path": "/mantra-stotra/stotra-ashtakam/surya-ganga/gangashtakam",
+      "breadcrumb_hi": [
+        "मंत्र एवं स्तोत्र",
+        "स्तोत्र एवं अष्टकम्",
+        "सूर्य एवं गंगा"
+      ],
+      "breadcrumb_en": [
+        "Mantra & Stotra",
+        "Stotra & Ashtakam",
+        "Surya & Ganga"
+      ]
+    }
+  }
+}

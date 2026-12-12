@@ -7,7 +7,7 @@
 // the previous day for at most this many seconds.
 const CDN_SECONDS = 300;
 const PUBLIC_DYNAMIC_PAGES = [
-  '/panchang', '/panchang/:date', '/rashifal', '/rashifal/:sign',
+  '/panchang', '/panchang/:date', '/rahu-kaal', '/choghadiya', '/muhurat', '/rashifal', '/rashifal/:sign',
   '/tyohar', '/ekadashi', '/pradosh', '/purnima', '/amavasya', '/sankashti',
 ];
 
@@ -30,6 +30,7 @@ const nextConfig = {
       { source: '/profile/:path*', destination: '/dashboard/:path*', permanent: true },
       { source: '/milan', destination: '/kundli/matching', permanent: true },
       { source: '/milan/:path*', destination: '/kundli/matching/:path*', permanent: true },
+      // (v20.3) /aarti/<chalisa> -> /chalisa/<chalisa> is a 308 sent by the page itself (app/aarti/[slug]/page.jsx), because it depends on the data
       // the old "add a kundli" deep link; plain /kundli is now the public Kundli page
       { source: '/kundli', has: [{ type: 'query', key: 'addKundli' }], destination: '/kundli/create', permanent: true },
     ];
