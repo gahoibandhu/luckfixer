@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -28,7 +29,7 @@ export default async function MoolankNumber({ params }) {
   const { n } = await params; const m = get(n); if (!m) notFound();
   return (
     <PublicShell>
-      <PageHero glyph={String(m.n)}
+      <PageHero crumbs={trail('/moolank', { hi: `मूलांक ${m.n}`, en: `Moolank ${m.n}` })} glyph={String(m.n)}
         title={<><Bi hi={`मूलांक ${m.n} — ${m.planet.hi}`} en={`Moolank ${m.n} — ${m.planet.en}`} /></>}
         sub={<><Bi hi={m.summary.hi} en={m.summary.en} /></>} />
       <p style={{ margin: '0 0 4px', fontSize: '13px' }}><Link href="/moolank" style={{ color: 'var(--color-text-info)' }}><Bi hi="← सभी अंक" en="← All numbers" /></Link></p>

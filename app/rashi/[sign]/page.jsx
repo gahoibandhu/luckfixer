@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -32,7 +33,7 @@ export default async function RashiPage({ params }) {
   const prev = RASHIS[(r.idx + 11) % 12], next = RASHIS[(r.idx + 1) % 12];
   return (
     <PublicShell>
-      <PageHero glyph={r.sym}
+      <PageHero crumbs={trail('/rashi', { hi: `${r.hi} राशि`, en: `${r.en} rashi` })} glyph={r.sym}
         title={<><Bi hi={`${r.hi} राशि`} en={`${r.en} (${r.hi}) rashi`} /></>}
         sub={<><Bi hi={r.summary.hi} en={r.summary.en} /></>} />
       <p style={{ margin: '0 0 4px', fontSize: '12px' }}><Link href="/rashi" style={{ color: 'var(--color-text-info)' }}><Bi hi="← सभी राशियाँ" en="← All rashis" /></Link></p>

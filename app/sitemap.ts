@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { msAllPaths } from '@/lib/devotional';
 import { RASHIS } from '@/lib/public-content';
+import { GITA, gitaHref } from '@/lib/gita';
 import { BRAND } from '@/lib/brand';
 import { AARTIS, aartiHref } from '@/lib/aarti';
 
@@ -33,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...AARTIS.map(a => ({ url: `${base}${aartiHref(a)}`, changeFrequency: 'monthly' as const, priority: 0.7 })),   // every aarti/chalisa, straight from the data
     ...RASHIS.map(r => ({ url: `${base}/rashi/${r.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...RASHIS.map(r => ({ url: `${base}/rashifal/${r.slug}`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.8 })),
+    ...RASHIS.map(r => ({ url: `${base}/rashifal/${r.slug}/gochar`, changeFrequency: 'weekly' as const, priority: 0.6 })),
+    ...GITA.map(v => ({ url: `${base}${gitaHref(v)}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
     ...Array.from({ length: 9 }, (_, i) => ({ url: `${base}/moolank/${i + 1}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
   ];
   // v19.13: hub, group and item pages of the mantra / stotra library (owner-supplied texts only)

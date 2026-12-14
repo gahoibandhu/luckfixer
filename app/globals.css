@@ -817,3 +817,8 @@ button:active { transform: scale(0.98); }
 .sh-sec { grid-column: 1 / -1; padding: 8px 12px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a93b8; }
 .sh-panel-in > .sh-sec:not(:first-child) { margin-top: 4px; padding-top: 10px; border-top: 1px solid #eef1f8; }
 .sx-group li.sx-sec { padding: 8px 6px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8d98c9; }
+
+/* v20.5 footer: mark + wordmark, with the tagline as text (Hindi or English) */
+.sf-compact .bm-mark { width: 48px; height: 48px; }
+.sf-compact .bm-word { height: 36px; }
+.sf-tag { margin: 8px 0 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #f0a81c; font-weight: 600; }

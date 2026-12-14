@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -21,7 +22,7 @@ export default async function PradoshVariant({ params }) {
   const list = pradoshOccurrences().filter(o => o.variant === slug);
   return (
     <PublicShell>
-      <PageHero glyph="☽" title={<Bi hi={v.hi} en={v.en} />} sub={<Bi hi={v.alt.hi} en={v.alt.en} />} />
+      <PageHero crumbs={trail('/pradosh', { hi: v.hi, en: v.en })} glyph="☽" title={<Bi hi={v.hi} en={v.en} />} sub={<Bi hi={v.alt.hi} en={v.alt.en} />} />
       <section style={{ ...card, marginBottom: '14px' }}>
         <h2 className="display" style={{ margin: '0 0 6px', fontSize: '18px' }}><Bi hi="महत्त्व" en="Significance" /></h2>
         <p style={{ margin: 0, lineHeight: 1.9, fontSize: '15px' }}><Bi hi={v.why.hi} en={v.why.en} /></p>
