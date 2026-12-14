@@ -46,15 +46,6 @@ function Block({ hi, en, value, pre }) {
   );
 }
 
-function Crumbs({ items }) {
-  return (
-    <nav aria-label="Breadcrumb" style={{ margin: '0 0 12px', fontSize: '13px', color: 'var(--color-text-tertiary)', lineHeight: 1.8 }}>
-      <Link href="/" style={{ color: 'inherit' }}><Bi hi="होम" en="Home" /></Link>
-      {items.map((c, k) => (<span key={c.path}> › {k === items.length - 1 ? <Bi hi={c.hi} en={c.en} /> : <Link href={c.path} style={{ color: 'inherit' }}><Bi hi={c.hi} en={c.en} /></Link>}</span>))}
-    </nav>
-  );
-}
-
 function hrefOf(it) {
   if (it.category === 'arti') return aartiBySlug(it.slug) ? aartiHref(aartiBySlug(it.slug)) : null;
   return isPublished(it) ? urlOf(it) : null;
@@ -71,8 +62,7 @@ export default function MantraStotraView({ full }) {
     const meta = [it.deity, it.author, it.source].filter(Boolean).map(s => String(s).replace(/[।.]+$/, '')).join(' · ');
     return (
       <PublicShell>
-        <PageHero glyph={glyphOf(it)} title={<Bi hi={it.title_hi} en={it.title_en} />} sub={meta ? <Bi hi={meta} en={meta} /> : undefined} />
-        <Crumbs items={crumbs} />
+        <PageHero crumbs={crumbs.map((c, k) => ({ hi: c.hi, en: c.en, ...(k < crumbs.length - 1 ? { href: c.path } : {}) }))} glyph={glyphOf(it)} title={<Bi hi={it.title_hi} en={it.title_en} />} sub={meta ? <Bi hi={meta} en={meta} /> : undefined} />
         <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--color-text-secondary)', lineHeight: 1.7 }}>
           <Bi hi="यह पाठ संकलित है और अभी पूरी तरह प्रूफ़रीड नहीं हुआ है; वर्तनी या पाठ-भेद संभव हैं। शुद्ध उच्चारण और पाठ के लिए अपनी परंपरा के प्रामाणिक ग्रंथ या गुरु से मिलान करें।"
               en="This text is a compilation and has not yet been fully proofread; spelling or wording variants are possible. For correct pronunciation and wording, check your tradition's authentic book or your guru." />
@@ -109,9 +99,8 @@ export default function MantraStotraView({ full }) {
   for (let k = 1; k <= parts.length; k++) { const p = '/' + parts.slice(0, k).join('/'); const n = nodeByPath(p); if (n) crumbs.push({ path: p, hi: n.label_hi, en: n.label_en }); }
   return (
     <PublicShell>
-      <PageHero glyph={full.includes('/stotra') ? '🔱' : '📿'} title={<Bi hi={node.label_hi} en={node.label_en} />}
+      <PageHero crumbs={crumbs.length > 1 ? crumbs.map((c, k) => ({ hi: c.hi, en: c.en, ...(k < crumbs.length - 1 ? { href: c.path } : {}) })) : undefined} glyph={full.includes('/stotra') ? '🔱' : '📿'} title={<Bi hi={node.label_hi} en={node.label_en} />}
         sub={<Bi hi="पूरा पाठ, बड़े अक्षरों में — पूजा और जप के समय आसानी से पढ़ने के लिए।" en="Full text in large type — easy to read during puja and japa." />} />
-      {crumbs.length > 1 && <Crumbs items={crumbs} />}
       {kids.length > 0 && (
         <div className="pub-tools">
           {kids.map(n => (

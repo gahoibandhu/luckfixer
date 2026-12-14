@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
+import KundliCompare from '@/components/KundliCompare';
 import { createClient } from '@/lib/supabase-browser';
 import { useUiLang } from '@/lib/i18n';
 import { loginUrlHere } from '@/lib/nav';
@@ -47,6 +48,7 @@ export default function PrashnaAsk() {
         <Bi hi="जब जन्म-समय पक्का न हो या किसी एक बात का जवाब चाहिए, तब प्रश्न कुंडली देखी जाती है। यह उस क्षण और स्थान की कुंडली है जब आप प्रश्न पूछते हैं। मन में एक ही स्पष्ट प्रश्न रखें।"
             en="A Prashna Kundli is read when you want an answer to one matter. It is the chart of the moment and place you ask. Keep one clear question in mind." />
       </p>
+      <KundliCompare highlight="prashna" />
       <form onSubmit={submit} style={card}>
         <label style={{ display: 'block', fontSize: '13px', color: C.tertiary, marginBottom: '4px' }}><Bi hi="आपका प्रश्न" en="Your question" /></label>
         <textarea value={question} onChange={e => setQuestion(e.target.value)} maxLength={200} rows={3} required

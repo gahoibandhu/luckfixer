@@ -13,7 +13,8 @@ export default function SiteFooter() {
       <div className="sf-in">
         <div className="sf-top">
           <div className="sf-brand">
-            <BrandMark variant="full" tone="dark" />
+            <BrandMark variant="compact" tone="dark" className="sf-compact" />
+            <p className="sf-tag"><Bi hi="अपने AI ज्योतिषी से बात करें" en="Chat with your AI Jyotishi" /></p>
             <p className="sf-mail">
               <Bi hi="सहायता:" en="Support:" /> <a href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a>
             </p>

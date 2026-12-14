@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
 import PrashnaView, { fmtWhen } from '@/components/PrashnaView';
+import PrashnaFollowUps from '@/components/PrashnaFollowUps';
 import { createClient } from '@/lib/supabase-browser';
 import { useUiLang } from '@/lib/i18n';
 import { loginUrlHere } from '@/lib/nav';
@@ -46,7 +47,7 @@ export default function PrashnaSaved({ mode, id }) {
       <h1 style={{ fontSize: '22px', fontWeight: 500, color: C.primary, margin: '0 0 12px' }}>{mode === 'one' ? <Bi hi="प्रश्न कुंडली" en="Prashna Kundli" /> : <Bi hi="पुराने प्रश्न" en="Past questions" />}</h1>
 
       {mode === 'one' && row === null && <p style={{ ...card, fontSize: '14px', color: C.secondary }}><Bi hi="यह प्रश्न नहीं मिला।" en="This question was not found." /> <Link href="/kundli/prashna/history" style={{ color: 'var(--color-text-info)' }}><Bi hi="पुराने प्रश्न" en="Past questions" /></Link></p>}
-      {mode === 'one' && row && (<><PrashnaView row={row} /><p style={{ marginTop: '12px' }}><button type="button" onClick={() => remove(row.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-danger)', fontSize: '13px', padding: 0 }}><Bi hi="यह प्रश्न हटाएँ" en="Delete this question" /></button></p></>)}
+      {mode === 'one' && row && (<><PrashnaView row={row} /><PrashnaFollowUps id={row.id} initial={row.followups} /><p style={{ marginTop: '12px' }}><button type="button" onClick={() => remove(row.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-danger)', fontSize: '13px', padding: 0 }}><Bi hi="यह प्रश्न हटाएँ" en="Delete this question" /></button></p></>)}
 
       {mode === 'list' && rows && rows.length === 0 && (
         <div style={card}>

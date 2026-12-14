@@ -1,5 +1,6 @@
 // components/HinduMonth.jsx — one month, printed-Hindu-calendar style: every day shows its tithi, nakshatra and the vrat/tyohar of the day.
 // Server component, no per-request data: /calendar/<year>/<month> is built ahead of time (36 pages, 2026–2028) and served from the CDN.
+import { trail } from '@/lib/crumbs';
 import Link from '@/components/PLink';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -47,7 +48,7 @@ export default function HinduMonth({ year, month, isIndex = false }) {
 
   return (
     <PublicShell>
-      <PageHero glyph="📅" title={<Bi hi={`हिंदू कैलेंडर — ${MON[month - 1][0]} ${year}`} en={`Hindu calendar — ${MON[month - 1][1]} ${year}`} />}
+      <PageHero crumbs={trail('/calendar', { hi: `${MON[month - 1][0]} ${year}`, en: `${MON[month - 1][1]} ${year}` })} glyph="📅" title={<Bi hi={`हिंदू कैलेंडर — ${MON[month - 1][0]} ${year}`} en={`Hindu calendar — ${MON[month - 1][1]} ${year}`} />}
         sub={<Bi hi="हर दिन की तिथि, नक्षत्र और व्रत-त्योहार। किसी भी तारीख़ पर टैप करें, उस दिन का पूरा पंचांग खुलेगा।" en="Tithi, nakshatra and fasts or festivals for every day. Tap any date to open that day's full panchang." />} />
 
       <CalendarToday year={year} month={month} isIndex={isIndex} y0={y0} y1={y1} />

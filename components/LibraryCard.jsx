@@ -81,7 +81,7 @@ export default function LibraryCard({ item, defaultOpen = false }) {
         <span style={{ fontSize: '11px', fontWeight: 700, color: t.color, border: `1px solid ${t.color}`, borderRadius: '999px', padding: '2px 9px' }}>{t.glyph} {en ? t.en : t.hi}</span>
         <span style={{ fontSize: '12px', color: 'var(--color-text-tertiary)' }}>{pick(item.sub, en)}</span>
       </div>
-      <h3 style={{ margin: '0 0 6px', fontSize: '18px', lineHeight: 1.4 }}>{title}</h3>
+      <h2 style={{ margin: '0 0 6px', fontSize: '18px', lineHeight: 1.4 }}>{title}</h2>
 
       {open ? <Body item={item} en={en} /> : (
         <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.75, color: 'var(--color-text-secondary)', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{preview}</p>

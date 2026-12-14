@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
 import Bi from '@/components/Bi';
@@ -41,7 +42,7 @@ export default function PanchangView({ iso, citySlug }) {
 
   return (
     <PublicShell>
-      <PageHero glyph="☽"
+      <PageHero crumbs={isToday ? undefined : trail('/panchang', { hi: formatDateLong(y, m, d, 'hi'), en: formatDateLong(y, m, d, 'en') })} glyph="☽"
         title={<>{isToday ? <Bi hi="आज का पंचांग" en="Daily Panchang" /> : <Bi hi={`पंचांग — ${formatDateLong(y, m, d, 'hi')}`} en={`Panchang — ${formatDateLong(y, m, d, 'en')}`} />}</>}
         sub={<><Bi hi="अपने शहर के सूर्योदय के अनुसार तिथि, नक्षत्र, योग, करण, राहुकाल और चौघड़िया" en="Tithi, nakshatra, yoga, karana, Rahu Kaal and choghadiya, by your city’s own sunrise" /></>} />
 
