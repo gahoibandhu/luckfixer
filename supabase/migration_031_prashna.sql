@@ -17,10 +17,13 @@ CREATE TABLE IF NOT EXISTS prashna_charts (
   reading     JSONB NOT NULL,                       -- the rule flags from lib/prashna.js (plain data; no AI)
   narrative   JSONB,                                -- the AI's plain-language explanation of those flags; NULL if the AI was unavailable
   narrative_model TEXT,
+  followups   JSONB NOT NULL DEFAULT '[]'::jsonb,   -- up to 5 follow-up questions and answers: [{ q, a, at, model }]
   lang        TEXT NOT NULL DEFAULT 'hi' CHECK (lang IN ('hi', 'en')),
   deleted_at  TIMESTAMPTZ,                          -- the person's "delete" is soft
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+-- if the table was already created by an earlier copy of this file, add the one column that was added later:
+ALTER TABLE prashna_charts ADD COLUMN IF NOT EXISTS followups JSONB NOT NULL DEFAULT '[]'::jsonb;
 CREATE INDEX IF NOT EXISTS prashna_charts_user_idx ON prashna_charts (user_id, created_at DESC);
 
 ALTER TABLE prashna_charts ENABLE ROW LEVEL SECURITY;

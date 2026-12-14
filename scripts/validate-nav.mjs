@@ -27,7 +27,7 @@ const pages = walk(APP).filter(f => /\/page\.(jsx|js|tsx)$/.test(f) && !f.includ
 for (const f of pages) {
   const dir = path.dirname(f);
   const route = '/' + path.relative(APP, dir).split(path.sep).filter(Boolean).map(s => (/^\[.+\]$/.test(s) ? 'x' : s)).join('/');
-  const local = fs.readdirSync(dir).filter(n => /\.(jsx?|tsx?)$/.test(n) && !/^layout\./.test(n)).map(n => fs.readFileSync(path.join(dir, n), 'utf8')).join('\n');
+  const local = fs.readdirSync(dir).filter(n => /\.(jsx?|tsx?)$/.test(n)).map(n => fs.readFileSync(path.join(dir, n), 'utf8')).join('\n');
   if (/\bredirect\(/.test(local) && !/return\s*[(<]/.test(local)) continue;   // a page that only redirects draws nothing
   const usesShell = /<PublicShell[\s>]/.test(local) || [...shellComps].some(c => new RegExp(`from '@/components/${c}'`).test(local));
   const listed = isShellPath(route === '/' ? '/' : route);
