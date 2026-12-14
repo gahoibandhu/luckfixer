@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -45,7 +46,7 @@ export default async function FestivalPage({ params }) {
 
   return (
     <PublicShell>
-      <PageHero glyph={f.glyph} title={<Bi hi={f.hi} en={f.en} />} sub={<Bi hi={f.sub.hi} en={f.sub.en} />} />
+      <PageHero crumbs={trail('/tyohar', { hi: f.hi, en: f.en })} glyph={f.glyph} title={<Bi hi={f.hi} en={f.en} />} sub={<Bi hi={f.sub.hi} en={f.sub.en} />} />
 
       <section style={{ ...card, marginBottom: '14px' }}>
         <h2 className="display" style={h2}><Bi hi="तिथि और समय" en="Dates and timing" /></h2>

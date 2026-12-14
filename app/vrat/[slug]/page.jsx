@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -23,7 +24,7 @@ export default async function VratGuide({ params }) {
   const aarti = v.aarti ? aartiBySlug(v.aarti) : null;
   return (
     <PublicShell>
-      <PageHero glyph={v.glyph} title={<Bi hi={v.hi} en={v.en} />} sub={<Bi hi={v.deity.hi} en={v.deity.en} />} />
+      <PageHero crumbs={trail('/vrat', { hi: v.hi, en: v.en })} glyph={v.glyph} title={<Bi hi={v.hi} en={v.en} />} sub={<Bi hi={v.deity.hi} en={v.deity.en} />} />
       <p style={{ margin: '0 0 14px', fontSize: '15px', lineHeight: 1.8, color: 'var(--color-text-secondary)' }}><Bi hi={v.about.hi} en={v.about.en} /></p>
 
       <section style={{ ...card, marginBottom: '12px' }}><H><Bi hi="नियम" en="Rules" /></H><List items={v.niyam} /></section>

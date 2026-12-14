@@ -1,5 +1,6 @@
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
+import PublicShell from '@/components/PublicShell';
 import { socialMeta } from '@/lib/share-meta';
 
 const title = 'राम शलाका — रामचरितमानस से मार्गदर्शन | Ram Shalaka: Guidance from Ramcharitmanas';
@@ -16,9 +17,9 @@ export default function RamShalakaLayout({ children }) {
   const h = { fontSize: '17px', margin: '0 0 8px', color: 'var(--color-text-primary)' };
   const p = { margin: '0 0 12px', fontSize: '14px', lineHeight: 1.85, color: 'var(--color-text-secondary)' };
   return (
-    <>
+    <PublicShell flush>
       {children}
-      <section style={{ maxWidth: '720px', margin: '0 auto', padding: '8px 16px 96px' }}>
+      <section style={{ maxWidth: '720px', margin: '0 auto', padding: '8px 16px 32px' }}>
         <h2 style={h}><Bi hi="राम शलाका क्या है?" en="What is Ram Shalaka?" /></h2>
         <p style={p}><Bi hi="राम शलाका (राम प्रश्नावली) एक श्रद्धा-परंपरा है जिसमें श्रद्धालु मन में प्रभु राम का स्मरण करके अपना प्रश्न रखते हैं और रामचरितमानस की चौपाइयों से बने चक्र या सारणी से एक उत्तर पाते हैं। लोग इसे जीवन के किसी निर्णय पर एक शांत क्षण लेकर सोचने के लिए अपनाते हैं।" en="Ram Shalaka (Ram Prashnavali) is a devotional tradition in which a devotee holds a question in mind while remembering Lord Ram, then receives an answer drawn from the Ramcharitmanas chaupais through a wheel or grid. People use it to pause and reflect before a decision." /></p>
         <h2 style={h}><Bi hi="कैसे इस्तेमाल करें" en="How to use it" /></h2>
@@ -29,6 +30,6 @@ export default function RamShalakaLayout({ children }) {
           <Link href="/tools" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ और मुफ़्त ज्योतिष टूल" en="→ More free astrology tools" /></Link> · <Link href="/gita-shlok" style={{ color: 'var(--color-text-info)' }}><Bi hi="आज का गीता श्लोक" en="Gita verse of the day" /></Link>
         </p>
       </section>
-    </>
+    </PublicShell>
   );
 }

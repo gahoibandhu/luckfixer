@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -40,7 +41,7 @@ export default async function EkadashiPage({ params }) {
 
   return (
     <PublicShell>
-      <PageHero glyph="☊" title={<Bi hi={c.hi} en={c.en} />} sub={<Bi hi={c.alt.hi} en={c.alt.en} />} />
+      <PageHero crumbs={trail('/ekadashi', { hi: c.hi, en: c.en })} glyph="☊" title={<Bi hi={c.hi} en={c.en} />} sub={<Bi hi={c.alt.hi} en={c.alt.en} />} />
 
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', margin: '0 0 12px', fontSize: '13px' }}>
         {meta && <span style={{ padding: '5px 11px', borderRadius: '999px', background: 'var(--color-background-secondary)' }}><Bi hi={`${meta[0][0]} · ${meta[1] === 'shukla' ? 'शुक्ल' : 'कृष्ण'} पक्ष`} en={`${meta[0][1]} · ${meta[1] === 'shukla' ? 'Shukla' : 'Krishna'} paksha`} /></span>}

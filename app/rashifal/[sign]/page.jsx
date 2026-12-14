@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import ChatLink from '@/components/ChatLink';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
@@ -38,8 +39,9 @@ export default async function RashifalSign({ params, searchParams }) {
 
   return (
     <PublicShell>
-      <PageHero glyph={r.sym} title={<Bi hi={`${r.hi} राशिफल`} en={`${r.en} horoscope`} />} sub={<Bi hi={date.hi} en={date.en} />} />
+      <PageHero crumbs={trail('/rashifal', { hi: `${r.hi} राशिफल`, en: `${r.en} horoscope` })} glyph={r.sym} title={<Bi hi={`${r.hi} राशिफल`} en={`${r.en} horoscope`} />} sub={<Bi hi={date.hi} en={date.en} />} />
       <div style={{ display: 'flex', gap: '14px', fontSize: '14px', marginBottom: '14px', flexWrap: 'wrap' }}>
+        <Link href={`/rashifal/${r.slug}/gochar`} style={{ color: 'var(--color-text-info)' }}><Bi hi="शनि, गुरु, मंगल का गोचर →" en="Saturn, Jupiter, Mars transits →" /></Link>
         <Link rel="nofollow" href={q(addDay(ctx.iso, -1))} style={{ color: 'var(--color-text-info)' }}>← <Bi hi="पिछला दिन" en="Previous day" /></Link>
         <Link rel="nofollow" href={q(today)} style={{ color: 'var(--color-text-info)' }}><Bi hi="आज" en="Today" /></Link>
         <Link rel="nofollow" href={q(addDay(ctx.iso, 1))} style={{ color: 'var(--color-text-info)' }}><Bi hi="अगला दिन" en="Next day" /> →</Link>

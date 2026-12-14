@@ -3,6 +3,7 @@
 import PublicShell from '@/components/PublicShell';
 import PageHero from '@/components/PageHero';
 import KundliCtas from '@/components/KundliCtas';
+import KundliCompare from '@/components/KundliCompare';
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
 
@@ -39,6 +40,11 @@ export default function KundliLanding() {
         </section>
       </div>
 
+      <section style={{ marginTop: '12px' }}>
+        <h2 style={h3}><Bi hi="जन्म कुंडली और प्रश्न कुंडली में फ़र्क" en="Janam Kundli and Prashna Kundli: the difference" /></h2>
+        <KundliCompare />
+        <p style={{ ...p, fontSize: '13px' }}><Link href="/kundli/prashna" style={{ color: 'var(--color-text-info)' }}><Bi hi="प्रश्न कुंडली देखें →" en="Read a Prashna Kundli →" /></Link></p>
+      </section>
       <section style={{ ...box, marginTop: '12px' }}>
         <h2 style={h3}><Bi hi="कैसे बनती है" en="How it works" /></h2>
         <ol style={{ margin: 0, paddingLeft: '20px', ...p }}>

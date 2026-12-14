@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import { trail } from '@/lib/crumbs';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -24,7 +25,7 @@ export default async function PurnimaPage({ params }) {
   const prev = PURNIMA_SLUGS[(i + PURNIMA_SLUGS.length - 1) % PURNIMA_SLUGS.length], nxt = PURNIMA_SLUGS[(i + 1) % PURNIMA_SLUGS.length];
   return (
     <PublicShell>
-      <PageHero glyph="○" title={<Bi hi={c.hi} en={c.en} />} sub={<Bi hi="पूर्णिमा — तिथि और महत्त्व" en="Purnima — dates and significance" />} />
+      <PageHero crumbs={trail('/purnima', { hi: c.hi, en: c.en })} glyph="○" title={<Bi hi={c.hi} en={c.en} />} sub={<Bi hi="पूर्णिमा — तिथि और महत्त्व" en="Purnima — dates and significance" />} />
       <section style={{ ...card, marginBottom: '14px' }}>
         <h2 className="display" style={{ margin: '0 0 6px', fontSize: '18px' }}><Bi hi="महत्त्व" en="Significance" /></h2>
         <p style={{ margin: 0, lineHeight: 1.9, fontSize: '15px' }}><Bi hi={c.why.hi} en={c.why.en} /></p>

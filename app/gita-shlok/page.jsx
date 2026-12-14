@@ -2,7 +2,7 @@ import Link from '@/components/PLink';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
 import Bi from '@/components/Bi';
-import { GITA, gitaOfDay } from '@/lib/gita';
+import { GITA, gitaOfDay, gitaHref } from '@/lib/gita';
 import { todayIST } from '@/lib/rashifal';
 
 export const revalidate = 3600;
@@ -31,7 +31,7 @@ export default function GitaShlok() {
       <section style={{ ...card, marginTop: '12px' }}>
         <h2 style={{ fontSize: '14px', margin: '0 0 8px', color: 'var(--color-text-primary)' }}><Bi hi="और श्लोक" en="More verses" /></h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontSize: '13px', color: 'var(--color-text-secondary)' }}>
-          {GITA.map(v => <span key={v.ref} style={{ padding: '4px 10px', border: '0.5px solid var(--color-border-secondary)', borderRadius: '999px' }}>{v.ref}</span>)}
+          {GITA.map(v => <Link key={v.ref} href={gitaHref(v)} style={{ padding: '4px 10px', border: '0.5px solid var(--color-border-secondary)', borderRadius: '999px', color: 'inherit', textDecoration: 'none' }}>{v.ref}</Link>)}
         </div>
         <p style={{ margin: '10px 0 0', fontSize: '13px' }}><Link href="/aaj-ka-upay" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ आज का उपाय देखें" en="→ See today’s practice" /></Link></p>
       </section>

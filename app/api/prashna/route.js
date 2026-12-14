@@ -6,7 +6,7 @@
 import { createClient } from '@/lib/supabase-server';
 import { buildFactSheet } from '@/lib/astro-facts';
 import { getLuckfixerResponse } from '@/lib/ai-engine';
-import { evaluatePrashna, categoryByKey } from '@/lib/prashna';
+import { evaluatePrashna, categoryByKey, flagsAsText } from '@/lib/prashna';
 import { CITIES, cityBySlug } from '@/lib/panchang';
 
 export const dynamic = 'force-dynamic';
@@ -48,7 +48,7 @@ export async function POST(req) {
   let narrative = null, narrativeModel = null;
   try {
     const cat = categoryByKey(category);
-    const flagText = reading.flags.map(f => `- [${f.polarity}] ${lang === 'en' ? f.en : f.hi}`).join('\n');
+    const flagText = flagsAsText(reading, lang);
     const system = `You explain the result of a Prashna Kundli (a horary chart cast for the moment a question is asked) in simple ${lang === 'en' ? 'English' : 'Hindi (Devanagari)'}.
 Rules you MUST follow:
 - Use ONLY the flags given below. Do not add other astrological rules, planets, dates or remedies.
