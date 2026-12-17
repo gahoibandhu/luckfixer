@@ -6,8 +6,8 @@ const REDIRECTS = [
   ['/kundli?addKundli=1', '/kundli/create'],
   ['/aarti/hanuman-chalisa', '/chalisa/hanuman-chalisa'], ['/aarti/shiv-chalisa', '/chalisa/shiv-chalisa'],
 ];
-const PAGES = ['/', '/kundli', '/kundli/create', '/kundli/saved', '/kundli/matching', '/ai-astrologer', '/dashboard', '/contact', '/faq', '/disclaimer', '/chalisa', '/chalisa/hanuman-chalisa', '/aarti', '/aarti/shiv-aarti', '/rahu-kaal', '/choghadiya', '/muhurat', '/hanuman-prashnavali', '/hanuman-prashnavali/all-guidance', '/ram-shalaka', '/kundli/prashna', '/kundli/prashna/history', '/kundli/dasha', '/kundli/gochar', '/dashboard/chats', '/gita-shlok/2-47', '/rashifal/mesh/gochar', '/rashifal/meen/gochar', '/search-index.json'];
-const NOT_FOUND = ['/this-page-does-not-exist', '/chalisa/not-a-chalisa', '/gita-shlok/9-99', '/rashifal/nosuch/gochar'];
+const PAGES = ['/', '/kundli', '/kundli/create', '/kundli/saved', '/kundli/matching', '/ai-astrologer', '/dashboard', '/contact', '/faq', '/disclaimer', '/chalisa', '/chalisa/hanuman-chalisa', '/aarti', '/aarti/shiv-aarti', '/rahu-kaal', '/choghadiya', '/muhurat', '/hanuman-prashnavali', '/hanuman-prashnavali/all-guidance', '/ram-shalaka', '/kundli/prashna', '/kundli/prashna/history', '/kundli/dasha', '/kundli/gochar', '/dashboard/chats', '/dashboard/settings', '/vrat-katha', '/vrat-katha/karwa-chauth', '/vrat-katha/vaibhav-lakshmi-vrat', '/vrat-katha/mauni-amavasya', '/gita-shlok/2-47', '/rashifal/mesh/gochar', '/rashifal/meen/gochar', '/search-index.json'];
+const NOT_FOUND = ['/vrat-katha/no-such-katha', '/this-page-does-not-exist', '/chalisa/not-a-chalisa', '/gita-shlok/9-99', '/rashifal/nosuch/gochar'];
 let bad = 0;
 for (const [from, to] of REDIRECTS) {
   const r = await fetch(BASE + from, { redirect: 'manual' });
