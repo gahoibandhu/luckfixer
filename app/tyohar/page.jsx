@@ -85,7 +85,7 @@ export default async function Tyohar({ searchParams }) {
         <Link href={`/calendar/ics?y=${year}&t=tyohar&l=hi`} className="pub-btn pub-btn-line" style={{ minHeight: '42px', fontSize: '14px', color: 'var(--color-text-primary)', border: '1px solid var(--color-border-secondary)' }}>⬇ <Bi hi="फ़ोन के कैलेंडर में जोड़ें" en="Add to phone calendar" /></Link>
       </div>
       <p style={{ ...card, margin: '0 0 14px', fontSize: '13px', lineHeight: 1.8, color: 'var(--color-text-secondary)', background: 'var(--color-background-warning)' }}>
-        <Bi hi="जब तिथि दो दिनों में फैली हो, तो त्योहार किस दिन मनाया जाए यह परंपरा और स्थानीय पंचांग तय करते हैं (जैसे दीपावली प्रदोष में, करवा चौथ चंद्रोदय पर, राखी भद्रा के बाद)। इसलिए हम तिथि के सटीक शुरू-खत्म का समय (IST, दिल्ली) देते हैं, और 2026 के लिए जहाँ कई प्रकाशित पंचांग एक राय हैं वहाँ वह दिन भी दिखाते हैं। निर्णय से पहले अपने स्थानीय पंचांग/पंडित से मिलान करें।"
+        <Bi hi="जब तिथि दो दिनों में फैली हो, तो त्योहार किस दिन मनाया जाए यह परंपरा और स्थानीय पंचांग तय करते हैं (जैसे दीपावली प्रदोष में, करवा चौथ चंद्रोदय पर, राखी भद्रा के बाद)। इसलिए हम तिथि के सटीक शुरू-खत्म का समय (IST, दिल्ली) देते हैं, और 2026 के लिए जहाँ कई प्रकाशित पंचांग एक राय हैं वहाँ वह दिन भी दिअकाउंट हैं। निर्णय से पहले अपने स्थानीय पंचांग/पंडित से मिलान करें।"
             en="When a tithi spans two days, tradition and your local almanac decide the day a festival is observed (Diwali at Pradosh, Karwa Chauth at moonrise, Rakhi after Bhadra). So we give the exact start and end of the tithi (IST, Delhi) and, for 2026, the day where several published calendars agree. Please confirm with your local almanac or priest before you decide." />
       </p>
       {adhika.map((a, i) => (

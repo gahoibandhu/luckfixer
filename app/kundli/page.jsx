@@ -49,12 +49,12 @@ export default function KundliLanding() {
         <h2 style={h3}><Bi hi="कैसे बनती है" en="How it works" /></h2>
         <ol style={{ margin: 0, paddingLeft: '20px', ...p }}>
           <li><Bi hi="नाम, जन्म तिथि, जन्म का समय और जन्म स्थान भरें।" en="Enter your name, date, time and place of birth." /></li>
-          <li><Bi hi="कुंडली बन जाती है और आपके खाते में सहेजी जाती है।" en="Your kundli is built and saved to your account." /></li>
+          <li><Bi hi="कुंडली बन जाती है और आपके अकाउंट में सेव होती है।" en="Your kundli is built and saved to your account." /></li>
           <li><Bi hi="उस पर सवाल पूछें, या किसी दूसरी कुंडली से मिलान करें।" en="Ask questions about it, or match it with another kundli." /></li>
         </ol>
         <p style={{ ...p, marginTop: '10px', fontSize: '13px' }}>
           <Bi hi="जन्म का समय जितना सटीक होगा, नतीजा उतना भरोसेमंद होगा। समय पक्का न हो तो भी कुंडली बन जाती है, और बाद में उसे सुधारा जा सकता है।" en="The more exact the birth time, the more reliable the result. If you are not sure of the time you can still build it and correct it later." />{' '}
-          <Link href="/privacy" style={{ color: 'var(--color-text-info)' }}><Bi hi="गोपनीयता नीति" en="Privacy policy" /></Link>
+          <Link href="/privacy" style={{ color: 'var(--color-text-info)' }}><Bi hi="प्राइवेसी पॉलिसी" en="Privacy policy" /></Link>
         </p>
       </section>
 

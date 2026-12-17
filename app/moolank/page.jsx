@@ -16,7 +16,7 @@ export default function MoolankPage() {
     <PublicShell>
       <PageHero glyph="☉"
         title={<><Bi hi="मूलांक, भाग्यांक और लो शू ग्रिड" en="Moolank, Bhagyank & Lo Shu grid" /></>}
-        sub={<><Bi hi="भारतीय अंक ज्योतिष में जन्म-दिन से मूलांक और पूरी जन्म तिथि से भाग्यांक निकलता है। जन्म तिथि डालते ही दोनों अंक और आपका लो शू ग्रिड दिख जाता है — सब आपके ब्राउज़र में, कुछ भी सहेजा नहीं जाता।"
+        sub={<><Bi hi="भारतीय अंक ज्योतिष में जन्म-दिन से मूलांक और पूरी जन्म तिथि से भाग्यांक निकलता है। जन्म तिथि डालते ही दोनों अंक और आपका लो शू ग्रिड दिख जाता है — सब आपके ब्राउज़र में, कुछ भी सेव नहीं होता।"
             en="In Indian numerology the birth day gives the Moolank and the whole date of birth gives the Bhagyank. Enter your date of birth to see both numbers and your Lo Shu grid — all in your browser, nothing is saved." /></>} />
       <MoolankCalculator />
       <section className="pub-section">
@@ -32,7 +32,7 @@ export default function MoolankPage() {
       </section>
       <section className="pub-section" style={{ fontSize: '14px', lineHeight: 1.8, color: 'var(--color-text-secondary)' }}>
         <h2 className="display" style={{ color: 'var(--color-text-primary)' }}><Bi hi="मूलांक और भाग्यांक में फ़र्क़" en="Moolank vs Bhagyank" /></h2>
-        <p><Bi hi="मूलांक आपका स्वभाव और रोज़ का व्यवहार दिखाता है — यह जन्म की तारीख़ (जैसे 29 → 2+9 = 11 → 1+1 = 2) से बनता है। भाग्यांक जीवन की दिशा और सीख का संकेत देता है — यह पूरी तिथि के सभी अंक जोड़कर बनता है (जैसे 06-03-1984 → 0+6+0+3+1+9+8+4 = 31 → 4)। दोनों 1 से 9 के बीच आते हैं।" en="The Moolank describes temperament and everyday manner — it comes from the day of birth (29 → 2+9 = 11 → 1+1 = 2). The Bhagyank points to life direction and lessons — it comes from adding every digit of the full date (06-03-1984 → 0+6+0+3+1+9+8+4 = 31 → 4). Both land between 1 and 9." /></p>
+        <p><Bi hi="मूलांक आपका स्वभाव और रोज़ का व्यवहार दिअकाउंट है — यह जन्म की तारीख़ (जैसे 29 → 2+9 = 11 → 1+1 = 2) से बनता है। भाग्यांक जीवन की दिशा और सीख का संकेत देता है — यह पूरी तिथि के सभी अंक जोड़कर बनता है (जैसे 06-03-1984 → 0+6+0+3+1+9+8+4 = 31 → 4)। दोनों 1 से 9 के बीच आते हैं।" en="The Moolank describes temperament and everyday manner — it comes from the day of birth (29 → 2+9 = 11 → 1+1 = 2). The Bhagyank points to life direction and lessons — it comes from adding every digit of the full date (06-03-1984 → 0+6+0+3+1+9+8+4 = 31 → 4). Both land between 1 and 9." /></p>
       </section>
     </PublicShell>
   );

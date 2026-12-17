@@ -9,7 +9,7 @@ import { fmt } from '@/lib/panchang';
 import { NAK_CAT_NOTE, TITHI_CAT_NOTE } from '@/lib/rashifal-content';
 
 export const metadata = {
-  title: 'आज का राशिफल — सभी 12 राशियाँ (करियर, धन, रिश्ते, सेहत) | Daily Horoscope Today',
+  title: 'आज का राशिफल — सभी 12 राशियाँ (करियर, धन, रिश्ते, सेहत) | Aaj Ka Rashifal',
   description: 'चंद्र गोचर, तिथि और नक्षत्र के आधार पर मेष से मीन तक सभी 12 राशियों का आज का राशिफल — करियर, धन, रिश्ते और सेहत के सुझावों के साथ। Daily Vedic horoscope for all 12 moon signs.',
   alternates: { canonical: '/rashifal' },
 };
@@ -45,7 +45,7 @@ export default async function RashifalIndex({ searchParams }) {
           <span style={{ fontSize: '13px' }}><Bi hi={`${TITHI_CAT_NOTE[ctx.tithi.cat].name.hi} तिथि: ${TITHI_CAT_NOTE[ctx.tithi.cat].t.hi}`} en={`${TITHI_CAT_NOTE[ctx.tithi.cat].name.en} tithi: ${TITHI_CAT_NOTE[ctx.tithi.cat].t.en}`} /></span>
         </section>
       ) : (
-        <p style={{ ...card, margin: '0 0 14px', fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस तारीख का राशिफल उपलब्ध नहीं है (हम 2026–2028 की तारीखें दिखाते हैं)।" en="Horoscope for this date is not available (we cover 2026–2028)." /></p>
+        <p style={{ ...card, margin: '0 0 14px', fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस तारीख का राशिफल मौजूद नहीं है (हम 2026–2028 की तारीखें दिअकाउंट हैं)।" en="Horoscope for this date is not available (we cover 2026–2028)." /></p>
       )}
 
       <div className="pub-rashi-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>

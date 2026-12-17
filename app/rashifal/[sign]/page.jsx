@@ -1,9 +1,11 @@
 import Link from '@/components/PLink';
+import ArticleLd from '@/components/ArticleLd';
 import { trail } from '@/lib/crumbs';
 import ChatLink from '@/components/ChatLink';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
+import Track from '@/components/Track';
 import Bi from '@/components/Bi';
 import StarMeter from '@/components/StarMeter';
 import { RASHIS, rashiBySlug } from '@/lib/public-content';
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }) {
   const r = rashiBySlug(sign);
   if (!r) return {};
   return {
-    title: `${r.hi} राशिफल आज — करियर, धन, रिश्ते, सेहत | ${r.en} (${r.sym}) Daily Horoscope`,
+    title: `${r.hi} राशिफल आज, ${new Date(todayIST().iso + 'T00:00:00Z').toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} | Aaj Ka ${r.slug[0].toUpperCase() + r.slug.slice(1)} Rashifal`,
     description: `आज का ${r.hi} राशिफल — चंद्र गोचर, तिथि और नक्षत्र के आधार पर करियर, धन, रिश्तों और सेहत के सुझाव। Today’s ${r.en} horoscope with career, money, love and wellbeing pointers.`,
     alternates: { canonical: `/rashifal/${r.slug}` },
   };
@@ -39,8 +41,10 @@ export default async function RashifalSign({ params, searchParams }) {
 
   return (
     <PublicShell>
+      <ArticleLd title={`${r.hi} राशिफल आज | ${r.en} Daily Horoscope`} path={`/rashifal/${r.slug}`} date={todayIST().iso} />
       <PageHero crumbs={trail('/rashifal', { hi: `${r.hi} राशिफल`, en: `${r.en} horoscope` })} glyph={r.sym} title={<Bi hi={`${r.hi} राशिफल`} en={`${r.en} horoscope`} />} sub={<Bi hi={date.hi} en={date.en} />} />
       <div style={{ display: 'flex', gap: '14px', fontSize: '14px', marginBottom: '14px', flexWrap: 'wrap' }}>
+        <Track name="rashifal_day" />{[['saptahik','साप्ताहिक','Weekly'],['masik','मासिक','Monthly']].map(([k,h,e])=><Link key={k} href={`/rashifal/${r.slug}/${k}`} style={{ color: 'var(--color-text-info)', marginRight: 14 }}><Bi hi={`${h} राशिफल →`} en={`${e} →`} /></Link>)}
         <Link href={`/rashifal/${r.slug}/gochar`} style={{ color: 'var(--color-text-info)' }}><Bi hi="शनि, गुरु, मंगल का गोचर →" en="Saturn, Jupiter, Mars transits →" /></Link>
         <Link rel="nofollow" href={q(addDay(ctx.iso, -1))} style={{ color: 'var(--color-text-info)' }}>← <Bi hi="पिछला दिन" en="Previous day" /></Link>
         <Link rel="nofollow" href={q(today)} style={{ color: 'var(--color-text-info)' }}><Bi hi="आज" en="Today" /></Link>
@@ -49,7 +53,7 @@ export default async function RashifalSign({ params, searchParams }) {
       </div>
 
       {!f ? (
-        <p style={{ ...card, fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस तारीख का राशिफल उपलब्ध नहीं है (हम 2026–2028 की तारीखें दिखाते हैं)।" en="Horoscope for this date is not available (we cover 2026–2028)." /></p>
+        <p style={{ ...card, fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस तारीख का राशिफल मौजूद नहीं है (हम 2026–2028 की तारीखें दिअकाउंट हैं)।" en="Horoscope for this date is not available (we cover 2026–2028)." /></p>
       ) : (
         <>
           {/* overall */}

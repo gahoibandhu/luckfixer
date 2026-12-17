@@ -1,4 +1,5 @@
 // app/vrat-katha/[slug]/page.jsx — one katha from the owner's Vrat Katha Sangrah (v20.8).
+import ArticleLd from '@/components/ArticleLd';
 import { notFound } from 'next/navigation';
 import Link from '@/components/PLink';
 import PageHero from '@/components/PageHero';
@@ -30,6 +31,7 @@ export default async function KathaPage({ params }) {
   const shareText = parasOf(k.sections[0]?.text)[0] || '';
   return (
     <PublicShell>
+      <ArticleLd title={`${k.title_hi} — ${k.title_en}`} path={kathaHref(k)} />
       <PageHero crumbs={trail('/vrat-katha', { hi: k.title_hi, en: k.title_en })} glyph="📖" title={<Bi hi={k.title_hi} en={k.title_en} />} sub={k.group_hi} />
       {facts.length > 0 && (
         <div style={{ ...card, marginBottom: '14px', display: 'flex', flexWrap: 'wrap', gap: '6px 22px', fontSize: '14px', lineHeight: 1.7 }}>

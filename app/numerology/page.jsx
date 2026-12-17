@@ -149,7 +149,7 @@ export default function NumerologyPage() {
   return (
     <div className="lf-page" style={{ maxWidth:'680px', margin:'0 auto', padding:'1.5rem 1rem' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'1.5rem' }}>
-        <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0 }}>{uiLang === 'en' ? '← My account' : '← मेरा खाता'}</button>
+        <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0 }}>{uiLang === 'en' ? '← My account' : '← मेरा अकाउंट'}</button>
         <h1 style={{ fontSize:'20px', fontWeight:'500', color:'var(--color-text-primary)', margin:0 }}>{t('numerologyTitle', uiLang)}</h1>
       </div>
 
@@ -267,7 +267,7 @@ export default function NumerologyPage() {
         <textarea
           value={myComment}
           onChange={e => setMyComment(e.target.value)}
-          placeholder={uiLang === 'en' ? 'Any suggestion or problem? (optional, private)' : 'कोई सुझाव या समस्या बताएं? (वैकल्पिक, निजी)'}
+          placeholder={uiLang === 'en' ? 'Any suggestion or problem? (optional, private)' : 'कोई सुझाव या समस्या बताएं? (ज़रूरी नहीं, निजी)'}
           rows={2}
           style={{ width:'100%', fontSize:'13px', resize:'vertical', marginTop:'12px' }}
         />

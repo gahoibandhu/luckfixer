@@ -1,5 +1,6 @@
 'use client';
 // app/admin/page.jsx
+import EventCounts from '@/components/EventCounts';
 import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 import { useRouter } from 'next/navigation';
@@ -671,6 +672,7 @@ export default function AdminPage() {
       </div>
 
       {/* OVERVIEW TAB */}
+      {tab === 'overview' && <EventCounts />}
       {tab === 'overview' && stats && (
         <div>
         {stats.warnings?.length > 0 && (

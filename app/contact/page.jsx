@@ -35,7 +35,7 @@ export default function ContactPage() {
         <h2 style={{ fontSize: '17px', margin: '0 0 6px' }}><Bi hi="लिखते समय" en="When you write" /></h2>
         <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '14px', lineHeight: 1.9, color: 'var(--color-text-secondary)' }}>
           <li><Bi hi="किस पेज पर समस्या आई, और आप फ़ोन पर थे या कंप्यूटर पर, यह बताएँ।" en="Tell us which page it happened on, and whether you were on a phone or a computer." /></li>
-          <li><Bi hi="अपना जन्म-विवरण या पासवर्ड ईमेल में न भेजें।" en="Please do not email your birth details or any password." /></li>
+          <li><Bi hi="अपनी जन्म की जानकारी या पासवर्ड ईमेल में न भेजें।" en="Please do not email your birth details or any password." /></li>
           <li><Bi hi="सामान्य सवालों के जवाब पहले से FAQs में हो सकते हैं।" en="Common questions may already be answered in the FAQs." /> <Link href="/faq" style={{ color: 'var(--color-text-info)' }}>FAQs →</Link></li>
         </ul>
       </section>

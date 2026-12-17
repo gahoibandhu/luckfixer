@@ -65,7 +65,7 @@ export default async function PradoshIndex({ searchParams }) {
         <Link href="/chalisa/shiv-chalisa" className="pub-btn pub-btn-line" style={{ minHeight: '42px', fontSize: '14px', color: 'var(--color-text-primary)', border: '1px solid var(--color-border-secondary)' }}><Bi hi="शिव चालीसा" en="Shiv Chalisa" /></Link>
       </section>
       <p style={{ ...card, fontSize: '13px', lineHeight: 1.75, color: 'var(--color-text-secondary)', background: 'var(--color-background-warning)' }}>
-        <Bi hi="तिथियाँ और समय दिल्ली (IST) के लिए गणना किए गए हैं। प्रदोष काल आपके शहर के सूर्यास्त के अनुसार बदलता है और दो दिन तक फैली त्रयोदशी में परंपरा के अनुसार दिन भिन्न हो सकता है — अपने स्थानीय पंचांग या पंडित जी से पुष्टि कर लें।" en="Dates and times are computed for Delhi (IST). Pradosh Kaal moves with your city’s sunset, and when Trayodashi spans two days the observed day can differ by tradition — confirm with your local panchang or priest." />
+        <Bi hi="तिथियाँ और समय दिल्ली (IST) के लिए गणना किए गए हैं। प्रदोष काल आपके शहर के सूर्यास्त के अनुसार बदलता है और दो दिन तक फैली त्रयोदशी में परंपरा के अनुसार दिन भिन्न हो सकता है — अपने स्थानीय पंचांग या पंडित जी से कन्फ़र्म कर लें।" en="Dates and times are computed for Delhi (IST). Pradosh Kaal moves with your city’s sunset, and when Trayodashi spans two days the observed day can differ by tradition — confirm with your local panchang or priest." />
       </p>
     </PublicShell>
   );

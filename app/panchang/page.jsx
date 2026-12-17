@@ -3,7 +3,7 @@ import PanchangView from '@/components/PanchangView';
 import { todayIST } from '@/lib/rashifal';
 
 export const metadata = {
-  title: 'आज का पंचांग — तिथि, नक्षत्र, योग, राहुकाल, चौघड़िया | Daily Panchang',
+  title: 'आज का पंचांग — तिथि, नक्षत्र, योग, राहुकाल, चौघड़िया | Aaj Ka Panchang',
   description: 'अपने शहर का आज का पंचांग: तिथि, नक्षत्र, योग, करण, सूर्योदय-सूर्यास्त, राहुकाल, यमगण्ड, गुलिक, अभिजित मुहूर्त और दिन का चौघड़िया। Daily panchang with exact tithi, nakshatra, yoga and karana timings.',
   alternates: { canonical: '/panchang' },
 };

@@ -148,7 +148,7 @@ export default function RemediesPage() {
 
   return (
     <div style={{ maxWidth:'680px', margin:'0 auto', padding:'1.5rem 1rem' }}>
-      <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0, marginBottom:'1rem' }}>{uiLang === 'en' ? '← My account' : '← मेरा खाता'}</button>
+      <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0, marginBottom:'1rem' }}>{uiLang === 'en' ? '← My account' : '← मेरा अकाउंट'}</button>
       <h1 style={{ fontSize:'22px', fontWeight:'500', margin:'0 0 1rem', color:'var(--color-text-primary)' }}>{t('remediesTitle', uiLang)}</h1>
 
       {remedies.length === 0 ? (

@@ -23,7 +23,7 @@ export default function MeriRashi() {
           <li><Bi hi="गणना लाहिड़ी (चित्रपक्ष) अयनांश से, भारतीय समय (IST) मानकर होती है। विदेश में जन्मे हों तो स्थानीय समय को IST में बदलकर डालें।" en="Calculated with the Lahiri (Chitrapaksha) ayanamsa, reading the birth time as Indian Standard Time (IST). If you were born abroad, convert the local time to IST first." /></li>
           <li><Bi hi="पश्चिमी (सायन) राशि और वैदिक (निरयन) राशि अलग हो सकती हैं — यहाँ वैदिक राशि बताई गई है।" en="Your western (tropical) sign and Vedic (sidereal) sign can differ — this page gives the Vedic one." /></li>
           <li><Bi hi="चंद्रमा लगभग हर सवा दो दिन में राशि बदलता है, इसलिए राशि-बदलाव वाले दिन जन्म समय के बिना राशि पक्की नहीं होती।" en="The Moon changes sign about every two and a quarter days, so on a sign-change day the rashi cannot be certain without the birth time." /></li>
-          <li><Bi hi="आपका जन्म-विवरण सहेजा नहीं जाता।" en="Your birth details are not saved." /></li>
+          <li><Bi hi="आपकी जन्म की जानकारी सेव नहीं की जाती।" en="Your birth details are not saved." /></li>
         </ul>
       </section>
     </PublicShell>
