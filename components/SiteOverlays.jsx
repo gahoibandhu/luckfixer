@@ -60,6 +60,7 @@ export default function SiteOverlays() {
                 <button type="button" className="sx-line" onClick={() => { close(); window.dispatchEvent(new Event('ab:search')); }}>🔍 <Bi hi="खोजें" en="Search" /></button>
               </div>
               <Link href={authed ? '/dashboard' : '/login'} onClick={close} className="sx-acct">👤 <Bi hi={authed ? 'मेरा खाता' : 'लॉगिन / साइन अप'} en={authed ? 'My account' : 'Log in / Sign up'} /></Link>
+              {authed && <Link href="/dashboard/settings" onClick={close} className="sx-acct">⚙️ <Bi hi="सेटिंग्स" en="Settings" /></Link>}
               {MENUS.map(m => (
                 <details key={m.id} className="sx-group">
                   <summary><Bi hi={m.hi} en={m.en} /></summary>
