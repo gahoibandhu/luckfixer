@@ -29,6 +29,7 @@ const TOOLS = [
   { href: '/sade-sati', g: '♄', hi: 'साढ़ेसाती / ढैया', en: 'Sade Sati / Dhaiya', dh: 'शनि के असली गोचर से तारीखें।', de: 'Dates from Saturn’s actual transit.' },
   { href: '/manglik', g: '♂', hi: 'मांगलिक जाँच', en: 'Manglik check', dh: 'मंगल लग्न और चंद्रमा से किस भाव में है।', de: 'Which house Mars holds from Lagna and Moon.' },
   { href: '/tyohar', g: '🎆', hi: 'त्योहार कैलेंडर', en: 'Festival calendar', dh: 'दीपावली, होली, नवरात्रि और अन्य पर्व, तिथि के साथ।', de: 'Diwali, Holi, Navratri and more, with tithi timings.' },
+  { href: '/vrat-katha', g: '📖', hi: 'व्रत कथा संग्रह', en: 'Vrat Katha Sangrah', dh: '51 व्रत-पर्व की कथाएँ, पूजा विधि सहित।', de: '51 vrat and festival kathas with puja vidhi.' },
   { href: '/vrat', g: '🙏', hi: 'व्रत विधि और कथा', en: 'Vrat vidhi & katha', dh: 'एकादशी, पूर्णिमा, प्रदोष की पूजा विधि और कथा।', de: 'Puja vidhi and katha for Ekadashi, Purnima, Pradosh.' },
   { href: '/chalisa', g: '🕉', hi: 'चालीसा', en: 'Chalisa', dh: 'हनुमान चालीसा सहित सभी चालीसा, बड़े अक्षरों में।', de: 'Hanuman Chalisa and every other chalisa, in large type.' },
   { href: '/aarti', g: '🪔', hi: 'आरती', en: 'Aarti', dh: 'प्रमुख आरतियाँ, पूरे पाठ के साथ।', de: 'Major aartis with full text.' },

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
+import AccountTabs from '@/components/AccountTabs';
 import { createClient } from '@/lib/supabase-browser';
 import { useUiLang } from '@/lib/i18n';
 import { loginUrlHere } from '@/lib/nav';
@@ -29,6 +30,7 @@ export default function ChatHistory() {
   return (
     <div style={{ maxWidth: '680px', margin: '0 auto', padding: '1.25rem 1rem 3rem' }}>
       <h1 style={{ fontSize: '22px', fontWeight: 500, color: 'var(--color-text-primary)', margin: '0 0 12px' }}><Bi hi="मेरी बातचीत" en="My chats" /></h1>
+      <AccountTabs />
       {rows === null && <div className="lf-skeleton" style={{ height: '64px' }} />}
       {rows && rows.length === 0 && (
         <div style={{ background: 'var(--color-background-primary)', border: '0.5px solid var(--color-border-tertiary)', borderRadius: '14px', padding: '14px 16px' }}>
@@ -42,7 +44,6 @@ export default function ChatHistory() {
           <div style={{ fontSize: '12px', color: 'var(--color-text-tertiary)', marginTop: '2px' }}>{when(s.updated_at)}</div>
         </Link>
       ))}
-      <p style={{ fontSize: '14px', marginTop: '14px' }}><Link href="/dashboard" style={{ color: 'var(--color-text-info)' }}><Bi hi="← डैशबोर्ड" en="← Dashboard" /></Link></p>
     </div>
   );
 }
