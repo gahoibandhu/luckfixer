@@ -55,7 +55,7 @@ export default async function AmavasyaIndex({ searchParams }) {
         <Link href="/vrat/shraddh" className="pub-btn pub-btn-line" style={{ minHeight: '42px', fontSize: '14px', color: 'var(--color-text-primary)', border: '1px solid var(--color-border-secondary)' }}><Bi hi="पितृ-श्राद्ध विधि" en="Pitru shraddh vidhi" /></Link>
       </section>
       <p style={{ ...card, fontSize: '13px', lineHeight: 1.75, color: 'var(--color-text-secondary)', background: 'var(--color-background-warning)' }}>
-        <Bi hi="तिथि और वार दिल्ली (IST) के लिए गणना किए गए हैं। अमावस्या कभी-कभी दो दिन तक फैली होती है; श्राद्ध और पितृ-कर्म में मध्याह्न के नियम से दिन तय होता है — अपने पंडित जी या स्थानीय पंचांग से पुष्टि करें।" en="Dates and weekdays are computed for Delhi (IST). Amavasya sometimes spans two days; for shraddh and pitru rites the day is fixed by the midday rule — confirm with your priest or local panchang." />
+        <Bi hi="तिथि और वार दिल्ली (IST) के लिए गणना किए गए हैं। अमावस्या कभी-कभी दो दिन तक फैली होती है; श्राद्ध और पितृ-कर्म में मध्याह्न के नियम से दिन तय होता है — अपने पंडित जी या स्थानीय पंचांग से कन्फ़र्म करें।" en="Dates and weekdays are computed for Delhi (IST). Amavasya sometimes spans two days; for shraddh and pitru rites the day is fixed by the midday rule — confirm with your priest or local panchang." />
       </p>
     </PublicShell>
   );

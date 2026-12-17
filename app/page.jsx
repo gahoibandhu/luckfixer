@@ -24,7 +24,7 @@ export const metadata = {
 
 const TOOLS = [
   { href: '/panchang', g: '☽', hi: 'आज का पंचांग', en: 'Daily panchang', dh: 'तिथि, नक्षत्र, योग, राहुकाल, चौघड़िया — अपने शहर के हिसाब से।', de: 'Tithi, nakshatra, yoga, Rahu Kaal, choghadiya — for your city.' },
-  { href: '/meri-rashi', g: '♈', hi: 'मेरी राशि कौन सी है?', en: 'Find my rashi', dh: 'जन्म विवरण से चंद्र राशि, नक्षत्र और नामाक्षर।', de: 'Moon sign, nakshatra and name letter from your birth details.' },
+  { href: '/meri-rashi', g: '♈', hi: 'मेरी राशि कौन सी है?', en: 'Find my rashi', dh: 'जन्म की जानकारी से चंद्र राशि, नक्षत्र और नामाक्षर।', de: 'Moon sign, nakshatra and name letter from your birth details.' },
   { href: '/moolank', g: '☉', hi: 'मूलांक और भाग्यांक', en: 'Moolank & Bhagyank', dh: 'जन्म तिथि से अंक, उनका स्वभाव और लो शू ग्रिड।', de: 'Your numbers, their temperament and the Lo Shu grid.' },
   { href: '/sade-sati', g: '♄', hi: 'साढ़ेसाती / ढैया', en: 'Sade Sati / Dhaiya', dh: 'शनि के असली गोचर से तारीखें।', de: 'Dates from Saturn’s actual transit.' },
   { href: '/manglik', g: '♂', hi: 'मांगलिक जाँच', en: 'Manglik check', dh: 'मंगल लग्न और चंद्रमा से किस भाव में है।', de: 'Which house Mars holds from Lagna and Moon.' },
@@ -79,7 +79,7 @@ const appLd = { '@context': 'https://schema.org', '@type': 'WebApplication', nam
             </div>
             <h1><Bi hi="अपनी कुंडली से बात करें" en="Talk to your own kundli" /></h1>
             <p style={{ margin: '0 0 22px', color: '#c9d1ee', fontSize: '17px', maxWidth: '33em' }}>
-              <Bi hi="जन्म विवरण डालकर एक मिनट में कुंडली बनाएँ, फिर करियर, रिश्ते, दशा और उपाय पर हिंदी या English में सीधे पूछें। ग्रहों की गणना सॉफ़्टवेयर करता है, AI उसे सरल भाषा में समझाता है।"
+              <Bi hi="जन्म की जानकारी डालकर एक मिनट में कुंडली बनाएँ, फिर करियर, रिश्ते, दशा और उपाय पर हिंदी या English में सीधे पूछें। ग्रहों की गणना सॉफ़्टवेयर करता है, AI उसे सरल भाषा में समझाता है।"
                   en="Create your kundli from your birth details in a minute, then ask about career, relationships, dasha and remedies in Hindi or English. Software does the planetary calculation; the AI explains it in plain words." />
             </p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>

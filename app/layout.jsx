@@ -21,6 +21,7 @@ export const metadata = {
   // v19.9: no site-wide canonical here — it was inherited by every page that has no canonical of its own, i.e. it told search engines
   // those pages are copies of the home page. Pages set their own (alternates.canonical); the home page sets '/'.
   manifest: '/manifest.json',
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
   other: { google: 'notranslate' },   // the site has its own Hindi/English switch; browser auto-translate rewrites the DOM and crashes React
   appleWebApp: {
     capable: true,

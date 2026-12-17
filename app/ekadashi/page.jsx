@@ -81,7 +81,7 @@ export default async function EkadashiIndex({ searchParams }) {
       </section>
 
       <p style={{ ...card, fontSize: '13px', lineHeight: 1.75, color: 'var(--color-text-secondary)', background: 'var(--color-background-warning)' }}>
-        <Bi hi="तिथियाँ दिल्ली के सूर्योदय के अनुसार गणना से निकाली गई हैं (स्मार्त परंपरा)। वैष्णव संप्रदाय में एकादशी अक्सर अगले दिन मनाई जाती है, और शहर के अनुसार भी एक दिन का अंतर हो सकता है — अपने मंदिर या पंचांग से पुष्टि करें। व्रत की विधि के लिए एकादशी व्रत-विधि देखें।" en="Dates are computed for Delhi’s sunrise (Smarta convention). Vaishnava traditions often keep the Ekadashi on the next day, and cities can differ by a day — confirm with your temple or panchang. For the way to keep the vrat, see the Ekadashi vrat guide." />
+        <Bi hi="तिथियाँ दिल्ली के सूर्योदय के अनुसार गणना से निकाली गई हैं (स्मार्त परंपरा)। वैष्णव संप्रदाय में एकादशी अक्सर अगले दिन मनाई जाती है, और शहर के अनुसार भी एक दिन का अंतर हो सकता है — अपने मंदिर या पंचांग से कन्फ़र्म करें। व्रत की विधि के लिए एकादशी व्रत-विधि देखें।" en="Dates are computed for Delhi’s sunrise (Smarta convention). Vaishnava traditions often keep the Ekadashi on the next day, and cities can differ by a day — confirm with your temple or panchang. For the way to keep the vrat, see the Ekadashi vrat guide." />
         {' '}<Link href="/vrat/ekadashi" style={{ color: 'var(--color-text-info)' }}><Bi hi="व्रत-विधि →" en="Vrat vidhi →" /></Link>
       </p>
     </PublicShell>

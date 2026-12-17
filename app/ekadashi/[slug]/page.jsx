@@ -58,7 +58,7 @@ export default async function EkadashiPage({ params }) {
         <p style={{ margin: 0, lineHeight: 1.85, fontSize: '15px', whiteSpace: 'pre-line' }}><Bi hi={c.katha.hi} en={c.katha.en} /></p>
         {c.msg && <p style={{ margin: '12px 0 0', lineHeight: 1.8, fontSize: '15px', fontWeight: 600 }}><Bi hi={c.msg.hi} en={c.msg.en} /></p>}
         {c.pray && <p style={{ margin: '12px 0 0', lineHeight: 1.8, fontSize: '15px', color: 'var(--color-text-info)' }}>🙏 <Bi hi={c.pray.hi} en={c.pray.en} /></p>}
-        <p style={{ margin: '10px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)' }}><Bi hi="यह सरल हिन्दी में भक्ति-पाठ के लिए तैयार संक्षिप्त कथा है। अलग-अलग ग्रंथों और क्षेत्रों में नाम और विवरण भिन्न मिल सकते हैं; पूरी कथा अपनी परंपरा या पंडित जी से मिलाएँ।" en="A short devotional retelling in simple language. Names and details differ between texts and regions; check the full katha with your own tradition or priest." /></p>
+        <p style={{ margin: '10px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)' }}><Bi hi="यह सरल हिन्दी में भक्ति-पाठ के लिए तैयार संक्षिप्त कथा है। अलग-अलग ग्रंथों और क्षेत्रों में नाम और जानकारी भिन्न मिल सकते हैं; पूरी कथा अपनी परंपरा या पंडित जी से मिलाएँ।" en="A short devotional retelling in simple language. Names and details differ between texts and regions; check the full katha with your own tradition or priest." /></p>
       </section>
 
       <section style={{ ...card, marginBottom: '14px', padding: '10px 14px' }}>
@@ -75,7 +75,7 @@ export default async function EkadashiPage({ params }) {
             </div>
           );
         })}
-        <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)', lineHeight: 1.7 }}><Bi hi="समय IST में हैं। परंपरा अनुसार द्वादशी की पहली चौथाई (हरि वासर) में पारण नहीं किया जाता। वैष्णव परंपरा में व्रत अगले दिन हो सकता है; शहर के अनुसार भी एक दिन का अंतर संभव है — स्थानीय पंचांग से पुष्टि करें।" en="Times are IST. By tradition pāraṇa is not done in the first quarter of Dwadashi (Hari Vasara). Vaishnava observance can fall a day later, and cities can differ by a day — confirm with your local panchang." /></p>
+        <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)', lineHeight: 1.7 }}><Bi hi="समय IST में हैं। परंपरा अनुसार द्वादशी की पहली चौथाई (हरि वासर) में पारण नहीं किया जाता। वैष्णव परंपरा में व्रत अगले दिन हो सकता है; शहर के अनुसार भी एक दिन का अंतर संभव है — स्थानीय पंचांग से कन्फ़र्म करें।" en="Times are IST. By tradition pāraṇa is not done in the first quarter of Dwadashi (Hari Vasara). Vaishnava observance can fall a day later, and cities can differ by a day — confirm with your local panchang." /></p>
       </section>
 
       <section style={{ ...card, marginBottom: '14px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>

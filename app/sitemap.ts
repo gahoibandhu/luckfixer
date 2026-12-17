@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const daily = ['/', '/panchang', '/rashifal', '/gita-shlok', '/aaj-ka-upay'];
   const guides = ['/search', '/calendar', '/ekadashi', '/tyohar', '/vrat', '/aarti', '/chalisa'];
   const calendarMonths = [2026, 2027, 2028].flatMap(y => Array.from({ length: 12 }, (_, i) => `/calendar/${y}/${i + 1}`));
-  const stable = ['/tyohar', '/vrat', '/vrat-katha', '/aarti', '/muhurat', '/rahu-kaal', '/choghadiya', '/tools', '/meri-rashi', '/moolank', '/sade-sati', '/manglik', '/vrat-calendar', '/ram-shalaka', '/hanuman-prashnavali', '/hanuman-prashnavali/all-guidance', '/rashi', '/kundli', '/about', '/contact', '/faq', '/privacy', '/terms', '/disclaimer', '/login'];
+  const stable = ['/tyohar', '/vrat', '/vrat-katha', '/aarti', '/muhurat', '/rahu-kaal', '/choghadiya', '/tools', '/meri-rashi', '/moolank', '/sade-sati', '/manglik', '/kundli-milan', '/vrat-calendar', '/ram-shalaka', '/hanuman-prashnavali', '/hanuman-prashnavali/all-guidance', '/rashi', '/kundli', '/about', '/contact', '/faq', '/privacy', '/terms', '/disclaimer'];
   // the next 90 days of day pages (inside the generated 2026-2028 range)
   const dayPages = Array.from({ length: 90 }, (_, i) => new Date(now.getTime() + (i * 24 + 5.5) * 3600 * 1000).toISOString().slice(0, 10)).filter(d => d >= '2026-01-01' && d <= '2028-12-31');
   const ekadashiPages = ['kamada', 'papmochani', 'varuthini', 'mohini', 'apara', 'nirjala', 'yogini', 'devshayani', 'kamika', 'shravana-putrada', 'aja', 'parivartini', 'indira', 'papankusha', 'rama', 'devutthana', 'utpanna', 'mokshada', 'saphala', 'pausha-putrada', 'shattila', 'jaya', 'vijaya', 'amalaki', 'padmini', 'parama'].map(k => `/ekadashi/${k}`);
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ekadashiPages.map(p => ({ url: base + p, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...dayPages.map(d => ({ url: `${base}/panchang/${d}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
     ...daily.map((p, i) => ({ url: base + (p === '/' ? '' : p), lastModified: now, changeFrequency: 'daily' as const, priority: p === '/' ? 1 : 0.9 - i * 0.02 })),
-    ...stable.map(p => ({ url: base + p, changeFrequency: 'monthly' as const, priority: p === '/login' ? 0.5 : 0.7 })),
+    ...stable.map(p => ({ url: base + p, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...calendarMonths.map(p => ({ url: base + p, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...guides.map(p => ({ url: base + p, changeFrequency: 'weekly' as const, priority: 0.8 })),
     ...['ekadashi', 'purnima', 'amavasya', 'pradosh', 'shraddh'].map(s => ({ url: `${base}/vrat/${s}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...RASHIS.map(r => ({ url: `${base}/rashi/${r.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...RASHIS.map(r => ({ url: `${base}/rashifal/${r.slug}`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.8 })),
     ...RASHIS.map(r => ({ url: `${base}/rashifal/${r.slug}/gochar`, changeFrequency: 'weekly' as const, priority: 0.6 })),
+    ...RASHIS.flatMap(r => ['saptahik', 'masik'].map(p => ({ url: `${base}/rashifal/${r.slug}/${p}`, changeFrequency: (p === 'saptahik' ? 'weekly' : 'monthly') as 'weekly' | 'monthly', priority: 0.7 }))),
     ...KATHAS.map(k => ({ url: `${base}${kathaHref(k)}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...GITA.map(v => ({ url: `${base}${gitaHref(v)}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
     ...Array.from({ length: 9 }, (_, i) => ({ url: `${base}/moolank/${i + 1}`, changeFrequency: 'monthly' as const, priority: 0.6 })),

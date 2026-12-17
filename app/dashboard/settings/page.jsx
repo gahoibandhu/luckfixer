@@ -34,6 +34,7 @@ export default function Settings() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null);           // { ok: bool, text: {hi,en} }
   const [saving, setSaving] = useState(false);
+  const [sure, setSure] = useState(false);
   const [remind, setRemind] = useState(true);
   const [remindBusy, setRemindBusy] = useState(false);
 
@@ -65,22 +66,27 @@ export default function Settings() {
     setSaving(true);
     const { error } = await supabase.from('user_profiles').upsert({ id: uid, full_name: n.value, mobile: m.value });
     setSaving(false);
-    if (error) { setStatus({ ok: false, text: { hi: 'सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।', en: 'Could not save. Please try again.' } }); return; }
+    if (error) { setStatus({ ok: false, text: { hi: 'सेव नहीं हो पाया। फिर से कोशिश करें।', en: 'Could not save. Please try again.' } }); return; }
     const v = { full_name: n.value, mobile: m.value };
     setSaved(v); setForm(v);
-    setStatus({ ok: true, text: { hi: 'प्रोफ़ाइल सहेज ली गई।', en: 'Profile saved.' } });
+    setStatus({ ok: true, text: { hi: 'प्रोफ़ाइल सेव हो गई।', en: 'Profile saved.' } });
   }
 
   async function toggleRemind(next) {
     setRemind(next); setRemindBusy(true);
     const { error } = await supabase.from('user_profiles').update({ email_remedy_reminders: next }).eq('id', uid);
     setRemindBusy(false);
-    if (error) { setRemind(!next); setStatus({ ok: false, text: { hi: 'बदलाव सहेजा नहीं जा सका।', en: 'Could not save the change.' } }); }
+    if (error) { setRemind(!next); setStatus({ ok: false, text: { hi: 'बदलाव सेव नहीं हो पाया।', en: 'Could not save the change.' } }); }
   }
 
   async function signOut() { await supabase.auth.signOut(); router.push('/login'); }
 
-  const deleteMail = `mailto:${BRAND.contactEmail}?subject=${encodeURIComponent('Account deletion request')}&body=${encodeURIComponent(`Please delete my AstroBharat account and the data stored with it.\n\nAccount e-mail: ${email}\n`)}`;
+  async function closeAccount() {
+    if (!sure) return setSure(true);
+    const res = await fetch('/api/account/delete', { method: 'POST' });
+    if (!res.ok) return setStatus({ ok: false, text: { hi: 'अकाउंट बंद नहीं हो पाया। फिर कोशिश करें।', en: 'Could not close the account. Please try again.' } });
+    await supabase.auth.signOut(); router.push('/');
+  }
 
   return (
     <div className="lf-page" style={{ maxWidth: '680px', margin: '0 auto', padding: '1.25rem 1rem 3rem' }}>
@@ -103,7 +109,7 @@ export default function Settings() {
 
           <form onSubmit={save} style={card} noValidate>
             <h2 style={h2}><Bi hi="प्रोफ़ाइल" en="Profile" /></h2>
-            <p style={help}><Bi hi="यह जानकारी केवल आपके खाते के लिए है। नाम और मोबाइल वैकल्पिक हैं।" en="This is only for your account. Name and mobile are optional." /></p>
+            <p style={help}><Bi hi="यह जानकारी केवल आपके अकाउंट के लिए है। नाम और मोबाइल देना ज़रूरी नहीं है।" en="This is only for your account. Name and mobile are optional." /></p>
 
             <label style={lab} htmlFor="acc-name"><Bi hi="पूरा नाम" en="Full name" /></label>
             <input id="acc-name" value={form.full_name} onChange={e => setForm(f => ({ ...f, full_name: e.target.value }))} maxLength={60} autoComplete="name" style={{ ...input, borderColor: errors.full_name ? 'var(--color-text-danger)' : C.line }} aria-invalid={!!errors.full_name} aria-describedby={errors.full_name ? 'acc-name-err' : undefined} />
@@ -118,9 +124,9 @@ export default function Settings() {
             <p style={{ margin: '4px 0 14px', fontSize: '12.5px', color: C.tertiary }}><Bi hi="लॉगिन ईमेल यहाँ से नहीं बदलता। बदलवाने के लिए हमें लिखें।" en="Your login e-mail cannot be changed here. Write to us to change it." /> <a href={`mailto:${BRAND.contactEmail}`} style={{ color: 'var(--color-text-info)' }}>{BRAND.contactEmail}</a></p>
 
             <button type="submit" disabled={!dirty || saving} className="pub-btn pub-btn-gold" style={{ minHeight: '44px', cursor: !dirty || saving ? 'default' : 'pointer', opacity: !dirty || saving ? 0.6 : 1 }}>
-              {saving ? <Bi hi="सहेज रहे हैं…" en="Saving…" /> : <Bi hi="सहेजें" en="Save" />}
+              {saving ? <Bi hi="सेव हो रहा है…" en="Saving…" /> : <Bi hi="सेव करें" en="Save" />}
             </button>
-            {dirty && !saving && <span style={{ marginLeft: '10px', fontSize: '12.5px', color: C.tertiary }}><Bi hi="बदलाव सहेजे नहीं गए हैं" en="Unsaved changes" /></span>}
+            {dirty && !saving && <span style={{ marginLeft: '10px', fontSize: '12.5px', color: C.tertiary }}><Bi hi="बदलाव सेव नहीं हुए हैं" en="Unsaved changes" /></span>}
           </form>
 
           <section style={card}>
@@ -145,21 +151,21 @@ export default function Settings() {
 
           <section style={card}>
             <h2 style={h2}><Bi hi="आपका डेटा" en="Your data" /></h2>
-            <p style={help}><Bi hi="आपकी कुंडलियाँ, बातचीत, उपाय और प्रश्न केवल आपके खाते से जुड़े हैं। आप इन्हें कभी भी डाउनलोड कर सकते हैं।" en="Your kundlis, chats, remedies and questions belong to your account alone. You can download them at any time." /></p>
+            <p style={help}><Bi hi="आपकी कुंडलियाँ, बातचीत, उपाय और सवाल केवल आपके अकाउंट से जुड़े हैं। आप इन्हें कभी भी डाउनलोड कर सकते हैं।" en="Your kundlis, chats, remedies and questions belong to your account alone. You can download them at any time." /></p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
               <a href="/api/account/export" className="pub-btn" style={{ minHeight: '44px', border: `1px solid var(--color-border-secondary)`, color: C.primary }}><Bi hi="मेरा डेटा डाउनलोड करें (JSON)" en="Download my data (JSON)" /></a>
-              <Link href="/privacy" style={{ fontSize: '13.5px', color: 'var(--color-text-info)' }}><Bi hi="गोपनीयता नीति" en="Privacy policy" /></Link>
+              <Link href="/privacy" style={{ fontSize: '13.5px', color: 'var(--color-text-info)' }}><Bi hi="प्राइवेसी पॉलिसी" en="Privacy policy" /></Link>
             </div>
             <div style={{ marginTop: '16px', paddingTop: '14px', borderTop: `0.5px solid ${C.line}` }}>
-              <h3 style={{ fontSize: '14px', margin: '0 0 4px', color: C.primary }}><Bi hi="खाता हटाना" en="Delete my account" /></h3>
-              <p style={{ margin: '0 0 10px', fontSize: '13px', lineHeight: 1.7, color: C.secondary }}><Bi hi="खाता और उससे जुड़ा सारा डेटा हटवाने के लिए हमें अनुरोध भेजें। हम उसी ईमेल से पुष्टि करके हटा देंगे।" en="Send us a request to delete your account and all the data stored with it. We will confirm with you on the same e-mail and then delete it." /></p>
-              <a href={deleteMail} style={{ fontSize: '14px', color: 'var(--color-text-danger)' }}><Bi hi="खाता हटाने का अनुरोध भेजें" en="Send a deletion request" /></a>
+              <h3 style={{ fontSize: '14px', margin: '0 0 4px', color: C.primary }}><Bi hi="अकाउंट हटाना" en="Delete my account" /></h3>
+              <p style={{ margin: '0 0 10px', fontSize: '13px', lineHeight: 1.7, color: C.secondary }}><Bi hi="अकाउंट बंद होते ही आप इससे लॉगिन नहीं कर पाएँगे। आपका डेटा हमारे पास सुरक्षित रखा जाता है।" en="Once closed, you can no longer sign in to this account. Your data stays stored with us." /></p>
+              <button type="button" onClick={closeAccount} style={{ fontSize: '14px', color: 'var(--color-text-danger)', background: 'none', border: '1px solid currentColor', borderRadius: '10px', padding: '10px 16px', cursor: 'pointer' }}>{sure ? <Bi hi="पक्का? दोबारा दबाएँ" en="Sure? Press again" /> : <Bi hi="मेरा अकाउंट हटाएँ" en="Delete my account" />}</button>
             </div>
           </section>
 
           <section style={card}>
             <h2 style={h2}><Bi hi="सुरक्षा" en="Security" /></h2>
-            <p style={help}><Bi hi="आपका लॉगिन Google या ईमेल कोड से है, इसलिए कोई पासवर्ड संभालना नहीं पड़ता। साझा कंप्यूटर पर काम के बाद साइन आउट कर लें।" en="You sign in with Google or an e-mail code, so there is no password to look after. On a shared computer, sign out when you are done." /></p>
+            <p style={help}><Bi hi="आपका लॉगिन Google या ईमेल कोड से है, इसलिए कोई पासवर्ड संभालना नहीं पड़ता। दूसरों के कंप्यूटर पर काम के बाद साइन आउट कर लें।" en="You sign in with Google or an e-mail code, so there is no password to look after. On a shared computer, sign out when you are done." /></p>
             <button type="button" onClick={signOut} style={{ padding: '10px 18px', fontSize: '14px', cursor: 'pointer', color: C.primary, background: 'none', border: `1px solid var(--color-border-secondary)`, borderRadius: '10px' }}><Bi hi="साइन आउट" en="Sign out" /></button>
           </section>
         </>

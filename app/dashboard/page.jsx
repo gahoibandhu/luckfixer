@@ -21,7 +21,7 @@ const C = { primary: 'var(--color-text-primary)', secondary: 'var(--color-text-s
 const card = { background: C.card, border: `0.5px solid ${C.line}`, borderRadius: '14px', padding: '14px 18px', marginBottom: '14px' };
 const label = { margin: 0, fontSize: '12px', fontWeight: 600, letterSpacing: '1.5px', textTransform: 'uppercase', color: C.tertiary };
 const ACTIONS = [
-  ['/ai-astrologer', '✨', 'AI ज्योतिषी', 'AI Astrologer'], ['/kundli/saved', '🔮', 'मेरी कुंडलियाँ', 'My Kundlis'], ['/kundli/create', '➕', 'कुंडली बनाएँ', 'Create a Kundli'],
+  ['/kundli/create', '➕', 'कुंडली बनाएँ', 'Create a Kundli'],
   ['/kundli/prashna', '❓', 'प्रश्न कुंडली', 'Prashna Kundli'], ['/kundli/matching', '💍', 'कुंडली मिलान', 'Kundli Milan'], ['/kundli/dasha', '⏳', 'दशा', 'Dasha'],
 ];
 
@@ -102,7 +102,7 @@ export default function Dashboard() {
 
   return (
     <div className="lf-page" style={{ maxWidth: '720px', margin: '0 auto', padding: '1.25rem 1rem 3rem' }}>
-      <h1 style={{ fontSize: '22px', fontWeight: 500, color: C.primary, margin: '0 0 12px' }}><Bi hi="मेरा खाता" en="My account" /></h1>
+      <h1 style={{ fontSize: '22px', fontWeight: 500, color: C.primary, margin: '0 0 12px' }}><Bi hi="मेरा अकाउंट" en="My account" /></h1>
       <AccountTabs />
 
       {profile === undefined && <div className="lf-skeleton" style={{ height: '88px', marginBottom: '14px' }} />}
@@ -133,7 +133,7 @@ export default function Dashboard() {
           <div style={{ display: 'flex', gap: '10px', marginBottom: '14px' }}>
             {stat(counts.kundlis, 'कुंडलियाँ', 'Kundlis', '/kundli/saved')}
             {stat(counts.chats, 'बातचीत', 'Chats', '/dashboard/chats')}
-            {stat(counts.prashna, 'प्रश्न', 'Questions', '/kundli/prashna/history')}
+            {stat(counts.prashna, 'सवाल', 'Questions', '/kundli/prashna/history')}
           </div>
         </>
       )}
@@ -177,7 +177,7 @@ export default function Dashboard() {
       <section style={card}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}><p style={label}><Bi hi="प्रश्न कुंडली" en="Prashna Kundli" /></p><Link href="/kundli/prashna/history" style={{ fontSize: '12.5px', color: 'var(--color-text-info)' }}><Bi hi="सभी →" en="All →" /></Link></div>
         {prashnas === undefined && <div className="lf-skeleton" style={{ height: '40px', marginTop: '8px' }} />}
-        {prashnas && prashnas.length === 0 && <p style={{ margin: '8px 0 0', fontSize: '14px', color: C.secondary }}><Bi hi="कोई एक प्रश्न, उसी क्षण की कुंडली से।" en="One question, read from the chart of that moment." /> <Link href="/kundli/prashna" style={{ color: 'var(--color-text-info)' }}><Bi hi="प्रश्न पूछें →" en="Ask →" /></Link></p>}
+        {prashnas && prashnas.length === 0 && <p style={{ margin: '8px 0 0', fontSize: '14px', color: C.secondary }}><Bi hi="कोई एक सवाल, उसी क्षण की कुंडली से।" en="One question, read from the chart of that moment." /> <Link href="/kundli/prashna" style={{ color: 'var(--color-text-info)' }}><Bi hi="सवाल पूछें →" en="Ask →" /></Link></p>}
         {prashnas && prashnas.map((x, i) => {
           const c = categoryByKey(x.category);
           return (

@@ -13,6 +13,7 @@ export async function generateMetadata({ params }) {
   return { title: `${v.hi} — पूजा विधि, नियम और कथा | ${v.en}`, description: `${v.hi}: ${v.about.hi.slice(0, 120)} Puja vidhi, rules, parana and katha.`, alternates: { canonical: `/vrat/${v.slug}` } };
 }
 
+const DETAIL = ['ekadashi', 'pradosh', 'purnima'];   // these have fuller katha pages of their own
 const H = ({ children }) => <h2 style={{ fontSize: '17px', margin: '0 0 8px' }}>{children}</h2>;
 const List = ({ items, ordered }) => {
   const Tag = ordered ? 'ol' : 'ul';
@@ -35,7 +36,8 @@ export default async function VratGuide({ params }) {
         <div style={{ fontSize: '12px', color: 'var(--color-text-tertiary)' }}><Bi hi="मंत्र" en="Mantra" /></div>
         <div style={{ fontSize: '22px', fontWeight: 600, margin: '4px 0' }}>{v.mantra}</div>
       </section>
-      {v.katha && (
+      {DETAIL.includes(v.slug) && <p id="katha" style={{ ...card }}><Link href={`/${v.slug}`}><Bi hi="विस्तृत व्रत कथाएँ पढ़ें →" en="Read the detailed vrat kathas →" /></Link></p>}
+      {v.katha && !DETAIL.includes(v.slug) && (
         <section id="katha" style={{ ...card, marginBottom: '12px', scrollMarginTop: '80px' }}>
           <H><Bi hi={`कथा — ${v.katha.title.hi}`} en={`Katha — ${v.katha.title.en}`} /></H>
           {v.katha.body.map((p, i) => <p key={i} style={{ margin: '0 0 10px', fontSize: '15px', lineHeight: 1.9 }}><Bi hi={p.hi} en={p.en} /></p>)}

@@ -489,7 +489,7 @@ export default function ChatPage() {
       setMessages([{ role:'assistant', content: data.content, _animate: true }]);
       if (data.pendingFollowUpId) setPendingFollowUpId(data.pendingFollowUpId);
     } catch {
-      setMessages([{ role:'assistant', content: uiLang === 'en' ? `Namaste! ${k.full_name}’s kundli is loaded. Ask me anything.` : `नमस्ते! ${k.full_name} की कुंडली लोड हो गई। कोई भी प्रश्न पूछें।` }]);
+      setMessages([{ role:'assistant', content: uiLang === 'en' ? `Namaste! ${k.full_name}’s kundli is loaded. Ask me anything.` : `नमस्ते! ${k.full_name} की कुंडली लोड हो गई। कोई भी सवाल पूछें।` }]);
     }
     setTimeout(() => inputRef.current?.focus(), 300);
   }
@@ -794,14 +794,7 @@ export default function ChatPage() {
             <span>{t('freeChatsLeft', uiLang)}: <strong style={{ color:'var(--color-text-primary)' }}>{usage.freeChatsLeft}</strong></span>
             <span>{t('freeMinsLeft', uiLang)}: <strong style={{ color:'var(--color-text-primary)' }}>{typeof usage.freeMinsLeft === 'number' ? usage.freeMinsLeft.toFixed(1) : usage.freeMinsLeft}</strong></span>
           </div>
-          {[['🕉️ राम शलाका','/ram-shalaka'],['💍 मिलान','/kundli/matching'],['🔢 अंक ज्योतिष','/numerology'],['👤 डैशबोर्ड','/dashboard']].map(([hiLabel,path]) => {
-            const key = path === '/ram-shalaka' ? 'ramShalaka' : path === '/kundli/matching' ? 'milan' : path === '/numerology' ? 'numerology' : 'profile';
-            return (
-            <button key={path} onClick={() => router.push(path)} style={{ width:'100%', padding:'6px', marginBottom:'3px', fontSize:'12px', background:'none', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'7px', cursor:'pointer', color:'var(--color-text-secondary)', textAlign:'left' }}>
-              {t(key, uiLang)}
-            </button>
-            );
-          })}
+          <button onClick={() => router.push('/dashboard')} style={{ width:'100%', padding:'6px', marginBottom:'3px', fontSize:'12px', background:'none', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'8px', cursor:'pointer', color:'var(--color-text-secondary)' }}>{uiLang === 'en' ? '👤 My account' : '👤 मेरा अकाउंट'}</button>
 
           <button onClick={signOut} style={{ width:'100%', padding:'6px', fontSize:'11px', background:'none', border:'none', cursor:'pointer', color:'var(--color-text-tertiary)' }}>{t('logout', uiLang)}</button>
         </div>
@@ -904,7 +897,7 @@ export default function ChatPage() {
 
             {addKundliOpen ? (
               <form onSubmit={saveNewKundli} style={{ width:'100%', maxWidth:'380px', textAlign:'left', display:'flex', flexDirection:'column', gap:'10px' }}>
-                <h2 style={{ fontSize:'16px', fontWeight:'500', color:'var(--color-text-primary)', margin:'0 0 4px', textAlign:'center' }}>{uiLang === 'en' ? 'Enter your birth details' : 'अपना जन्म विवरण दें'}</h2>
+                <h2 style={{ fontSize:'16px', fontWeight:'500', color:'var(--color-text-primary)', margin:'0 0 4px', textAlign:'center' }}>{uiLang === 'en' ? 'Enter your birth details' : 'अपनी जन्म की जानकारी दें'}</h2>
                 <div>
                   <label style={{ fontSize:'12px', color:'var(--color-text-secondary)', display:'block', marginBottom:'4px' }}>{uiLang === 'en' ? 'Full name *' : 'पूरा नाम *'}</label>
                   <input value={newK.full_name} onChange={e => setNewK(k => ({...k, full_name:e.target.value}))} placeholder={uiLang === 'en' ? 'Name' : 'नाम'} style={{ width:'100%', fontSize:'14px' }} required/>
@@ -969,7 +962,7 @@ export default function ChatPage() {
                   {kundlis.length === 0 ? (uiLang === 'en' ? 'Add a kundli first' : 'पहले कुंडली जोड़ें') : (uiLang === 'en' ? 'Choose a kundli and start' : 'कुंडली चुनें और शुरू करें')}
                 </h2>
                 <p style={{ fontSize:'13px', color:'var(--color-text-tertiary)', margin:'0 0 20px', maxWidth:'260px', lineHeight:'1.6' }}>
-                  {kundlis.length === 0 ? 'अपना जन्म विवरण दें — यहीं चैट में, बस 30 सेकंड लगेंगे।' : t('selectKundliPrompt', uiLang)}
+                  {kundlis.length === 0 ? 'अपनी जन्म की जानकारी दें — यहीं चैट में, बस 30 सेकंड लगेंगे।' : t('selectKundliPrompt', uiLang)}
                 </p>
                 {kundlis.length === 0 ? (
                   <button onClick={() => setAddKundliOpen(true)} style={{ padding:'10px 20px', background:'var(--color-brand)', color:'#fff', border:'none', borderRadius:'8px', cursor:'pointer', fontSize:'14px', fontWeight:'500' }}>{uiLang === 'en' ? 'Add kundli →' : 'कुंडली जोड़ें →'}</button>
