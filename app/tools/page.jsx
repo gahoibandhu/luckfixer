@@ -29,7 +29,8 @@ const GROUPS = [
     { href: '/manglik', g: '♂', hi: 'मांगलिक जाँच', en: 'Manglik check', dh: 'लग्न और चंद्रमा से मंगल का भाव', de: 'Mars house from Lagna and Moon' },
     { href: '/vrat-calendar', g: '☊', hi: 'व्रत कैलेंडर', en: 'Vrat calendar', dh: 'एकादशी, पूर्णिमा, अमावस्या, प्रदोष, संक्रांति', de: 'Ekadashi, Purnima, Amavasya, Pradosh, Sankranti' } ] },
   { hi: 'श्रद्धा', en: 'Devotion', items: [
-    { href: '/vrat', g: '☊', hi: 'व्रत की पूजा विधि और कथा', en: 'Vrat puja vidhi & katha', dh: 'एकादशी, पूर्णिमा, अमावस्या, प्रदोष, श्राद्ध', de: 'Ekadashi, Purnima, Amavasya, Pradosh, Shraddh' },
+    { href: '/vrat-katha', g: '📖', hi: 'व्रत कथा संग्रह', en: 'Vrat Katha Sangrah', dh: '51 व्रत-पर्व की कथाएँ, पूजा विधि सहित', de: '51 vrat and festival kathas with puja vidhi' },
+  { href: '/vrat', g: '☊', hi: 'व्रत की पूजा विधि और कथा', en: 'Vrat puja vidhi & katha', dh: 'एकादशी, पूर्णिमा, अमावस्या, प्रदोष, श्राद्ध', de: 'Ekadashi, Purnima, Amavasya, Pradosh, Shraddh' },
     { href: '/chalisa', g: '🕉', hi: 'चालीसा', en: 'Chalisa', dh: 'हनुमान चालीसा सहित सभी चालीसा, बड़े अक्षरों में।', de: 'Hanuman Chalisa and every other chalisa, in large type.' },
     { href: '/aarti', g: '🪔', hi: 'आरती', en: 'Aarti', dh: 'प्रमुख आरतियाँ, पूरे पाठ के साथ।', de: 'Major aartis with full text.' },
   { href: '/ram-shalaka', g: '🕉', hi: 'राम शलाका', en: 'Ram Shalaka', dh: 'रामचरितमानस से मार्गदर्शन: मन में प्रश्न रखकर उत्तर', de: 'Guidance from Ramcharitmanas: hold a question in mind, receive an answer' },

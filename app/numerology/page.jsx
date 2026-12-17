@@ -9,7 +9,6 @@ import { useState, useEffect } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 import { useRouter } from 'next/navigation';
 import { t, getSavedUiLang } from '@/lib/i18n';
-import { BRAND } from '@/lib/brand';
 
 export const dynamic = 'force-dynamic';
 
@@ -146,13 +145,11 @@ export default function NumerologyPage() {
     setRatingSaving(false);
   }
 
-  const LOGO_URL = BRAND.logo;
-
+  
   return (
     <div className="lf-page" style={{ maxWidth:'680px', margin:'0 auto', padding:'1.5rem 1rem' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'1.5rem' }}>
-        <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0 }}>{t('backBtn', uiLang)}</button>
-        <img src={LOGO_URL} alt="AstroBharat" className="lf-logo-sm" />
+        <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0 }}>{uiLang === 'en' ? '← My account' : '← मेरा खाता'}</button>
         <h1 style={{ fontSize:'20px', fontWeight:'500', color:'var(--color-text-primary)', margin:0 }}>{t('numerologyTitle', uiLang)}</h1>
       </div>
 

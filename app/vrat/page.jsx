@@ -32,7 +32,7 @@ export default function VratHub() {
       <p style={{ marginTop: '14px', fontSize: '14px', lineHeight: 2 }}>
         <Link href="/vrat-calendar" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ आने वाले व्रत की तिथियाँ" en="→ Upcoming vrat dates" /></Link><br />
         <Link href="/tyohar" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ त्योहार कैलेंडर" en="→ Festival calendar" /></Link><br />
-        <Link href="/aarti" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ आरती" en="→ Aartis" /></Link> · <Link href="/chalisa" style={{ color: 'var(--color-text-info)' }}><Bi hi="चालीसा" en="Chalisas" /></Link>
+        <Link href="/vrat-katha" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ व्रत कथा संग्रह (51 कथाएँ)" en="→ Vrat Katha Sangrah (51 kathas)" /></Link> · <Link href="/aarti" style={{ color: 'var(--color-text-info)' }}><Bi hi="→ आरती" en="→ Aartis" /></Link> · <Link href="/chalisa" style={{ color: 'var(--color-text-info)' }}><Bi hi="चालीसा" en="Chalisas" /></Link>
       </p>
       <p style={{ fontSize: '12px', color: 'var(--color-text-tertiary)', lineHeight: 1.7 }}><Bi hi="विधियाँ परिवार, क्षेत्र और संप्रदाय के अनुसार बदलती हैं। यहाँ प्रचलित सरल रूप दिया गया है; अपनी परंपरा या पुरोहित की बात सर्वोपरि मानें।" en="Procedures vary by family, region and sampradaya. This is the commonly followed simple form; your own tradition or priest comes first." /></p>
     </PublicShell>

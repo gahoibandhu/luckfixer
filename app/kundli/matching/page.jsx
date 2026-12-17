@@ -73,13 +73,11 @@ export default function MilanPage() {
     window.open(url, '_blank');
   }
 
-  const LOGO_URL = BRAND.logo;
-
+  
   return (
     <div className="lf-page" style={{ maxWidth:'680px', margin:'0 auto', padding:'1.5rem 1rem' }}>
       <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'1.5rem' }}>
         <button onClick={() => router.push('/kundli/saved')} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--color-text-secondary)', fontSize:'14px', padding:0 }}>{t('backBtn', uiLang)}</button>
-        <img src={LOGO_URL} alt="AstroBharat" className="lf-logo-sm" />
         <h1 style={{ fontSize:'20px', fontWeight:'500', color:'var(--color-text-primary)', margin:0 }}>{t('milanTitle', uiLang)}</h1>
       </div>
 

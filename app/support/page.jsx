@@ -69,9 +69,9 @@ export default function SupportPage() {
   return (
     <div className="lf-page" style={{ maxWidth:'640px', margin:'0 auto', padding:'1.5rem 1rem' }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'1.25rem' }}>
-        <h2 style={{ fontSize:'18px', fontWeight:'500', color:'var(--color-text-primary)', margin:0 }}>Contact Us / Feedback</h2>
+        <h2 style={{ fontSize:'18px', fontWeight:'500', color:'var(--color-text-primary)', margin:0 }}>{en ? 'Contact us / Feedback' : 'संपर्क / सुझाव'}</h2>
         <button onClick={() => router.push('/dashboard')} style={{ fontSize:'13px', color:'var(--color-text-secondary)', background:'var(--color-background-secondary)', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', padding:'6px 12px', cursor:'pointer' }}>
-          {en ? '← Profile' : '← प्रोफाइल'}
+          {en ? '← My account' : '← मेरा खाता'}
         </button>
       </div>
 
