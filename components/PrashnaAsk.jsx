@@ -35,9 +35,9 @@ export default function PrashnaAsk() {
     try {
       const res = await fetch('/api/prashna', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, category, city, lang: en ? 'en' : 'hi' }) });
       const j = await res.json();
-      if (!res.ok) { setErr(j.message || (en ? 'Something went wrong. Please try again.' : 'कुछ गड़बड़ हुई। कृपया पुनः प्रयास करें।')); setBusy(false); return; }
+      if (!res.ok) { setErr(j.message || (en ? 'Something went wrong. Please try again.' : 'कुछ गड़बड़ हुई। फिर से कोशिश करें।')); setBusy(false); return; }
       router.push(`/kundli/prashna/${j.id}`);
-    } catch { setErr(en ? 'Network problem. Please try again.' : 'नेटवर्क की समस्या। कृपया पुनः प्रयास करें।'); setBusy(false); }
+    } catch { setErr(en ? 'Network problem. Please try again.' : 'नेटवर्क की समस्या। फिर से कोशिश करें।'); setBusy(false); }
   }
 
   if (!ready) return null;

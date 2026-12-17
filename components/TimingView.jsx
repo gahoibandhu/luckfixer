@@ -46,8 +46,8 @@ const CONTENT = {
         a: { hi: 'सूर्योदय से सूर्यास्त के समय को आठ बराबर हिस्सों में बाँटकर हर हिस्से का एक नाम दिया जाता है। शुभ, अमृत और लाभ अच्छे माने जाते हैं, चल सामान्य, और रोग, काल व उद्वेग से बचा जाता है।', en: 'The time from sunrise to sunset is divided into eight equal parts, each with a name. Shubh, Amrit and Labh are considered good, Chal is neutral, and Rog, Kaal and Udveg are avoided.' } },
       { q: { hi: 'पहला चौघड़िया वार के हिसाब से क्यों बदलता है?', en: 'Why does the first choghadiya change with the weekday?' },
         a: { hi: 'क्रम तय है; हर वार उसमें अलग जगह से शुरू होता है (रविवार उद्वेग से, सोमवार अमृत से, मंगलवार रोग से, बुधवार लाभ से, गुरुवार शुभ से, शुक्रवार चल से, शनिवार काल से)।', en: 'The sequence is fixed; each weekday starts at a different place in it (Sunday at Udveg, Monday Amrit, Tuesday Rog, Wednesday Labh, Thursday Shubh, Friday Chal, Saturday Kaal).' } },
-      { q: { hi: 'रात का चौघड़िया क्यों नहीं दिखाते?', en: 'Why is the night choghadiya not shown?' },
-        a: { hi: 'क्योंकि रात के चौघड़िया के क्रम पर अलग-अलग पंचांग एकमत नहीं हैं। हम वही दिखाते हैं जिस पर सहमति है।', en: 'Because almanacs do not agree on the sequence of the night choghadiya. We show only what is agreed.' } },
+      { q: { hi: 'रात का चौघड़िया क्यों नहीं दिअकाउंट?', en: 'Why is the night choghadiya not shown?' },
+        a: { hi: 'क्योंकि रात के चौघड़िया के क्रम पर अलग-अलग पंचांग एकमत नहीं हैं। हम वही दिअकाउंट हैं जिस पर सहमति है।', en: 'Because almanacs do not agree on the sequence of the night choghadiya. We show only what is agreed.' } },
     ],
   },
   muhurat: {
@@ -147,7 +147,7 @@ export default function TimingView({ kind, citySlug }) {
                   <span style={{ color: Q[c.q][0], minWidth: '60px', textAlign: 'right', fontSize: '13px', fontWeight: 600 }}><Bi hi={Q[c.q][1]} en={Q[c.q][2]} /></span>
                 </div>
               ))}
-              <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)' }}><Bi hi="रात का चौघड़िया हम नहीं दिखाते, क्योंकि उसके क्रम पर अलग-अलग पंचांग एकमत नहीं हैं।" en="We do not show the night choghadiya, because almanacs do not agree on its sequence." /></p>
+              <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)' }}><Bi hi="रात का चौघड़िया हम नहीं दिअकाउंट, क्योंकि उसके क्रम पर अलग-अलग पंचांग एकमत नहीं हैं।" en="We do not show the night choghadiya, because almanacs do not agree on its sequence." /></p>
             </section>
           )}
 

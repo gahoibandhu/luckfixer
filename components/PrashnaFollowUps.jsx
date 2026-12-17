@@ -22,7 +22,7 @@ export default function PrashnaFollowUps({ id, initial }) {
       const res = await fetch(`/api/prashna/${id}/followup`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: en ? 'en' : 'hi' }) });
       const j = await res.json();
       if (!res.ok) setErr(j.message || (en ? 'Something went wrong.' : 'कुछ गड़बड़ हुई।')); else { setItems(j.followups); setQ(''); }
-    } catch { setErr(en ? 'Network problem. Please try again.' : 'नेटवर्क की समस्या। कृपया पुनः प्रयास करें।'); }
+    } catch { setErr(en ? 'Network problem. Please try again.' : 'नेटवर्क की समस्या। फिर से कोशिश करें।'); }
     setBusy(false);
   }
 
@@ -43,7 +43,7 @@ export default function PrashnaFollowUps({ id, initial }) {
             {busy ? <Bi hi="सोच रहे हैं…" en="Thinking…" /> : <Bi hi="पूछें" en="Ask" />}
           </button>
         </form>
-      ) : <p style={{ margin: '8px 0 0', fontSize: '13px', color: C.tertiary }}><Bi hi="इस कुंडली पर 5 आगे के प्रश्न पूरे हुए। नई बात के लिए नया प्रश्न पूछें।" en="The 5 follow-up questions on this reading are used. Ask a new question for something new." /></p>}
+      ) : <p style={{ margin: '8px 0 0', fontSize: '13px', color: C.tertiary }}><Bi hi="इस कुंडली पर 5 आगे के प्रश्न पूरे हुए। नई बात के लिए नया सवाल पूछें।" en="The 5 follow-up questions on this reading are used. Ask a new question for something new." /></p>}
       {err && <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--color-text-danger)' }}>{err}</p>}
       <p style={{ margin: '8px 0 0', fontSize: '11.5px', color: C.tertiary }}><Bi hi="उत्तर केवल इसी कुंडली के संकेतों से दिए जाते हैं; पक्की भविष्यवाणी नहीं।" en="Answers use only this reading's own signs; they are not firm predictions." /> {items.length}/{LIMIT}</p>
     </section>

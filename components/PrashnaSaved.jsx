@@ -52,7 +52,7 @@ export default function PrashnaSaved({ mode, id }) {
       {mode === 'list' && rows && rows.length === 0 && (
         <div style={card}>
           <p style={{ margin: '0 0 10px', fontSize: '14px', color: C.secondary }}><Bi hi="अभी कोई प्रश्न नहीं पूछा।" en="You have not asked a question yet." /></p>
-          <Link href="/kundli/prashna" className="pub-btn pub-btn-gold" style={{ minHeight: '44px' }}><Bi hi="प्रश्न पूछें" en="Ask a question" /></Link>
+          <Link href="/kundli/prashna" className="pub-btn pub-btn-gold" style={{ minHeight: '44px' }}><Bi hi="सवाल पूछें" en="Ask a question" /></Link>
         </div>
       )}
       {mode === 'list' && rows && rows.map(x => {
@@ -68,7 +68,7 @@ export default function PrashnaSaved({ mode, id }) {
           </div>
         );
       })}
-      {mode === 'list' && <p style={{ fontSize: '14px' }}><Link href="/kundli/prashna" style={{ color: 'var(--color-text-info)' }}><Bi hi="नया प्रश्न पूछें →" en="Ask a new question →" /></Link></p>}
+      {mode === 'list' && <p style={{ fontSize: '14px' }}><Link href="/kundli/prashna" style={{ color: 'var(--color-text-info)' }}><Bi hi="नया सवाल पूछें →" en="Ask a new question →" /></Link></p>}
     </div>
   );
 }

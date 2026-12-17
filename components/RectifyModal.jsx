@@ -44,7 +44,7 @@ const PARTS = [
 
 const TXT = {
   hi: {
-    title: 'जन्म समय की पुष्टि', sub: 'अपने जीवन की घटनाओं की तारीखें दें — हम देखेंगे कौन सा जन्म-समय उनसे सबसे ज़्यादा मेल खाता है।',
+    title: 'जन्म समय कन्फ़र्म करें', sub: 'अपने जीवन की घटनाओं की तारीखें दें — हम देखेंगे कौन सा जन्म-समय उनसे सबसे ज़्यादा मेल अकाउंट है।',
     knowQ: 'जन्म समय के बारे में आपको कितना पता है?',
     rough: 'लगभग पता है', part: 'सिर्फ़ दिन का हिस्सा', none: 'बिल्कुल नहीं पता',
     from: 'से', to: 'तक', eventsQ: 'जीवन की घटनाएँ (कम से कम 3, बेहतर 5+)', addEvent: '+ घटना जोड़ें',
@@ -324,13 +324,13 @@ export default function RectifyModal({ kundli, uiLang = 'hi', onClose, onApplied
             ) : (
               <>
                 <p style={{ margin:'4px 0 -4px', fontSize:'13px', fontWeight:500, color:'var(--color-text-primary)' }}>
-                  {L === 'en' ? 'Possible birth times that match your events' : 'आपकी घटनाओं से मेल खाते संभावित जन्म समय'}
+                  {L === 'en' ? 'Possible birth times that match your events' : 'आपकी घटनाओं से मेल अकाउंट संभावित जन्म समय'}
                 </p>
                 {result.current_time && (
                   <div style={{ background:'var(--color-background-info)', color:'var(--color-text-info)', padding:'8px 10px', borderRadius:'var(--border-radius-md)', fontSize:'12px', lineHeight:1.5 }}>
                     {L === 'en'
                       ? `Your recorded time ${result.current_time.time} (${result.current_time.lagna} Lagna) matches ${result.current_time.matched_count} of ${result.events_used} events${result.current_time.rank ? ` — its Lagna ranks #${result.current_time.rank} of ${result.current_time.lagna_count}` : ''}.`
-                      : `आपका दर्ज समय ${result.current_time.time} (${result.current_time.lagna_hi} लग्न) ${result.events_used} में से ${result.current_time.matched_count} घटनाओं से मेल खाता है${result.current_time.rank ? ` — इसका लग्न ${result.current_time.lagna_count} में #${result.current_time.rank} पर है` : ''}।`}
+                      : `आपका दर्ज समय ${result.current_time.time} (${result.current_time.lagna_hi} लग्न) ${result.events_used} में से ${result.current_time.matched_count} घटनाओं से मेल अकाउंट है${result.current_time.rank ? ` — इसका लग्न ${result.current_time.lagna_count} में #${result.current_time.rank} पर है` : ''}।`}
                   </div>
                 )}
                 {cards.map((w, i) => (

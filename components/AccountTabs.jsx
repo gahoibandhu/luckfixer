@@ -5,7 +5,7 @@ import Link from '@/components/PLink';
 import Bi from '@/components/Bi';
 
 const TABS = [
-  ['/dashboard', 'मेरा खाता', 'My account'],
+  ['/dashboard', 'मेरा अकाउंट', 'My account'],
   ['/dashboard/chats', 'बातचीत', 'Chats'],
   ['/dashboard/settings', 'सेटिंग्स', 'Settings'],
 ];

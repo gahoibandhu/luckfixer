@@ -30,7 +30,7 @@ function Stars({ value, onChange, size = 22 }) {
 }
 
 const RW = {
-  hi: { title: 'Rating दें', pickStars: 'कृपया स्टार चुनें', thanks: '✓ धन्यवाद! आपकी rating सेव हो गई', compactBtn: 'Rating व फीडबैक', close: 'बंद करें', placeholder: 'कोई सुझाव या समस्या बताएं? (वैकल्पिक, निजी)', saving: 'सेव हो रहा है...', update: 'Rating अपडेट करें', give: 'Rating दें' },
+  hi: { title: 'Rating दें', pickStars: 'कृपया स्टार चुनें', thanks: '✓ धन्यवाद! आपकी rating सेव हो गई', compactBtn: 'Rating व फीडबैक', close: 'बंद करें', placeholder: 'कोई सुझाव या समस्या बताएं? (ज़रूरी नहीं, निजी)', saving: 'सेव हो रहा है...', update: 'Rating अपडेट करें', give: 'Rating दें' },
   en: { title: 'Rate us', pickStars: 'Please select a star rating', thanks: '✓ Thank you! Your rating has been saved', compactBtn: 'Rating & feedback', close: 'Close', placeholder: 'Any suggestion or problem? (optional, private)', saving: 'Saving...', update: 'Update rating', give: 'Submit rating' },
 };
 

@@ -3,7 +3,7 @@ import Bi from '@/components/Bi';
 
 const ROWS = [
   [{ hi: 'जीवन का व्यापक अध्ययन', en: 'A broad study of the whole life' }, { hi: 'एक विशेष प्रश्न का अध्ययन', en: 'A study of one particular question' }],
-  [{ hi: 'जन्म विवरण जरूरी', en: 'Birth details are needed' }, { hi: 'जन्म विवरण जरूरी नहीं', en: 'Birth details are not needed' }],
+  [{ hi: 'जन्म की जानकारी जरूरी', en: 'Birth details are needed' }, { hi: 'जन्म की जानकारी जरूरी नहीं', en: 'Birth details are not needed' }],
   [{ hi: 'जीवन के अलग-अलग क्षेत्र', en: 'The different areas of life' }, { hi: 'प्रश्न से संबंधित भाव प्रमुख', en: 'The house tied to the question comes first' }],
 ];
 

@@ -293,7 +293,7 @@ export default function KundliManager({ mode = 'saved' }) {
                     ))}
                   </div>
                   {newK.birth_time_source === 'unknown' && (
-                    <p style={{ fontSize:'11px', color:'var(--color-text-tertiary)', margin:'8px 0 0', lineHeight:1.5 }}>{uiLang === 'en' ? "No problem — we'll build the chart provisionally, and you can confirm the birth time afterwards using your life events." : 'कोई बात नहीं — कुंडली अनुमानित बनेगी, और बाद में जीवन की घटनाओं से जन्म-समय की पुष्टि कर सकते हैं।'}</p>
+                    <p style={{ fontSize:'11px', color:'var(--color-text-tertiary)', margin:'8px 0 0', lineHeight:1.5 }}>{uiLang === 'en' ? "No problem — we'll build the chart provisionally, and you can confirm the birth time afterwards using your life events." : 'कोई बात नहीं — कुंडली अनुमानित बनेगी, और बाद में जीवन की घटनाओं से जन्म-समय कन्फ़र्म कर सकते हैं।'}</p>
                   )}
                 </div>
                 <div style={{ display:'flex', gap:'8px' }}>
@@ -361,7 +361,7 @@ export default function KundliManager({ mode = 'saved' }) {
             <p style={{ fontSize:'11px', color:'var(--color-text-tertiary)', margin:0 }}>{k.dob} · {k.birth_time_source === 'unknown' ? (uiLang === 'en' ? 'time unknown' : 'समय अज्ञात') : k.birth_time} · {k.birth_place}</p>
             {k.birth_time_source && k.birth_time_source !== 'exact' && (
               <button type="button" onClick={() => setRectifyingKundli(k)} style={{ display:'inline-block', marginTop:'4px', fontSize:'10px', fontWeight:'600', color: k.birth_time_source === 'rectified' ? 'var(--color-text-success)' : 'var(--color-text-warning)', background:'var(--color-background-secondary)', border:'none', borderRadius:'4px', padding:'2px 6px', cursor:'pointer' }}>
-                {k.birth_time_source === 'rectified' ? (uiLang === 'en' ? '✓ Time confirmed by events' : '✓ समय घटनाओं से पुष्ट') : (uiLang === 'en' ? 'Time approximate — confirm →' : 'समय अनुमानित — पुष्टि करें →')}
+                {k.birth_time_source === 'rectified' ? (uiLang === 'en' ? '✓ Time confirmed by events' : '✓ समय घटनाओं से पुष्ट') : (uiLang === 'en' ? 'Time approximate — confirm →' : 'समय अनुमानित — कन्फ़र्म करें →')}
               </button>
             )}
             {k.planet_data?.crossValidation?.length > 0 && (
@@ -380,7 +380,7 @@ export default function KundliManager({ mode = 'saved' }) {
             {t('chatBtn', uiLang)}
           </button>
           {k.birth_time_source && k.birth_time_source !== 'exact' && (
-          <button onClick={() => setRectifyingKundli(k)} title={uiLang === 'en' ? 'Confirm birth time' : 'जन्म समय की पुष्टि'} style={{ background:'var(--color-background-secondary)', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', cursor:'pointer', padding:'7px', color:'var(--color-text-secondary)', flexShrink:0, display:'flex' }}>
+          <button onClick={() => setRectifyingKundli(k)} title={uiLang === 'en' ? 'Confirm birth time' : 'जन्म समय कन्फ़र्म करें'} style={{ background:'var(--color-background-secondary)', border:'0.5px solid var(--color-border-tertiary)', borderRadius:'var(--border-radius-md)', cursor:'pointer', padding:'7px', color:'var(--color-text-secondary)', flexShrink:0, display:'flex' }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </button>
           )}

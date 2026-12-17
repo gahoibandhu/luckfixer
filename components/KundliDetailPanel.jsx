@@ -81,7 +81,7 @@ const TONE_BG = { current: 'var(--color-brand-light)', future: 'var(--color-back
 function GocharPhalTimeline({ timeline }) {
   const en = useUiLang() === 'en';
   const [expanded, setExpanded] = useState(false);
-  if (!timeline || timeline.length === 0) return <EmptyNote text={en ? 'Transit results are not available for this kundli — this data will be updated soon.' : 'इस कुंडली के लिए गोचर फल उपलब्ध नहीं — यह डेटा जल्द अपडेट होगा।'} />;
+  if (!timeline || timeline.length === 0) return <EmptyNote text={en ? 'Transit results are not available for this kundli — this data will be updated soon.' : 'इस कुंडली के लिए गोचर फल मौजूद नहीं — यह डेटा जल्द अपडेट होगा।'} />;
 
   const today = new Date().toISOString().slice(0, 10);
   const current = timeline.filter(p => p.start <= today && p.end >= today);
@@ -144,7 +144,7 @@ const CATEGORY_META = [
 ];
 
 function buildFallbackPeriodNarrative(p, en = false) {
-  if (!p.planets || p.planets.length === 0) return en ? 'Detailed description of this period is not available.' : 'इस अवधि का विस्तृत विवरण उपलब्ध नहीं।';
+  if (!p.planets || p.planets.length === 0) return en ? 'Detailed description of this period is not available.' : 'इस अवधि की पूरी जानकारी मौजूद नहीं।';
   const planetsStr = p.planets.map(pl => en ? `${plName(pl, true)} in house ${pl.house}` : `${pl.planetHi} ${pl.house}वें भाव में`).join(', ');
   if (en) return `During this period ${planetsStr} — their combined influence will shape the experiences of this time. Proceed with ordinary care and take a little time and experienced advice before any important decision.`;
   return `इस अवधि में ${planetsStr} स्थित हैं — इनका संयुक्त प्रभाव इस समय के अनुभवों को आकार देगा। सामान्य सतर्कता के साथ आगे बढ़ें और किसी भी महत्वपूर्ण निर्णय से पहले थोड़ा समय और अनुभवी सलाह लें।`;
@@ -152,7 +152,7 @@ function buildFallbackPeriodNarrative(p, en = false) {
 
 function VarshikTab({ varshaphal, annualTimeline, annualTransitPeriods }) {
   const en = useUiLang() === 'en';
-  if (!varshaphal) return <EmptyNote text={en ? 'Yearly forecast is not available — this data will be updated soon.' : 'वार्षिक फलादेश उपलब्ध नहीं — यह डेटा जल्द अपडेट होगा।'} />;
+  if (!varshaphal) return <EmptyNote text={en ? 'Yearly forecast is not available — this data will be updated soon.' : 'वार्षिक फलादेश मौजूद नहीं — यह डेटा जल्द अपडेट होगा।'} />;
 
   const today = new Date().toISOString().slice(0, 10);
   // Pairing: prefer matching by period_number (the AI is asked to echo
@@ -265,7 +265,7 @@ const HINDI_MONTHS = ['जनवरी','फरवरी','मार्च','अ
 function MasikTab({ varshaphal }) {
   const en = useUiLang() === 'en';
   const mudda = varshaphal?.muddaDasha;
-  if (!mudda || mudda.length === 0) return <EmptyNote text={en ? 'Monthly forecast is not available — this data will be updated soon.' : 'मासिक फलादेश उपलब्ध नहीं — यह डेटा जल्द अपडेट होगा।'} />;
+  if (!mudda || mudda.length === 0) return <EmptyNote text={en ? 'Monthly forecast is not available — this data will be updated soon.' : 'मासिक फलादेश मौजूद नहीं — यह डेटा जल्द अपडेट होगा।'} />;
 
   const today = new Date();
   const monthStart = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().slice(0, 10);
@@ -275,7 +275,7 @@ function MasikTab({ varshaphal }) {
   const thisMonth = mudda.filter(m => m.start <= monthEnd && m.end >= monthStart);
 
   if (thisMonth.length === 0) {
-    return <EmptyNote text={en ? 'This month’s data is not available — this data will be updated soon.' : 'इस महीने का डेटा उपलब्ध नहीं — यह डेटा जल्द अपडेट होगा।'} />;
+    return <EmptyNote text={en ? 'This month’s data is not available — this data will be updated soon.' : 'इस महीने का डेटा मौजूद नहीं — यह डेटा जल्द अपडेट होगा।'} />;
   }
 
   return (
@@ -324,7 +324,7 @@ function MasikTab({ varshaphal }) {
 // text for each day (nakshatraNote / dayNote), not just labels.
 function SaptahikTab({ saptahikPhal }) {
   const en = useUiLang() === 'en';
-  if (!saptahikPhal?.days) return <EmptyNote text={en ? 'Weekly forecast is not available — this data will be updated soon.' : 'साप्ताहिक फलादेश उपलब्ध नहीं — यह डेटा जल्द अपडेट होगा।'} />;
+  if (!saptahikPhal?.days) return <EmptyNote text={en ? 'Weekly forecast is not available — this data will be updated soon.' : 'साप्ताहिक फलादेश मौजूद नहीं — यह डेटा जल्द अपडेट होगा।'} />;
   const today = new Date().toISOString().slice(0, 10);
 
   return (
@@ -510,7 +510,7 @@ export default function KundliDetailPanel({ kundli, open, onClose, initialTab = 
               <GocharPhalTimeline timeline={gocharPhal} />
 
               {!a && yogas.length === 0 && (
-                <EmptyNote text={en ? 'Detailed analysis is not available — older kundli.' : 'विस्तृत विश्लेषण उपलब्ध नहीं — पुरानी कुंडली।'} />
+                <EmptyNote text={en ? 'Detailed analysis is not available — older kundli.' : 'विस्तृत विश्लेषण मौजूद नहीं — पुरानी कुंडली।'} />
               )}
 
               {kundli.planet_data?.closingVerse && (
@@ -529,7 +529,7 @@ export default function KundliDetailPanel({ kundli, open, onClose, initialTab = 
           {tab === 'chart' && (
             chartPlanets && lagnaSign
               ? <NorthIndianChart planets={chartPlanets} lagnaSign={lagnaSign} />
-              : <EmptyNote text={en ? 'Kundli chart is not available — older kundli, please edit it to re-run the analysis.' : 'कुंडली चार्ट उपलब्ध नहीं — पुरानी कुंडली, कृपया एडिट करके पुनः विश्लेषण करें।'} />
+              : <EmptyNote text={en ? 'Kundli chart is not available — older kundli, please edit it to re-run the analysis.' : 'कुंडली चार्ट मौजूद नहीं — पुरानी कुंडली, कृपया एडिट करके पुनः विश्लेषण करें।'} />
           )}
           {tab === 'varshik' && <VarshikTab varshaphal={varshaphal} annualTimeline={annualTimeline} annualTransitPeriods={annualTransitPeriods} />}
           {tab === 'masik' && <MasikTab varshaphal={varshaphal} />}

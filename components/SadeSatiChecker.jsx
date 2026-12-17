@@ -68,7 +68,7 @@ export default function SadeSatiChecker() {
           <option value="">{en ? 'Select your rashi' : 'अपनी राशि चुनें'}</option>
           {RASHIS.map(x => <option key={x.slug} value={x.idx}>{x.sym} {en ? `${x.en} (${x.hi})` : `${x.hi} (${x.en})`}</option>)}
         </select>
-        <p style={{ margin: '8px 0 0', fontSize: '12px' }}><Link href="/meri-rashi" style={{ color: 'var(--color-text-info)' }}>{en ? 'Do not know your rashi? Find it from your birth details →' : 'राशि नहीं पता? जन्म विवरण से निकालें →'}</Link></p>
+        <p style={{ margin: '8px 0 0', fontSize: '12px' }}><Link href="/meri-rashi" style={{ color: 'var(--color-text-info)' }}>{en ? 'Do not know your rashi? Find it from your birth details →' : 'राशि नहीं पता? जन्म की जानकारी से निकालें →'}</Link></p>
       </div>
 
       {A && (

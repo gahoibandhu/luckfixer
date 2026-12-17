@@ -87,7 +87,7 @@ export default function KundliTimeline({ mode }) {
       )}
 
       {busy && <p style={{ fontSize: '14px', color: C.tertiary }}><Bi hi="गणना हो रही है…" en="Calculating…" /></p>}
-      {err === 'no_moon' && <p style={{ ...card, fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस कुंडली में चंद्रमा की स्थिति सहेजी नहीं है। इसे ‘मेरी कुंडलियाँ’ से दोबारा बनाकर देखें।" en="This kundli has no stored Moon position. Please create it again from My Kundlis." /></p>}
+      {err === 'no_moon' && <p style={{ ...card, fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस कुंडली में चंद्रमा की स्थिति सेव नहीं है। इसे ‘मेरी कुंडलियाँ’ से दोबारा बनाकर देखें।" en="This kundli has no stored Moon position. Please create it again from My Kundlis." /></p>}
       {err && err !== 'no_moon' && <p style={{ ...card, fontSize: '14px', color: 'var(--color-text-danger)' }}>{err}</p>}
 
       {data && mode === 'dasha' && (() => {

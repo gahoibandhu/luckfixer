@@ -59,7 +59,7 @@ export default function PanchangView({ iso, citySlug }) {
       </form>
 
       {!pc ? (
-        <p style={{ ...card, fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस तारीख का पंचांग उपलब्ध नहीं है। हमारा पंचांग 2026 से 2028 तक की तारीखों के लिए है।" en="Panchang for this date is not available. We currently cover 2026 to 2028." /></p>
+        <p style={{ ...card, fontSize: '14px', color: 'var(--color-text-warning)' }}><Bi hi="इस तारीख का पंचांग मौजूद नहीं है। हमारा पंचांग 2026 से 2028 तक की तारीखों के लिए है।" en="Panchang for this date is not available. We currently cover 2026 to 2028." /></p>
       ) : (
         <>
           <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--color-text-secondary)' }}>
@@ -114,7 +114,7 @@ export default function PanchangView({ iso, citySlug }) {
                 <span style={{ color: Q[c.q][0], minWidth: '52px', textAlign: 'right', fontSize: '12px' }}><Bi hi={Q[c.q][1]} en={Q[c.q][2]} /></span>
               </div>
             ))}
-            <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)' }}><Bi hi="रात का चौघड़िया हम नहीं दिखाते, क्योंकि उसके क्रम पर अलग-अलग पंचांग एकमत नहीं हैं।" en="We do not show the night choghadiya, because almanacs do not agree on its sequence." /></p>
+            <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'var(--color-text-tertiary)' }}><Bi hi="रात का चौघड़िया हम नहीं दिअकाउंट, क्योंकि उसके क्रम पर अलग-अलग पंचांग एकमत नहीं हैं।" en="We do not show the night choghadiya, because almanacs do not agree on its sequence." /></p>
           </section>
 
           <section style={{ ...card, fontSize: '13px', lineHeight: 1.75, color: 'var(--color-text-secondary)' }}>

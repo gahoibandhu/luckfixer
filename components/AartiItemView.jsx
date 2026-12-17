@@ -1,4 +1,5 @@
 import Link from '@/components/PLink';
+import ArticleLd from '@/components/ArticleLd';
 import { trail } from '@/lib/crumbs';
 import PageHero from '@/components/PageHero';
 import PublicShell, { card } from '@/components/PublicShell';
@@ -14,6 +15,7 @@ export default function AartiItemView({ a }) {
   const i = list.findIndex(x => x.slug === a.slug), prev = list[(i + list.length - 1) % list.length], next = list[(i + 1) % list.length];
   return (
     <PublicShell>
+      <ArticleLd title={`${a.hi} — ${a.en}`} path={aartiHref(a)} />
       <PageHero crumbs={trail(isChalisa ? '/chalisa' : '/aarti', { hi: a.hi, en: a.en })} glyph={a.kind === 'chalisa' ? '🕉' : '🪔'} title={<Bi hi={a.hi} en={a.en} />}
         sub={<Bi hi={[a.deity.hi, a.days.hi, `रचना: ${a.by.hi}`].filter(Boolean).join(' · ')} en={[a.deity.en, a.days.en, `By: ${a.by.en}`].filter(Boolean).join(' · ')} />} />
       <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--color-text-secondary)', lineHeight: 1.7 }}><Bi hi={a.note.hi} en={a.note.en} /></p>
