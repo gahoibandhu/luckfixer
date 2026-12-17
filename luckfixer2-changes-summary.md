@@ -1,8 +1,9 @@
 # LuckFixer2 — Changelog
 
-## Redevelopment v20.1 → v20.6 (Dec 2026) — naya structure, ek hi shell, Global Search, Prashna Kundli
+## Redevelopment v20.1 → v20.8 (Dec 2026) — naya structure, ek hi shell, Global Search, Prashna Kundli
 Ek header/footer/bottom-bar (lib/nav.js se), 5 mega-menu, header search (/search-index.json), AstroBharat wordmark, naye URLs (/ai-astrologer, /kundli/…, /dashboard, /chalisa) purane URLs ke 308 redirects ke saath,
 login ke baad wapas wahi page, Rahu Kaal / Choghadiya / Muhurat, Dasha / Gochar, Hanuman Prashnavali, Prashna Kundli (migration_031_prashna.sql chalani hai), Dashboard v2, 404 page, accessibility pass.
+v20.8: Mera Khata (overview + Settings + data download), Vrat Katha Sangrah (51 kathas, owner's text), purane pages ki safai.
 v20.6: Prashna follow-ups, poore breadcrumbs, Gita ke har shlok ka page, rashi gochar pages, Ram Shalaka shell mein.
 Detail: docs/V20.1-NOTES.md, V20.2-NOTES.md, V20.2.1-NOTES.md, V20.5-NOTES.md, V20.6-NOTES.md. Purane notes: docs/archive/.
 

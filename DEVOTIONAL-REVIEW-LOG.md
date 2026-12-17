@@ -91,3 +91,10 @@ texts written from memory can differ from the printed ones. To publish them late
 - To do by the owner: read the 49 answers and the chaupai pairings once; then set `meta.status` in data/hanuman-prashnavali.json to a reviewed value and delete app/hanuman-prashnavali/Caution.jsx (and its two uses).
 
 - **December 2026: proofread by the owner, all fine.** `meta.status` is now `reviewed_by_owner`; the "not yet fully proofread" caution (Caution.jsx) was removed from both pages.
+
+## Vrat Katha Sangrah (added v20.8) — status: user_supplied_cleaned, published as supplied
+- Source: `vrat_katha_sangrah.txt` supplied by the site owner (December 2026), kept at `data/source/vrat_katha_sangrah.txt`. 51 kathas.
+- Nothing was written or reworded by Claude. `scripts/import-vrat-kathas.mjs` only finds the structure (title, group, देवता / तिथि style facts, section headings) and `npm run validate:kathas`
+  proves the text on the site is identical to the owner's file (spaces and blank lines aside).
+- Pages: `/vrat-katha` (hub) and `/vrat-katha/<slug>` (51 pages, each with its own search entry and full text in /search). The English titles and the URL names (slugs) were written by Claude.
+- Not checked by Claude: the correctness of the kathas and vidhis themselves; they follow the owner's file. The pages carry the usual note that practice differs by family and region.

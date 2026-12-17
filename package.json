@@ -12,7 +12,9 @@
     "validate:nav": "node --import ./scripts/register-alias.mjs scripts/validate-nav.mjs",
     "validate:search": "node --import ./scripts/register-alias.mjs scripts/validate-search-index.mjs",
     "smoke:urls": "node scripts/smoke-urls.mjs",
-    "test:prashna": "node --import ./scripts/register-alias.mjs scripts/test-prashna.mjs"
+    "test:prashna": "node --import ./scripts/register-alias.mjs scripts/test-prashna.mjs",
+    "import:kathas": "node scripts/import-vrat-kathas.mjs",
+    "validate:kathas": "node scripts/validate-vrat-kathas.mjs"
   },
   "dependencies": {
     "@google/genai": ">=1.0.0 <3.0.0",
